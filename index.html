@@ -6876,7 +6876,7 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#737373;}
     // ranking de obras
     var obs = Object.keys(porObra).map(function(k){ return porObra[k]; }).sort(function(a, b){ return verValor ? b.v - a.v : b.n - a.n; }).slice(0, 5);
     var topo = obs.length ? (verValor ? obs[0].v : obs[0].n) || 1 : 1;
-    var bxObras = '<div class="ds-bx c-4"><div class="ds-lbl">'+dsIc('obras','verde')+'Obras no mês<span class="ds-tag">'+(function(n){ return n+' ATIVA'+(n===1?'':'S'); })((state.obras||[]).filter(function(o){ return o.status==='ativa'; }).length)+'</span></div>'+
+    var bxObras = '<div class="ds-bx c-5"><div class="ds-lbl">'+dsIc('obras','verde')+'Obras no mês<span class="ds-tag">'+(function(n){ return n+' ATIVA'+(n===1?'':'S'); })((state.obras||[]).filter(function(o){ return o.status==='ativa'; }).length)+'</span></div>'+
       (obs.length ? '<ul class="ds-rank">'+obs.map(function(o){ var v = verValor ? o.v : o.n; return '<li><span>'+esc(o.nome)+'</span><b>'+(verValor ? esc(dsReais(o.v)) : o.n+' RDO'+(o.n===1?'':'s'))+'</b><i><u style="width:'+Math.max(2, v/topo*100).toFixed(1)+'%"></u></i></li>'; }).join('')+'</ul>' : '<p class="ds-vazio">Nenhuma obra com RDO neste mês.</p>')+'</div>';
     // atividade recente
     var rec = vivos.slice().sort(function(a, b){ return String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')); }).slice(0, 6);
@@ -6895,7 +6895,7 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#737373;}
     var bxAt = '<div class="ds-bx c-4"><div class="ds-lbl">'+dsIc('seta','sol')+'Atalhos<span class="ds-tag"><span class="ds-kbd">Ctrl K</span></span></div><div class="ds-atalhos">'+
       at.slice(0, 6).map(function(a, i){ return '<button type="button" class="ds-atalho" data-dsir="'+a[0]+'">'+dsIc(a[1], ['sol','planta','verde','violeta','coral','ciano'][i%6])+'<span>'+a[2]+'</span>'+dsIcon('seta','ds-ir')+'</button>'; }).join('')+'</div></div>';
     var chaveAnim = mes+'|'+(f.obraId||''); box.classList.toggle('ds-anim', box._dsKey!==chaveAnim); box._dsKey = chaveAnim;
-    box.innerHTML = hero + bxSt + bxHoje + bxObras + bxAtiv + bxAt;
+    box.innerHTML = hero + bxSt + bxObras + bxAtiv + bxAt;   // v99: sem o cartão "Hoje em campo"
     box.querySelectorAll('.ds-num[data-n]').forEach(function(el){ var prev = box._dsPrev && box._dsPrev[el.getAttribute('data-f')+el.parentNode.className]; if(prev!=null) el._dsVal = prev; dsContar(el); });
     box._dsPrev = {}; box.querySelectorAll('.ds-num[data-n]').forEach(function(el){ box._dsPrev[el.getAttribute('data-f')+el.parentNode.className] = +el.getAttribute('data-n'); });
   }
