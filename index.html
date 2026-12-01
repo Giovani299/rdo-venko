@@ -2167,6 +2167,8 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb.hoje{fill:var(--tv-am);filter:d
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf g:hover .gb{fill:#ffe066;}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gl{stroke:var(--tv-linha);}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
+/* v101: no computador o tema fica só no botão do canto superior direito; no celular (sem a barra de cima) o botão do menu continua */
+@media (min-width:1025px){ html.ds #app .side-rodape .theme-toggle{display:none !important;} html.ds #app .side-rodape{justify-content:flex-end;} html.ds body.nav-mini #app .side-rodape{justify-content:center;} }
 </style>
 <script>
   (function(){
