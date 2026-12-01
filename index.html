@@ -2099,13 +2099,12 @@ html.ds body:not(.nav-mini) #app .topbar .brand-logo{height:8px;width:68px;max-w
 html.ds .mob-bar .brand-logo, html.ds #app .mob-bar .brand-logo{height:8px;width:68px;object-fit:fill;}
 html.ds #loginScreen .ds-login-arte img{height:24px;}
 @media (max-width:1024px){ html.ds body #app .topbar .brand-logo{height:8px;width:68px;max-width:none;object-fit:fill;} }
-/* v97: Painel com as cores do painel da TV (preto, amarelo #FFCA00, verde e vermelho), nos dois temas */
+/* v98: Painel no mesmo modelo, com as cores do painel da TV (preto, amarelo #FFCA00, verde e vermelho), nos dois temas */
 html.ds #app #kpiRow.ds-tvp{--tv-fundo:#0b0b0b;--tv-cartao:#141414;--tv-borda:#222;--tv-faixa:#1a1a1a;--tv-linha:#262626;--tv-cinza:#a3a3a3;--tv-cinza2:#d4d4d4;--tv-am:#FFCA00;--tv-verde:#3fbf6a;--tv-verm:#e0605a;
 --g-verde:#3fbf6a;--g-planta:#FFCA00;--g-sol:#6b6b6b;--g-coral:#e0605a;--g-violeta:#FFCA00;--g-ciano:#FFCA00;}
 html.ds #app #kpiRow.ds-tvp .ds-bx{background:var(--tv-cartao);border:1px solid var(--tv-borda);color:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;}
 html.ds #app #kpiRow.ds-tvp .ds-bx:hover{transform:none;border-color:#333;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);}
 html.ds #app #kpiRow.ds-tvp .ds-bx::before, html.ds #app #kpiRow.ds-tvp .ds-bx::after{display:none;}
-html.ds #app #kpiRow.ds-tvp .ds-bx.c-hero{grid-column:1/-1;grid-row:auto;background:var(--tv-cartao);border:1px solid var(--tv-borda);padding:26px 28px;}
 html.ds #app #kpiRow.ds-tvp .ds-lbl{color:var(--tv-cinza);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;}
 html.ds #app #kpiRow.ds-tvp .ds-lbl .ds-tag{color:var(--tv-cinza);font-family:var(--ds-font);letter-spacing:.06em;}
 html.ds #app #kpiRow.ds-tvp .ds-num{color:#fff;font-weight:900;letter-spacing:-.02em;text-shadow:none;}
@@ -2153,85 +2152,21 @@ html.ds #app #kpiRow.ds-tvp .ds-atalho{background:var(--tv-faixa);border:1px sol
 html.ds #app #kpiRow.ds-tvp .ds-atalho:hover{background:#1f1f1f;border-color:var(--tv-am);box-shadow:none;}
 html.ds #app #kpiRow.ds-tvp .ds-atalho .ds-ic{background:rgba(255,202,0,.12);border:1px solid rgba(255,202,0,.28);color:var(--tv-am);}
 html.ds #app #kpiRow.ds-tvp .ds-atalho .ds-ir{color:var(--tv-am);}
-/* cartão principal no formato da TV */
-html.ds #app #kpiRow.ds-tvp .tv-rot{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--tv-cinza);}
-html.ds #app #kpiRow.ds-tvp .tv-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;}
-html.ds #app #kpiRow.ds-tvp .tv-esq{min-width:0;}
-html.ds #app #kpiRow.ds-tvp .tv-nome{font-size:24px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-html.ds #app #kpiRow.ds-tvp .tv-esq .tv-rot{margin-top:10px;}
-html.ds #app #kpiRow.ds-tvp .tv-total{font-size:clamp(36px,4.4vw,56px);font-weight:900;color:var(--tv-am);letter-spacing:-.02em;line-height:1.08;margin-top:2px;white-space:nowrap;}
-html.ds #app #kpiRow.ds-tvp .tv-total.zero{color:#737373;}
-html.ds #app #kpiRow.ds-tvp .tv-obs{font-size:14px;color:var(--tv-cinza);font-weight:500;margin-top:2px;min-height:1.2em;}
-html.ds #app #kpiRow.ds-tvp .tv-dir{text-align:right;display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;}
-html.ds #app #kpiRow.ds-tvp .tv-cli{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-html.ds #app #kpiRow.ds-tvp .tv-pct{display:flex;align-items:baseline;gap:4px;line-height:1;margin-top:4px;}
-html.ds #app #kpiRow.ds-tvp .tv-pct b{font-size:clamp(52px,6vw,80px);font-weight:900;letter-spacing:-.03em;color:#fff;}
-html.ds #app #kpiRow.ds-tvp .tv-pct span{font-size:clamp(24px,2.6vw,36px);font-weight:700;color:var(--tv-cinza2);}
-html.ds #app #kpiRow.ds-tvp .tv-pct.batida b{color:var(--tv-verde);}
-html.ds #app #kpiRow.ds-tvp .tv-faixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--tv-faixa);border:1px solid var(--tv-linha);border-radius:14px;padding:14px 16px;margin-top:18px;}
-html.ds #app #kpiRow.ds-tvp .tv-faixa > div + div{border-left:1px solid var(--tv-linha);padding-left:16px;}
-html.ds #app #kpiRow.ds-tvp .tv-faixa .tv-rot{font-size:10.5px;}
-html.ds #app #kpiRow.ds-tvp .tv-faixa b{display:block;font-size:21px;font-weight:900;color:#fff;margin-top:2px;white-space:nowrap;}
-html.ds #app #kpiRow.ds-tvp .tv-faixa b.am{color:var(--tv-am);}
-html.ds #app #kpiRow.ds-tvp .tv-prog{margin-top:18px;padding-top:14px;border-top:1px solid rgba(38,38,38,.8);}
-html.ds #app #kpiRow.ds-tvp .tv-prog .l1, html.ds #app #kpiRow.ds-tvp .tv-prog .l2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12.5px;font-weight:600;color:var(--tv-cinza);}
-html.ds #app #kpiRow.ds-tvp .tv-prog .l1{margin-bottom:7px;}
-html.ds #app #kpiRow.ds-tvp .tv-prog .l2{margin-top:6px;font-weight:500;}
-html.ds #app #kpiRow.ds-tvp .tv-prog strong, html.ds #app #kpiRow.ds-tvp .tv-prog .l2 b{color:#fff;font-weight:800;}
-html.ds #app #kpiRow.ds-tvp .tv-prog .l2 .tv-rot{display:inline;font-size:10.5px;}
-html.ds #app #kpiRow.ds-tvp .tv-prog strong.ok{color:var(--tv-verde);}
-html.ds #app #kpiRow.ds-tvp .tv-trilho{height:14px;background:var(--tv-linha);border-radius:999px;overflow:hidden;padding:2px;}
-html.ds #app #kpiRow.ds-tvp .tv-trilho i{display:block;height:100%;background:var(--tv-am);border-radius:999px;box-shadow:0 0 12px rgba(255,202,0,.4);transform-origin:left center;}
-html.ds #app #kpiRow.ds-tvp .tv-trilho i.batida{background:var(--tv-verde);box-shadow:0 0 12px rgba(63,191,106,.4);}
-html.ds #app #kpiRow.ds-tvp .tv-semmeta{font-size:13.5px;color:var(--tv-cinza);}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo > div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo > div + div{justify-content:flex-end;text-align:right;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo .tv-rot{display:inline;font-size:10.5px;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo b{font-size:17px;font-weight:900;color:#fff;white-space:nowrap;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo small{font-size:11.5px;color:var(--tv-cinza);}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo .bom b{color:var(--tv-verde);} html.ds #app #kpiRow.ds-tvp .tv-ritmo .medio b{color:var(--tv-am);} html.ds #app #kpiRow.ds-tvp .tv-ritmo .ruim b{color:var(--tv-verm);}
-html.ds #app #kpiRow.ds-tvp .tv-graf{margin-top:20px;}
-html.ds #app #kpiRow.ds-tvp .tv-graf .tit{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
-html.ds #app #kpiRow.ds-tvp .tv-graf .leg{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--tv-cinza);}
-html.ds #app #kpiRow.ds-tvp .tv-graf .leg b{color:#fff;}
-html.ds #app #kpiRow.ds-tvp .tv-graf .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;}
-html.ds #app #kpiRow.ds-tvp .tv-graf .leg .lf{background:var(--tv-am);}
-html.ds #app #kpiRow.ds-tvp .tv-graf .leg .lp{background:rgba(255,255,255,.07);border-top:2px solid #6b6b6b;}
-html.ds #app #kpiRow.ds-tvp .tv-barras{height:190px;display:flex;gap:4px;padding:0 3px;border-bottom:1px solid #282828;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .v{font-size:10.5px;font-weight:700;color:var(--tv-cinza2);text-align:center;white-space:nowrap;margin-bottom:3px;letter-spacing:-.03em;overflow:visible;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .v:empty{display:none;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .col.feito .v{color:var(--tv-am);}
-html.ds #app #kpiRow.ds-tvp .tv-barras .pilha{position:relative;flex:none;transform-origin:50% 100%;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .pilha > i{position:absolute;left:0;right:0;bottom:0;display:block;border-radius:2px 2px 0 0;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .pilha .p{background:rgba(255,255,255,.07);border-top:2px solid #6b6b6b;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .pilha .b{background:#1f1f1f;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .col.feito .pilha .b{background:var(--tv-am);}
-html.ds #app #kpiRow.ds-tvp .tv-barras .col.futuro .pilha .p{background:rgba(255,255,255,.04);border-top-color:#454545;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .col.hj .pilha .b{box-shadow:0 0 15px rgba(255,202,0,.5);}
-html.ds #app #kpiRow.ds-tvp .tv-barras .col:hover .pilha .b{filter:brightness(1.15);}
-html.ds #app #kpiRow.ds-tvp .tv-eixo{display:flex;gap:4px;padding:0 3px;margin-top:5px;}
-html.ds #app #kpiRow.ds-tvp .tv-eixo span{flex:1;min-width:0;text-align:center;font-size:10.5px;color:#737373;font-weight:700;font-variant-numeric:tabular-nums;}
-html.ds #app #kpiRow.ds-tvp .tv-eixo span.hj{color:var(--tv-am);}
-html.ds #app #kpiRow.ds-tvp .tv-eixo span.fds{color:#4a4a4a;}
-html.ds #app #kpiRow.ds-tvp.ds-anim .tv-barras .pilha{animation:dsBarra .7s var(--ds-ease) both;animation-delay:calc(var(--i, 0) * 14ms + .15s);}
-html.ds #app #kpiRow.ds-tvp.ds-anim .tv-trilho i{animation:dsEnche .9s var(--ds-ease) .2s both;}
-@media (max-width:1100px){ html.ds #app #kpiRow.ds-tvp .ds-bx.c-4{grid-column:span 6;} html.ds #app #kpiRow.ds-tvp .ds-bx.c-hero{min-height:0;} }
-@media (max-width:640px){
-html.ds #app #kpiRow.ds-tvp .ds-bx.c-4{grid-column:span 12;}
-html.ds #app #kpiRow.ds-tvp .ds-bx.c-hero{padding:18px;}
-html.ds #app #kpiRow.ds-tvp .tv-nome{font-size:18px;}
-html.ds #app #kpiRow.ds-tvp .tv-faixa b{font-size:17px;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo{grid-template-columns:1fr;}
-html.ds #app #kpiRow.ds-tvp .tv-ritmo > div + div{justify-content:flex-start;text-align:left;}
-html.ds #app #kpiRow.ds-tvp .tv-barras{height:150px;gap:2px;padding:0;}
-html.ds #app #kpiRow.ds-tvp .tv-eixo{gap:2px;padding:0;}
-html.ds #app #kpiRow.ds-tvp .tv-barras .v{display:none;}
-html.ds #app #kpiRow.ds-tvp .tv-eixo span{font-size:8.5px;letter-spacing:-.04em;}
-html.ds #app #kpiRow.ds-tvp .tv-eixo span:nth-child(even){visibility:hidden;}
-}
-@media (prefers-reduced-motion: reduce){ html.ds #app #kpiRow.ds-tvp.ds-anim .tv-barras .pilha, html.ds #app #kpiRow.ds-tvp.ds-anim .tv-trilho i{animation:none;} }
+/* produção do mês: cartão principal com as cores da TV */
+html.ds #app #kpiRow.ds-tvp .ds-bx.c-hero{background:var(--tv-cartao);border:1px solid var(--tv-borda);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-lbl{color:var(--tv-cinza);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-lbl .ds-tag{color:var(--tv-am);background:rgba(255,202,0,.1);border:1px solid rgba(255,202,0,.3);padding:3px 8px;border-radius:999px;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-num{color:var(--tv-am);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-sub{color:var(--tv-cinza);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.up{background:rgba(63,191,106,.16);color:#5fd68a;border:1px solid rgba(63,191,106,.35);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.down{background:rgba(224,96,90,.16);color:#ff8a84;border:1px solid rgba(224,96,90,.35);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.eq{background:#222;color:var(--tv-cinza2);border:1px solid #333;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb{fill:#1f1f1f;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb.v{fill:var(--tv-am);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb.hoje{fill:var(--tv-am);filter:drop-shadow(0 0 6px rgba(255,202,0,.6));}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf g:hover .gb{fill:#ffe066;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gl{stroke:var(--tv-linha);}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#737373;}
 </style>
 <script>
   (function(){
@@ -6868,126 +6803,8 @@ html.ds #app #kpiRow.ds-tvp .tv-eixo span:nth-child(even){visibility:hidden;}
     if(min<1) return 'agora'; if(min<60) return min+' min'; var h = Math.round(min/60); if(h<24) return h+' h';
     var d = Math.round(h/24); return d<30 ? d+' d' : new Date(t).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' });
   }
-  // ---------- v97: Painel com as cores e as contas do painel da TV ----------
-  // Mesmas regras da TV (vk_painel_tv_dados): obras ativas (ou a obra do filtro), meta do mês = cronograma
-  // (obras_metas) ou "Previsto do mês R$" da obra, zero antes do início da obra; previsto por dia = meta ÷ dias úteis.
+  // v98: valores como na TV (reais inteiros, sem centavos)
   function dsReais(v){ return 'R$ ' + Math.round(Number(v)||0).toLocaleString('pt-BR'); }
-  function dsValorCurto(v){ v = Math.round(v); if(v < 1000) return v.toLocaleString('pt-BR'); var k = v/1000; return (k < 10 ? k.toFixed(1).replace('.', ',').replace(',0', '') : Math.round(k)) + 'k'; }
-  function dsTvFeriadosBase(ano){
-    var a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
-        g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
-        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
-        mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
-    var sexta = new Date(ano, mes - 1, dia - 2);
-    var lista = ['01-01','04-21','05-01','07-09','09-07','10-12','11-02','11-15','11-20','12-25'];
-    lista.push(String(sexta.getMonth()+1).padStart(2,'0') + '-' + String(sexta.getDate()).padStart(2,'0'));
-    return lista;
-  }
-  function dsTvCarregarExtras(mes){
-    if(!supabaseClient) return;
-    if(state.dsTvExtrasMes===mes && Date.now() - (state.dsTvExtrasEm||0) < 60000) return;
-    state.dsTvExtrasMes = mes; state.dsTvExtrasEm = Date.now();
-    var p = mes.split('-'), ini = mes+'-01', fim = mes+'-'+String(new Date(+p[0], +p[1], 0).getDate()).padStart(2,'0');
-    var pega = function(q){ return Promise.resolve(q).then(function(r){ return r && !r.error ? (r.data||[]) : null; }, function(){ return null; }); };
-    Promise.all([ pega(supabaseClient.from('obras_metas').select('obra_id, mes, valor')), pega(supabaseClient.from('feriados').select('data, obra_id').gte('data', ini).lte('data', fim)) ]).then(function(rs){
-      var m = {};
-      (rs[0]||[]).forEach(function(r){ (m[r.obra_id] = m[r.obra_id] || {})[String(r.mes).slice(0,7)] = Number(r.valor); });
-      var antes = JSON.stringify([state.dsTvMetas||{}, state.dsTvFeriados||[]]);
-      state.dsTvMetas = m; state.dsTvFeriados = rs[1] || [];
-      if(antes !== JSON.stringify([m, state.dsTvFeriados]) && state.view==='dashboard'){ try{ dsPainelRender(); }catch(e){} }
-    });
-  }
-  function dsTvHero(mes, atual, hoje, verValor, f, nomeMes){
-    if(verValor) dsTvCarregarExtras(mes);
-    var p = mes.split('-'), ano = +p[0], mesN = +p[1], nDias = new Date(ano, mesN, 0).getDate(), mm2 = String(mesN).padStart(2,'0');
-    var ehAtual = mes===atual, futuro = mes > atual;
-    var fimIso = futuro ? mes+'-00' : (ehAtual ? hoje : mes+'-'+String(nDias).padStart(2,'0'));
-    var obras = (state.obras||[]).filter(function(o){ return !o.exemplo && (f.obraId ? o.id===f.obraId : (o.status||'ativa')==='ativa'); });
-    var ids = {}; obras.forEach(function(o){ ids[o.id] = 1; });
-    var primeiro = {}, porDia = {}, rdosDia = {}, total = 0, rdosMes = 0, maior = 0;
-    (state.rdos||[]).forEach(function(r){
-      if(r.deletedAt || r.exemplo || !ids[r.obraId]) return;
-      var d = String(r.data||''); if(!d) return;
-      if(!primeiro[r.obraId] || d < primeiro[r.obraId]) primeiro[r.obraId] = d;
-      if(d.slice(0,7)!==mes || d > fimIso) return;
-      var v = verValor ? dsValorRdo(r) : 1;
-      porDia[d] = (porDia[d]||0) + v; rdosDia[d] = (rdosDia[d]||0) + 1; total += v; rdosMes++;
-    });
-    Object.keys(porDia).forEach(function(k){ porDia[k] = verValor ? Math.round(porDia[k]*100)/100 : porDia[k]; if(porDia[k] > maior) maior = porDia[k]; });
-    var metas = state.dsTvMetas || {}, meta = 0, antesInicio = false;
-    if(verValor) obras.forEach(function(o){
-      var ini = [o.dataInicio, primeiro[o.id]].filter(Boolean).sort()[0];
-      if(ini && mes < String(ini).slice(0,7)){ antesInicio = true; return; }
-      var mv = metas[o.id] && metas[o.id][mes];
-      meta += Number(mv != null ? mv : (o.metaMensal || 0)) || 0;
-    });
-    var fer = dsTvFeriadosBase(ano);
-    (state.dsTvFeriados||[]).forEach(function(x){ if(!x.obra_id || (f.obraId && x.obra_id===f.obraId)) fer.push(String(x.data).slice(5,10)); });
-    var folga = function(dia){ var w = new Date(ano, mesN-1, dia).getDay(); return w===0 || w===6 || fer.indexOf(mm2+'-'+String(dia).padStart(2,'0')) >= 0; };
-    var diasUteis = 0; for(var du=1; du<=nDias; du++){ if(!folga(du)) diasUteis++; }
-    var prevDia = (meta > 0 && diasUteis) ? meta / diasUteis : 0;
-    var hojeV = porDia[hoje] || 0, rdosHoje = rdosDia[hoje] || 0;
-    var pct = meta > 0 ? Math.floor(total / meta * 100) : null, batida = meta > 0 && total >= meta;
-    var diasProd = Object.keys(porDia).filter(function(k){ return porDia[k] > 0; }).length;
-    var faltamDias = 0, hd = +hoje.slice(8,10);
-    if(futuro) faltamDias = diasUteis;
-    else if(ehAtual){ for(var fd=hd; fd<=nDias; fd++){ if(!folga(fd)) faltamDias++; } }
-    var obs = '';
-    if(futuro) obs = diasUteis+' dias úteis'+(prevDia ? ' · '+dsReais(prevDia)+' por dia' : '');
-    else if(!ehAtual) obs = rdosMes ? rdosMes+' RDO'+(rdosMes===1?'':'s')+' no mês' : 'Nenhum serviço lançado neste mês';
-    else if(rdosHoje) obs = 'Hoje: '+(verValor ? dsReais(hojeV)+' · ' : '')+rdosHoje+' RDO'+(rdosHoje===1?'':'s')+(verValor && !(hojeV > 0) ? ' (sem serviços lançados)' : '');
-    var ritmo = '';
-    if(verValor && ehAtual && meta > 0){
-      var diasRest = 0, diasDec = 0;
-      for(var dr=1; dr<=nDias; dr++){ if(folga(dr)) continue; if(dr >= hd) diasRest++; if(dr < hd || (dr===hd && hojeV > 0)) diasDec++; }
-      var falta = meta - total, proj = diasDec ? total / diasDec * diasUteis : null, pp = proj != null ? Math.floor(proj / meta * 100) : null;
-      ritmo = '<div class="tv-ritmo">'+
-        (batida ? '<div class="bom"><span class="tv-rot">Ritmo necessário</span><b>Meta batida</b></div>'
-          : diasRest ? '<div><span class="tv-rot">Ritmo necessário</span><b>'+dsReais(falta / diasRest)+'</b><small>por dia útil · '+diasRest+' dia'+(diasRest===1?'':'s')+' úte'+(diasRest===1?'l':'is')+' restante'+(diasRest===1?'':'s')+'</small></div>'
-          : '<div class="ruim"><span class="tv-rot">Ritmo necessário</span><b>Sem dias úteis restantes</b></div>')+
-        (proj != null ? '<div class="'+(pp >= 100 ? 'bom' : pp >= 85 ? 'medio' : 'ruim')+'"><span class="tv-rot">Projeção do mês</span><b>'+dsReais(proj)+'</b><small>'+pp+'% da meta, no ritmo atual</small></div>'
-          : '<div><span class="tv-rot">Projeção do mês</span><small>aparece depois do primeiro dia útil com serviço</small></div>')+
-      '</div>';
-    }
-    var escala = Math.max(maior, prevDia) || 1, barras = '', eixo = '';
-    for(var dd=1; dd<=nDias; dd++){
-      var iso = mes+'-'+String(dd).padStart(2,'0'), fds = folga(dd), v = porDia[iso] || 0, h, cls, rot = '';
-      var hp = (!fds && prevDia) ? prevDia / escala * 74 : 0;
-      if(iso > fimIso){ cls = 'futuro'; h = 0; }
-      else { cls = (v > 0 ? 'feito' : 'zero') + ((ehAtual && iso===hoje) ? ' hj' : ''); h = v > 0 ? Math.max(5, v / escala * 74) : (hp ? 0 : 2); if(v > 0) rot = verValor ? dsValorCurto(v) : String(v); }
-      var hm = Math.max(h, hp, 1);
-      var tip = dd+'/'+mm2+': '+(verValor ? dsReais(v) : (rdosDia[iso]||0)+' RDO'+((rdosDia[iso]||0)===1?'':'s'))+(fds && fer.indexOf(mm2+'-'+String(dd).padStart(2,'0')) >= 0 ? ' · feriado' : '')+(hp ? ' · previsto '+dsReais(prevDia) : '');
-      barras += '<div class="col '+cls+'" style="--i:'+dd+'" title="'+esc(tip)+'"><span class="v">'+rot+'</span><span class="pilha" style="height:'+hm.toFixed(1)+'%">'+
-        (hp ? '<i class="p" style="height:'+(hp/hm*100).toFixed(1)+'%"></i>' : '')+(h ? '<i class="b" style="height:'+(h/hm*100).toFixed(1)+'%"></i>' : '')+'</span></div>';
-      eixo += '<span class="'+(ehAtual && iso===hoje ? 'hj' : (fds ? 'fds' : ''))+'">'+dd+'</span>';
-    }
-    var obraSel = f.obraId ? (state.obras||[]).find(function(o){ return o.id===f.obraId; }) : null;
-    var cliSel = obraSel && obraSel.clienteId ? (state.clientes||[]).find(function(c){ return c.id===obraSel.clienteId; }) : null;
-    var nome = obraSel ? obraSel.nome : 'Todas as obras';
-    var sub = obraSel ? (cliSel ? cliSel.nomeEmpresa : '') : obras.length+' obra'+(obras.length===1?'':'s')+' ativa'+(obras.length===1?'':'s');
-    var valorTopo = verValor ? total : rdosMes;
-    return '<div class="ds-bx c-hero c-tv">'+
-      '<div class="tv-topo">'+
-        '<div class="tv-esq"><div class="tv-nome" title="'+esc(nome)+'">'+esc(nome)+'</div>'+
-          '<span class="tv-rot">'+(verValor ? 'Total do mês' : 'RDOs no mês')+' · '+esc(nomeMes)+'</span>'+
-          '<div class="tv-total ds-num'+(valorTopo > 0 ? '' : ' zero')+'" data-n="'+Math.round(valorTopo)+'" data-f="'+(verValor ? 'reais' : 'n')+'">'+(verValor ? dsReais(total) : rdosMes)+'</div>'+
-          '<div class="tv-obs">'+esc(obs)+'</div></div>'+
-        '<div class="tv-dir"><span class="tv-rot tv-cli">'+esc(sub)+'</span>'+
-          (verValor ? '<div class="tv-pct'+(batida ? ' batida' : '')+'"><b>'+(pct==null ? '—' : pct)+'</b>'+(pct==null ? '' : '<span>%</span>')+'</div><span class="tv-rot">da meta do mês</span>' : '')+
-        '</div>'+
-      '</div>'+
-      '<div class="tv-faixa"><div><span class="tv-rot">Dias produzidos</span><b>'+diasProd+' dia'+(diasProd===1?'':'s')+'</b></div>'+
-        '<div><span class="tv-rot">Faltam</span><b class="am">'+(!ehAtual && !futuro ? 'Mês encerrado' : faltamDias+' dia'+(faltamDias===1?'':'s')+' út'+(faltamDias===1?'il':'eis'))+'</b></div></div>'+
-      (verValor ? '<div class="tv-prog">'+(meta > 0
-          ? '<div class="l1"><span>PROGRESSO DA META: <strong>'+pct+'%</strong></span><span>'+(batida ? '<strong class="ok">META BATIDA</strong>' : 'FALTAM: <strong>'+dsReais(meta - total)+'</strong>')+'</span></div>'+
-            '<div class="tv-trilho" role="img" aria-label="'+pct+'% da meta"><i class="'+(batida ? 'batida' : '')+'" style="width:'+Math.min(100, total/meta*100).toFixed(1)+'%"></i></div>'+
-            '<div class="l2"><span>Atingido: <b>'+dsReais(total)+'</b></span><span><span class="tv-rot">Meta</span> <b>'+dsReais(meta)+'</b></span></div>'+ritmo
-          : '<div class="tv-semmeta">'+(antesInicio && f.obraId ? 'A obra ainda não tinha começado neste mês.' : 'Meta do mês não definida — em Obras, preencha “Previsto do mês R$”.')+'</div>')+'</div>' : '')+
-      '<div class="tv-graf"><div class="tit"><span class="tv-rot">Dia a dia — '+esc(MESES_PT[mesN-1]||'')+(ehAtual ? '' : ' de '+ano)+'</span>'+
-        '<span class="leg"><span><i class="lf"></i>Feito</span>'+(prevDia ? '<span class="prev"><i class="lp"></i>Previsto por dia ('+diasUteis+' dias úteis): <b>'+dsReais(prevDia)+'</b></span>' : '')+'</span></div>'+
-        '<div class="tv-barras">'+barras+'</div><div class="tv-eixo">'+eixo+'</div></div>'+
-    '</div>';
-  }
   function dsPainelRender(){
     var box = document.getElementById('kpiRow'); if(!box) return;
     box.classList.add('ds-bento', 'ds-tvp');
@@ -7002,16 +6819,41 @@ html.ds #app #kpiRow.ds-tvp .tv-eixo span:nth-child(even){visibility:hidden;}
     var daObra = function(r){ return !f.obraId || r.obraId===f.obraId; };
     var vivos = (state.rdos||[]).filter(function(r){ return !r.deletedAt && !r.exemplo && daObra(r); });
     var doMes = vivos.filter(function(r){ return String(r.data||'').slice(0,7)===mes; });
+    var ant = dsMesAnterior(mes), ehAtual = mes===atual, nDias = dsDiasMes(mes), diaCorte = ehAtual ? hojeD.getDate() : nDias;
+    var doAnt = vivos.filter(function(r){ var d = String(r.data||''); return d.slice(0,7)===ant && +d.slice(8,10) <= diaCorte; });
+    var porDia = []; for(var i=0;i<nDias;i++) porDia.push({ v:0, n:0 });
     var porObra = {}, st = { aprovado:0, enviado:0, rascunho:0, rejeitado:0 }, pend = 0, pessoas = {};
     doMes.forEach(function(r){
-      var v = verValor ? dsValorRdo(r) : 0;
+      var d = +String(r.data).slice(8,10) - 1, v = verValor ? dsValorRdo(r) : 0;
+      if(porDia[d]){ porDia[d].v += v; porDia[d].n += 1; }
       var o = porObra[r.obraId] = porObra[r.obraId] || { nome:r.obraNome||'—', v:0, n:0 }; o.v += v; o.n += 1;
       if(st[r.status]!=null) st[r.status]++;
       pend += (r.ocorrencias||[]).filter(function(x){ return x && x.tipo==='Pendência'; }).length;
       if(r.data===hoje) (r.maoDeObra||[]).forEach(function(m){ if(m && m.nome) pessoas[rdoNorm(m.nome)] = 1; });
     });
-    var totN = doMes.length;
-    var hero = dsTvHero(mes, atual, hoje, verValor, f, painelMesNome(mes));
+    var totV = porDia.reduce(function(s, x){ return s + x.v; }, 0), totN = doMes.length;
+    var antV = verValor ? doAnt.reduce(function(s, r){ return s + dsValorRdo(r); }, 0) : 0, antN = doAnt.length;
+    var heroV = verValor ? totV : totN, heroA = verValor ? antV : antN;
+    var delta = heroA>0 ? Math.round((heroV - heroA)/heroA*100) : null;
+    var deltaH = delta==null ? '' : '<span class="ds-delta '+(delta>0?'up':(delta<0?'down':'eq'))+'">'+(delta>0?'▲ +':(delta<0?'▼ ':''))+delta+'%</span>';
+    var nomeMes = painelMesNome(mes);
+    // gráfico diário (SVG, escala única)
+    var largB = box.clientWidth || 900, W = Math.round(Math.max(260, Math.min(1000, (window.innerWidth > 1100 ? largB*7/12 : largB) - 50))), H = 160, base = H - 18, maxV = Math.max.apply(null, porDia.map(function(x){ return verValor ? x.v : x.n; }).concat([1]));
+    var bw = W / nDias, barras = porDia.map(function(x, i){
+      var val = verValor ? x.v : x.n, h = val>0 ? Math.max(3, (val/maxV)*(base-8)) : 2, dia = i+1;
+      var ehHoje = ehAtual && dia===hojeD.getDate();
+      var tip = String(dia).padStart(2,'0')+'/'+mes.slice(5,7)+' · '+(verValor ? dsReais(x.v) : '')+(verValor ? ' · ' : '')+x.n+' RDO'+(x.n===1?'':'s');
+      return '<g><title>'+esc(tip)+'</title><rect style="--i:'+i+'" class="gb'+(val>0?' v':'')+(ehHoje?' hoje':'')+'" x="'+(i*bw+bw*0.18).toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+(bw*0.64).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2"></rect>'+
+        ((dia===1 || dia===nDias || dia%5===0) ? '<text x="'+(i*bw+bw/2).toFixed(1)+'" y="'+(H-2)+'" text-anchor="middle">'+dia+'</text>' : '')+'</g>';
+    }).join('');
+    var graf = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+(verValor?'Produção':'RDOs')+' por dia em '+esc(nomeMes)+'">'+
+      '<defs><linearGradient id="dsGB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset=".55" stop-color="#FFB300"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>'+
+      '<linearGradient id="dsGH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BF2FF"/><stop offset="1" stop-color="#18B6FF"/></linearGradient></defs>'+
+      '<line class="gl" x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'"></line><line class="gl" x1="0" x2="'+W+'" y1="'+(base/2).toFixed(1)+'" y2="'+(base/2).toFixed(1)+'"></line>'+barras+'</svg>';
+    var hero = '<div class="ds-bx c-hero"><div class="ds-lbl">'+dsIc(verValor?'dinheiro':'arquivo','vidro')+(verValor ? 'Produção lançada' : 'RDOs lançados')+'<span class="ds-tag">'+esc(nomeMes.toUpperCase())+'</span></div>'+
+      '<div class="ds-num" data-n="'+Math.round(heroV)+'" data-f="'+(verValor?'reais':'n')+'">'+(verValor?dsReais(heroV):heroV)+'</div>'+
+      '<div class="ds-sub">'+(delta==null ? 'Sem base de comparação no mês anterior' : 'vs. '+esc(painelMesNome(ant).toLowerCase())+(ehAtual ? ' até o dia '+diaCorte : ''))+deltaH+'</div>'+
+      '<div class="ds-graf">'+graf+'</div></div>';
     // status do mês
     var tot = Math.max(1, totN), cor = { aprovado:'var(--g-verde)', enviado:'var(--g-planta)', rascunho:'var(--g-sol)', rejeitado:'var(--g-coral)' };
     var nomes = { aprovado:'Aprovados', enviado:'Enviados', rascunho:'Rascunhos', rejeitado:'Rejeitados' };
@@ -7021,14 +6863,14 @@ html.ds #app #kpiRow.ds-tvp .tv-eixo span:nth-child(even){visibility:hidden;}
     var anel = '<div class="ds-anel" title="'+pctEnv+'% enviados ou aprovados"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dsGR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DDC97"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs>'+
       '<circle class="trilho" cx="32" cy="32" r="26"></circle><circle class="arco" cx="32" cy="32" r="26" style="stroke-dashoffset:'+(CIRC*(1-pctEnv/100)).toFixed(2)+'"></circle></svg><b>'+pctEnv+'<small>%</small></b><span>enviados</span></div>';
     var bxSt = verValor
-      ? '<div class="ds-bx c-4 c-st"><div class="ds-lbl">'+dsIc('arquivo','planta')+'RDOs do mês</div><div class="ds-st-topo"><div><div class="ds-num m" data-n="'+totN+'" data-f="n">'+totN+'</div><div class="ds-sub">relatórios lançados</div></div>'+anel+'</div>'
-      : '<div class="ds-bx c-4 c-st"><div class="ds-lbl">'+dsIc('check','verde')+'Enviados no mês</div><div class="ds-st-topo"><div><div class="ds-num m" data-n="'+envN+'" data-f="n">'+envN+'</div><div class="ds-sub">de '+totN+' RDO'+(totN===1?'':'s')+' lançado'+(totN===1?'':'s')+'</div></div>'+anel+'</div>';
+      ? '<div class="ds-bx c-5 c-st"><div class="ds-lbl">'+dsIc('arquivo','planta')+'RDOs do mês</div><div class="ds-st-topo"><div><div class="ds-num m" data-n="'+totN+'" data-f="n">'+totN+'</div><div class="ds-sub">relatórios lançados</div></div>'+anel+'</div>'
+      : '<div class="ds-bx c-5 c-st"><div class="ds-lbl">'+dsIc('check','verde')+'Enviados no mês</div><div class="ds-st-topo"><div><div class="ds-num m" data-n="'+envN+'" data-f="n">'+envN+'</div><div class="ds-sub">de '+totN+' RDO'+(totN===1?'':'s')+' lançado'+(totN===1?'':'s')+'</div></div>'+anel+'</div>';
     bxSt += ''+
       '<div class="ds-split">'+(ks.length ? ks.map(function(k){ return '<i style="width:'+(st[k]/tot*100).toFixed(2)+'%;background:'+cor[k]+'" title="'+nomes[k]+': '+st[k]+'"></i>'; }).join('') : '')+'</div>'+
       '<div class="ds-leg">'+(ks.length ? ks.map(function(k){ return '<span><i style="background:'+cor[k]+'"></i>'+nomes[k]+'<b>'+st[k]+'</b></span>'; }).join('') : '<span>Nenhum RDO neste mês.</span>')+'</div></div>';
     // equipe hoje + pendências
     var nPess = Object.keys(pessoas).length, rdosHoje = vivos.filter(function(r){ return r.data===hoje; }).length;
-    var bxHoje = '<div class="ds-bx c-4 c-sol"><div class="ds-lbl">'+dsIc('pessoas','escuro')+'Hoje em campo<span class="ds-tag">'+fmtDate(hoje).slice(0,5)+'</span></div>'+
+    var bxHoje = '<div class="ds-bx c-5 c-sol"><div class="ds-lbl">'+dsIc('pessoas','escuro')+'Hoje em campo<span class="ds-tag">'+fmtDate(hoje).slice(0,5)+'</span></div>'+
       '<div class="ds-num m" data-n="'+nPess+'" data-f="n">'+nPess+'</div><div class="ds-sub">'+(rdosHoje ? 'colaboradores em '+rdosHoje+' RDO'+(rdosHoje===1?'':'s')+' de hoje' : 'Nenhum RDO lançado hoje ainda')+
       (pend ? ' · <b class="ds-pend">'+pend+' pendência'+(pend===1?'':'s')+'</b> no mês' : '')+'</div></div>';
     // ranking de obras
