@@ -2099,11 +2099,11 @@ html.ds body:not(.nav-mini) #app .topbar .brand-logo{height:8px;width:68px;max-w
 html.ds .mob-bar .brand-logo, html.ds #app .mob-bar .brand-logo{height:8px;width:68px;object-fit:fill;}
 html.ds #loginScreen .ds-login-arte img{height:24px;}
 @media (max-width:1024px){ html.ds body #app .topbar .brand-logo{height:8px;width:68px;max-width:none;object-fit:fill;} }
-/* v98: Painel no mesmo modelo, com as cores do painel da TV (preto, amarelo #FFCA00, verde e vermelho), nos dois temas */
-html.ds #app #kpiRow.ds-tvp{--tv-fundo:#0b0b0b;--tv-cartao:#141414;--tv-borda:#222;--tv-faixa:#1a1a1a;--tv-linha:#262626;--tv-cinza:#a3a3a3;--tv-cinza2:#d4d4d4;--tv-am:#FFCA00;--tv-verde:#3fbf6a;--tv-verm:#e0605a;
---g-verde:#3fbf6a;--g-planta:#FFCA00;--g-sol:#6b6b6b;--g-coral:#e0605a;--g-violeta:#FFCA00;--g-ciano:#FFCA00;}
-html.ds #app #kpiRow.ds-tvp .ds-bx{background:var(--tv-cartao);border:1px solid var(--tv-borda);color:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;}
-html.ds #app #kpiRow.ds-tvp .ds-bx:hover{transform:none;border-color:#333;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);}
+/* v100: Painel com as cores da TV em cinza chumbo ( amarelo #FFCA00, verde e vermelho), nos dois temas */
+html.ds #app #kpiRow.ds-tvp{--tv-fundo:#25272b;--tv-cartao:#2e3035;--tv-borda:#3b3e44;--tv-faixa:#35383d;--tv-linha:#44474e;--tv-cinza:#b4b7bd;--tv-cinza2:#d4d4d4;--tv-am:#FFCA00;--tv-verde:#3fbf6a;--tv-verm:#e0605a;
+--g-verde:#3fbf6a;--g-planta:#FFCA00;--g-sol:#7c8088;--g-coral:#e0605a;--g-violeta:#FFCA00;--g-ciano:#FFCA00;}
+html.ds #app #kpiRow.ds-tvp .ds-bx{background:var(--tv-cartao);border:1px solid var(--tv-borda);color:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none;}
+html.ds #app #kpiRow.ds-tvp .ds-bx:hover{transform:none;border-color:#4b4f56;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);}
 html.ds #app #kpiRow.ds-tvp .ds-bx::before, html.ds #app #kpiRow.ds-tvp .ds-bx::after{display:none;}
 html.ds #app #kpiRow.ds-tvp .ds-lbl{color:var(--tv-cinza);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;}
 html.ds #app #kpiRow.ds-tvp .ds-lbl .ds-tag{color:var(--tv-cinza);font-family:var(--ds-font);letter-spacing:.06em;}
@@ -2111,7 +2111,7 @@ html.ds #app #kpiRow.ds-tvp .ds-num{color:#fff;font-weight:900;letter-spacing:-.
 html.ds #app #kpiRow.ds-tvp .ds-sub{color:var(--tv-cinza);}
 html.ds #app #kpiRow.ds-tvp .ds-ic{background:rgba(255,202,0,.12);border:1px solid rgba(255,202,0,.28);color:var(--tv-am);box-shadow:none;}
 html.ds #app #kpiRow.ds-tvp .ds-ic .ds-ico{color:var(--tv-am);}
-html.ds #app #kpiRow.ds-tvp .ds-kbd{background:#1f1f1f;border-color:#333;color:var(--tv-cinza);}
+html.ds #app #kpiRow.ds-tvp .ds-kbd{background:#383b41;border-color:#4b4f56;color:var(--tv-cinza);}
 /* RDOs do mês */
 html.ds #app #kpiRow.ds-tvp .ds-anel .trilho{stroke:var(--tv-linha);}
 html.ds #app #kpiRow.ds-tvp .ds-anel .arco{stroke:var(--tv-am);filter:drop-shadow(0 0 6px rgba(255,202,0,.45));}
@@ -2135,21 +2135,21 @@ html.ds #app #kpiRow.ds-tvp .ds-rank li i u, html.ds #app #kpiRow.ds-tvp .ds-ran
 html.ds #app #kpiRow.ds-tvp .ds-vazio{color:var(--tv-cinza);}
 /* atividade recente */
 html.ds #app #kpiRow.ds-tvp .ds-ativ::before{background:var(--tv-linha);opacity:1;}
-html.ds #app #kpiRow.ds-tvp .ds-ativ li:hover, html.ds #app #kpiRow.ds-tvp .ds-ativ li:focus-visible{background:#1c1c1c;}
+html.ds #app #kpiRow.ds-tvp .ds-ativ li:hover, html.ds #app #kpiRow.ds-tvp .ds-ativ li:focus-visible{background:#383b41;}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .t, html.ds #app #kpiRow.ds-tvp .ds-ativ .t b{color:#fff;}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .t span, html.ds #app #kpiRow.ds-tvp .ds-ativ time{color:var(--tv-cinza);}
-html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-dot{background:#6b6b6b;box-shadow:0 0 0 4px var(--tv-cartao);}
+html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-dot{background:#7c8088;box-shadow:0 0 0 4px var(--tv-cartao);}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-dot.aprovado{background:var(--tv-verde);box-shadow:0 0 0 4px var(--tv-cartao), 0 0 8px rgba(63,191,106,.6);}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-dot.enviado{background:var(--tv-am);box-shadow:0 0 0 4px var(--tv-cartao), 0 0 8px rgba(255,202,0,.6);}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-dot.rascunho{background:#8a8a8a;box-shadow:0 0 0 4px var(--tv-cartao);}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-dot.rejeitado{background:var(--tv-verm);box-shadow:0 0 0 4px var(--tv-cartao), 0 0 8px rgba(224,96,90,.6);}
-html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-st{background:#222;color:var(--tv-cinza);}
+html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-st{background:#3b3e44;color:var(--tv-cinza);}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-st.aprovado{background:rgba(63,191,106,.14);color:#5fd68a;}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-st.enviado{background:rgba(255,202,0,.12);color:var(--tv-am);}
 html.ds #app #kpiRow.ds-tvp .ds-ativ .ds-st.rejeitado{background:rgba(224,96,90,.16);color:#ff8a84;}
 /* atalhos */
 html.ds #app #kpiRow.ds-tvp .ds-atalho{background:var(--tv-faixa);border:1px solid var(--tv-linha);color:#fff;}
-html.ds #app #kpiRow.ds-tvp .ds-atalho:hover{background:#1f1f1f;border-color:var(--tv-am);box-shadow:none;}
+html.ds #app #kpiRow.ds-tvp .ds-atalho:hover{background:#3b3e44;border-color:var(--tv-am);box-shadow:none;}
 html.ds #app #kpiRow.ds-tvp .ds-atalho .ds-ic{background:rgba(255,202,0,.12);border:1px solid rgba(255,202,0,.28);color:var(--tv-am);}
 html.ds #app #kpiRow.ds-tvp .ds-atalho .ds-ir{color:var(--tv-am);}
 /* produção do mês: cartão principal com as cores da TV */
@@ -2160,13 +2160,13 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-num{color:var(--tv-am);}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-sub{color:var(--tv-cinza);}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.up{background:rgba(63,191,106,.16);color:#5fd68a;border:1px solid rgba(63,191,106,.35);}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.down{background:rgba(224,96,90,.16);color:#ff8a84;border:1px solid rgba(224,96,90,.35);}
-html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.eq{background:#222;color:var(--tv-cinza2);border:1px solid #333;}
-html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb{fill:#1f1f1f;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-delta.eq{background:#3b3e44;color:var(--tv-cinza2);border:1px solid #4b4f56;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb{fill:#3b3e44;}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb.v{fill:var(--tv-am);}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gb.hoje{fill:var(--tv-am);filter:drop-shadow(0 0 6px rgba(255,202,0,.6));}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf g:hover .gb{fill:#ffe066;}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gl{stroke:var(--tv-linha);}
-html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#737373;}
+html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
 </style>
 <script>
   (function(){
