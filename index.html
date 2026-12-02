@@ -2191,6 +2191,16 @@ html.ds[data-theme="dark"] #app .page-head{background:linear-gradient(90deg,#5d6
 html:root.ds:not([data-theme="dark"]){--paper:#BDC0C5;--ds-glow1:rgba(255,255,255,0);--ds-glow2:rgba(255,255,255,0);--ds-glow3:rgba(255,255,255,0);}
 html.ds .aj-fab{background:linear-gradient(135deg,#FFE04F 0%,#FFC21A 55%,#FFB000 100%) !important;color:#1A1300 !important;box-shadow:0 14px 30px -10px rgba(255,150,0,.75) !important;}
 html.ds:not([data-theme="dark"]) #app .page-head p, html.ds:not([data-theme="dark"]) #app .ds-crumb{color:#3f4552;}
+/* v107: tema escuro em cinza chumbo (sem o azul) */
+html:root.ds[data-theme="dark"]{--paper:#232528;--surface:#2f3237;--surface-2:#34373c;--surface-3:#3d4046;--line:#43464c;--line-soft:#393c41;--ink:#ECEDEF;--ink-soft:#C9CCD1;--steel:#A3A7AE;--muted:#A3A7AE;--ds-card:#2f3237;--ds-glow1:rgba(0,0,0,0);--ds-glow2:rgba(0,0,0,0);--ds-glow3:rgba(0,0,0,0);--ds-hover:rgba(255,255,255,.05);--ds-grid:rgba(255,255,255,.08);--pm-glass:rgba(47,50,55,.92);--scrollbar-thumb:#55585f;--status-draft-bg:#3a3d43;}
+html.ds[data-theme="dark"] #app .card{background:var(--ds-card);}
+html.ds[data-theme="dark"] #app .field input:not([type=checkbox]):not([type=radio]), html.ds[data-theme="dark"] #app .field select, html.ds[data-theme="dark"] #app .field textarea,
+html.ds[data-theme="dark"] .modal .field input:not([type=checkbox]):not([type=radio]), html.ds[data-theme="dark"] .modal .field select, html.ds[data-theme="dark"] .modal .field textarea{background:#26282c;border-color:#4a4d54;}
+html.ds[data-theme="dark"] #app table.rdo-list th, html.ds[data-theme="dark"] #app .readtable th, html.ds[data-theme="dark"] #app .med-tab th, html.ds[data-theme="dark"] #app .pl-tabela th{background:#2a2d31;}
+html.ds[data-theme="dark"] #app .btn.ghost, html.ds[data-theme="dark"] .modal .btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);}
+html.ds[data-theme="dark"] #app .ds-busca, html.ds[data-theme="dark"] #app .ds-top-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);}
+html.ds[data-theme="dark"] #app .ds-top{border-bottom-color:var(--line);}
+html.ds[data-theme="dark"] #app .admin-aviso, html.ds[data-theme="dark"] #app .notif-sugestao{background:var(--surface);border-color:var(--line);}
 </style>
 <script>
   (function(){
