@@ -2201,6 +2201,15 @@ html.ds[data-theme="dark"] #app .btn.ghost, html.ds[data-theme="dark"] .modal .b
 html.ds[data-theme="dark"] #app .ds-busca, html.ds[data-theme="dark"] #app .ds-top-btn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);}
 html.ds[data-theme="dark"] #app .ds-top{border-bottom-color:var(--line);}
 html.ds[data-theme="dark"] #app .admin-aviso, html.ds[data-theme="dark"] #app .notif-sugestao{background:var(--surface);border-color:var(--line);}
+/* v108: avisos (mensagens que aparecem no canto e faixas de aviso) em cinza chumbo com letra branca */
+html.ds #app .toast, html.ds .toast{background:#2e3035 !important;color:#fff !important;border:1px solid #43464c;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);}
+html.ds .toast *{color:inherit;}
+html.ds .toast.info::before{background:#d4d6da;box-shadow:0 0 0 3px rgba(212,214,218,.18);}
+html.ds #app .admin-aviso, html.ds #app .notif-sugestao, html.ds[data-theme="dark"] #app .admin-aviso, html.ds[data-theme="dark"] #app .notif-sugestao{background:#2e3035;color:#fff;border:1px solid #3b3e44;border-left:3px solid #FFC21A;box-shadow:0 10px 24px -16px rgba(0,0,0,.5);}
+html.ds #app .admin-aviso :is(div,span,p,b,strong,small,label), html.ds #app .notif-sugestao :is(div,span,p,b,strong,small,label){color:#fff;}
+html.ds #app .admin-aviso a, html.ds #app .notif-sugestao a{color:#FFCA00;}
+html.ds #app .admin-aviso .btn.ghost, html.ds #app .notif-sugestao .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none;}
+html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff;}
 </style>
 <script>
   (function(){
