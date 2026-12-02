@@ -2347,6 +2347,7 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
             <div class="field" id="obraTabelaField" style="display:none;"><label>Qual tabela é correta para esse cliente?</label><select id="obraTabela"><option value="">Selecione a tabela…</option></select></div>
             <div class="field full"><label>Complemento</label><input type="text" id="obraContrato" placeholder="Ex: Torre 03 / Bloco C"></div>
           </div>
+          <p class="hint" id="obraPlanNovaHint" style="display:none;margin-top:10px;">📄 Depois de clicar em <b>Salvar obra</b>, abre a tela para escolher o Excel da planilha de serviços desta obra. Você confere os itens antes de gravar.</p>
           <p class="hint" id="obraSemClienteHint" style="display:none;margin-top:10px;">Nenhum cliente cadastrado ainda. <a href="#" data-goto="clientes">Cadastre um cliente</a> antes de registrar a obra.</p>
           <div class="form-actions"><button type="submit" class="btn primary">Salvar obra</button></div>
         </form>
@@ -3913,9 +3914,19 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
     if(!el) return;
     var atual = el.value, box = document.getElementById('obraTabelaField');
     el.innerHTML = tabelaPerguntaOptionsHtml(atual);
+    // v102: o administrador pode cadastrar uma planilha nova já no cadastro da obra
+    if(tabelasPrecoCfg.db && typeof ehAdmin==='function' && ehAdmin()){
+      el.insertAdjacentHTML('beforeend', '<option value="__nova">＋ Planilha nova (anexar o Excel)</option>');
+      if(atual==='__nova') el.value = '__nova';
+    }
     el.required = !!tabelasPrecoCfg.db;
     if(box) box.style.display = tabelasPrecoCfg.db ? '' : 'none';
     if(!el.value) obraTabelaPrefill();
+    obraPlanNovaHint();
+  }
+  function obraPlanNovaHint(){
+    var el = document.getElementById('obraTabela'), hn = document.getElementById('obraPlanNovaHint');
+    if(hn) hn.style.display = (el && el.value==='__nova') ? '' : 'none';
   }
   // Itens da tabela vigente que a obra pode contratar/usar. Se o banco ainda não tem a coluna 'tabela'
   // (migration 025 não executada), devolve tudo, como antes.
@@ -7351,7 +7362,8 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
     if(hint) hint.style.display = state.clientes.length===0 ? '' : 'none';
     var tsx = document.getElementById('obraTabela'); if(tsx && !tsx.value) obraTabelaPrefill();
   }
-  document.getElementById('obraCliente').addEventListener('change', obraTabelaPrefill);
+  document.getElementById('obraCliente').addEventListener('change', function(){ obraTabelaPrefill(); obraPlanNovaHint(); });
+  document.getElementById('obraTabela').addEventListener('change', obraPlanNovaHint);
   document.getElementById('obraForm').addEventListener('submit', function(e){
     e.preventDefault();
     if(!obrasGestaoCanAccess()){ toast('Você não tem permissão para cadastrar/editar obras.','error'); return; }
@@ -7369,16 +7381,23 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
       contrato: document.getElementById('obraContrato').value.trim(),
       status: 'ativa'
     };
-    var tabSel = document.getElementById('obraTabela');
+    var tabSel = document.getElementById('obraTabela'), planNova = false;
     if(tabelasPrecoCfg.db){
       if(!tabSel || !tabSel.value){ toast('Escolha qual tabela é correta para esse cliente.','error'); return; }
-      novaObra.tabela_preco = tabSel.value;
+      if(tabSel.value==='__nova') planNova = true;   // a planilha é gravada logo depois, na tela de anexar
+      else novaObra.tabela_preco = tabSel.value;
     }
-    supabaseClient.from('obras').insert(novaObra).then(function(res){
+    supabaseClient.from('obras').insert(novaObra).select('id').then(function(res){
       if(res.error){ toast('Erro ao salvar obra: '+res.error.message,'error'); return; }
-      toast('Obra cadastrada.','ok');
-      e.target.reset();
-      loadObras();
+      var novoId = res.data && res.data[0] && res.data[0].id;
+      toast(planNova ? 'Obra cadastrada. Agora escolha o Excel da planilha de serviços.' : 'Obra cadastrada.','ok');
+      e.target.reset(); obraPlanNovaHint();
+      Promise.resolve(loadObras()).then(function(){
+        if(!planNova) return;
+        if(!novoId){ var ach = (state.obras||[]).filter(function(o){ return o.nome===novaObra.nome && o.clienteId===novaObra.cliente_id; }).sort(function(a, b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); })[0]; novoId = ach && ach.id; }
+        if(novoId) plAbrir(novoId);
+        else toast('Obra salva. Para anexar a planilha, use “📄 Anexar planilha” no cartão da obra.','info');
+      });
     });
   });
 
