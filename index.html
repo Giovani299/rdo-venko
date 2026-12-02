@@ -2169,6 +2169,24 @@ html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf .gl{stroke:var(--tv-linha);}
 html.ds #app #kpiRow.ds-tvp .c-hero .ds-graf text{fill:#9a9ea6;}
 /* v101: no computador o tema fica só no botão do canto superior direito; no celular (sem a barra de cima) o botão do menu continua */
 @media (min-width:1025px){ html.ds #app .side-rodape .theme-toggle{display:none !important;} html.ds #app .side-rodape{justify-content:flex-end;} html.ds body.nav-mini #app .side-rodape{justify-content:center;} }
+/* v103: menu lateral e cabeçalho do celular em cinza chumbo; linha do título em preto */
+html.ds #app .topbar, html.ds .mob-bar{--sb-ink:#ECEDEF;--sb-mut:#a7aab0;--sb-tit:#8b8f97;--sb-line:rgba(255,255,255,.10);--sb-hover:rgba(255,255,255,.07);--sb-y:#FFC21A;}
+html.ds #app .topbar{background:radial-gradient(360px 260px at 100% 100%, rgba(255,194,26,.06), transparent 60%), linear-gradient(180deg,#383b41 0%,#2d3035 100%);border-right:1px solid #24262a;box-shadow:inset -1px 0 0 rgba(255,255,255,.05), 14px 0 40px -30px rgba(0,0,0,.6);}
+html.ds #app .topbar .tab-btn{color:#d6d8dc;}
+html.ds #app .topbar .tab-btn .nav-ico{color:#a3a7ae;}
+html.ds #app .topbar .tab-btn:hover{background:rgba(255,255,255,.07);color:#fff;}
+html.ds #app .topbar .tab-btn:hover .nav-ico{color:#fff;}
+html.ds #app .topbar .nav-tit{color:#8b8f97;}
+html.ds #app .topbar .user-box .btn, html.ds #app .topbar .notif-btn, html.ds #app .side-rodape .theme-toggle, html.ds #app .nav-mini-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e6e7ea;}
+html.ds #app .topbar .user-box .btn:hover, html.ds #app .topbar .notif-btn:hover, html.ds #app .side-rodape .theme-toggle:hover, html.ds #app .nav-mini-btn:hover{background:rgba(255,255,255,.12);color:#fff;}
+html.ds body.nav-mini #app .topbar .tab-btn .nav-txt{background:#2e3035;border-color:rgba(255,255,255,.16);color:#ECEDEF;}
+@media (max-width:1024px){
+html.ds .mob-bar, html.ds #app .mob-bar{background:linear-gradient(180deg,#383b41,#2e3136);border-bottom:1px solid #24262a;}
+html.ds .mob-menu, html.ds .mob-bar .notif-btn{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.14) !important;color:#ECEDEF !important;}
+html.ds #app .topbar{background:linear-gradient(180deg,#383b41 0%,#2d3035 100%);}
+}
+html.ds #app .page-head{background:linear-gradient(90deg,#111 0%,#111 30%,rgba(17,17,17,0) 62%) left bottom/100% 2px no-repeat;}
+html.ds[data-theme="dark"] #app .page-head{background:linear-gradient(90deg,#5d6168 0%,#5d6168 30%,rgba(93,97,104,0) 62%) left bottom/100% 2px no-repeat;}
 </style>
 <script>
   (function(){
