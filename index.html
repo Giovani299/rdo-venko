@@ -655,39 +655,278 @@
   .ponto-cont{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);}
   .ponto-cont b{font-variant-numeric:tabular-nums;color:var(--ink);}
   .ponto-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-top:12px;}
-  /* v111: Ferramentas — controle patrimonial diário */
+  /* v112: Ferramentas — visual premium (controle patrimonial diário) */
+  #view-ferramentas, .fz-tela{
+    --fz-verde:var(--status-approved,#067A52); --fz-verde-bg:var(--status-approved-bg,#DFF7EC);
+    --fz-verm:var(--status-rejected,#C01E42); --fz-verm-bg:var(--status-rejected-bg,#FFE8ED);
+    --fz-azul:var(--status-sent,#2550F0); --fz-azul-bg:var(--status-sent-bg,#E7EDFF);
+    --fz-amb:#A86400; --fz-amb-bg:#FFF2D6; --fz-amb-forte:#F5A400;
+    --fz-cinza:var(--status-draft,#5B6788); --fz-cinza-bg:var(--status-draft-bg,#EDF0F8);
+    --fz-card:var(--ds-card,var(--surface)); --fz-r:16px;
+    --fz-sombra:0 1px 2px rgba(16,30,90,.05), 0 12px 32px -20px rgba(22,44,140,.35);
+    --fz-sombra-hover:0 2px 6px rgba(16,30,90,.07), 0 22px 44px -22px rgba(22,44,140,.45);
+    --fz-num:'Big Shoulders Display','Arial Narrow',sans-serif;
+    --fz-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  html[data-theme="dark"] #view-ferramentas, html[data-theme="dark"] .fz-tela{
+    --fz-amb:#FFB84D; --fz-amb-bg:rgba(255,184,77,.13);
+    --fz-sombra:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -22px rgba(0,0,0,.85);
+    --fz-sombra-hover:0 2px 6px rgba(0,0,0,.45), 0 26px 50px -22px rgba(0,0,0,.95);
+  }
+  .fz-ico{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ----- botões (só nesta tela e nas telas de conferência) ----- */
+  #app #view-ferramentas .btn, html .fz-tela .btn{
+    height:40px;padding:0 16px;border-radius:11px;font:650 13.5px/1 Inter,system-ui,sans-serif;letter-spacing:-.005em;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer;
+    background:var(--surface);color:var(--ink);border:1px solid var(--line);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 1px 2px rgba(16,30,90,.06);
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, filter .2s ease;filter:none;
+  }
+  #app #view-ferramentas .btn .fz-ico, html .fz-tela .btn .fz-ico{width:17px;height:17px;stroke-width:2;}
+  #app #view-ferramentas .btn:hover:not(:disabled), html .fz-tela .btn:hover:not(:disabled){
+    transform:translateY(-1px);background:color-mix(in srgb, var(--c-planta,#2B59FF) 6%, var(--surface));
+    border-color:color-mix(in srgb, var(--c-planta,#2B59FF) 40%, var(--line));color:var(--ink);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 10px 20px -14px rgba(43,89,255,.7);filter:none;
+  }
+  #app #view-ferramentas .btn:active:not(:disabled), html .fz-tela .btn:active:not(:disabled){transform:translateY(0) scale(.98);}
+  #app #view-ferramentas .btn.primary, html .fz-tela .btn.primary{
+    background:linear-gradient(180deg,#FFD94F 0%,#FFC21A 52%,#F7B200 100%);color:#1E1500;border-color:rgba(150,100,0,.35);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 -1px 0 rgba(150,95,0,.18) inset, 0 1px 2px rgba(120,80,0,.18), 0 10px 22px -12px rgba(245,165,0,.95);
+  }
+  #app #view-ferramentas .btn.primary:hover:not(:disabled), html .fz-tela .btn.primary:hover:not(:disabled){
+    background:linear-gradient(180deg,#FFE070 0%,#FFCB2E 52%,#FFB800 100%);color:#1E1500;border-color:rgba(150,100,0,.45);
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 -1px 0 rgba(150,95,0,.18) inset, 0 2px 4px rgba(120,80,0,.2), 0 16px 28px -12px rgba(245,165,0,1);
+  }
+  #app #view-ferramentas .btn.sm, html .fz-tela .btn.sm{height:34px;padding:0 12px;font-size:12.5px;border-radius:10px;gap:6px;}
+  #app #view-ferramentas .btn.sm .fz-ico, html .fz-tela .btn.sm .fz-ico{width:15px;height:15px;}
+  #app #view-ferramentas .btn:disabled, html .fz-tela .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;filter:grayscale(.3);}
+  #app #view-ferramentas .btn:focus-visible, html .fz-tela .btn:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(43,89,255,.25);}
+  html[data-theme="dark"] #app #view-ferramentas .btn:not(.primary), html[data-theme="dark"] .fz-tela .btn:not(.primary){background:rgba(120,150,255,.07);border-color:rgba(130,160,255,.2);box-shadow:none;}
+  html[data-theme="dark"] #app #view-ferramentas .btn:not(.primary):hover:not(:disabled), html[data-theme="dark"] .fz-tela .btn:not(.primary):hover:not(:disabled){background:rgba(120,150,255,.14);border-color:rgba(140,170,255,.45);}
+
+  /* ----- cabeçalho e abas ----- */
+  .fz-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--venko-yellow-deep,#8F5D00);}
+  html[data-theme="dark"] .fz-eyebrow{color:#FFC94D;}
+  .fz-eyebrow .fz-ico{width:14px;height:14px;}
+  .fz-head h1{margin-top:4px;}
+  .fz-tabs{display:inline-flex;gap:4px;padding:5px;background:var(--fz-card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--fz-sombra);max-width:100%;overflow-x:auto;scrollbar-width:none;}
+  .fz-tabs::-webkit-scrollbar{display:none;}
+  .fz-tabs button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:11px;background:transparent;color:var(--ink-soft);font:600 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease;}
+  .fz-tabs button:hover{background:var(--surface-2);color:var(--ink);}
+  .fz-tabs button.ativo{background:var(--g-noite,linear-gradient(145deg,#0A1652 0%,#1430B5 55%,#2563FF 100%));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset, 0 10px 22px -12px rgba(20,48,181,.9);}
+  .fz-tabs button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(43,89,255,.3);}
+  .fz-tabs .fz-ico{width:17px;height:17px;}
+  .fz-badge{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 Inter,sans-serif;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);font-variant-numeric:tabular-nums;}
+  .fz-tabs button.ativo .fz-badge{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22);color:#fff;}
+  .fz-badge.fz-badge-alerta{background:#FFC21A;border-color:#E0A800;color:#1E1500;}
+  .fz-tabs button.ativo .fz-badge.fz-badge-alerta{background:#FFC21A;border-color:#FFC21A;color:#1E1500;}
+  .fz-corpo{margin-top:18px;display:flex;flex-direction:column;gap:18px;}
+
+  /* ----- resumo do dia ----- */
+  .fz-hero{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.4fr);gap:18px;align-items:stretch;padding:20px;border-radius:20px;border:1px solid var(--line);
+    background:radial-gradient(600px 220px at 0% 0%, color-mix(in srgb, var(--c-planta,#2B59FF) 9%, transparent), transparent 70%), radial-gradient(420px 200px at 100% 100%, rgba(255,194,26,.10), transparent 70%), var(--fz-card);
+    box-shadow:var(--fz-sombra);}
+  .fz-hero-dia{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0;}
+  .fz-hero-dia strong{font-size:25px;line-height:1.1;font-weight:750;letter-spacing:-.03em;color:var(--ink);text-wrap:balance;}
+  .fz-hero-dia strong::first-letter{text-transform:uppercase;}
+  .fz-hero-sub{font-size:12.5px;color:var(--steel,var(--muted));}
+  .fz-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  .fz-kpi{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 14px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:0;overflow:hidden;}
+  html[data-theme="dark"] .fz-kpi{background:rgba(120,150,255,.05);}
+  .fz-kpi b{font-family:var(--fz-num);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:6px;}
+  .fz-kpi b small{font-size:20px;font-weight:700;color:var(--steel,var(--muted));margin-left:1px;}
+  .fz-kpi b.fz-kpi-moeda{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fz-kpi-l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--steel,var(--muted));}
+  .fz-kpi-ic{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 16px -10px var(--ic-s,rgba(0,0,0,.4)), inset 0 1px 0 rgba(255,255,255,.3);}
+  .fz-kpi-ic .fz-ico{width:16px;height:16px;stroke-width:2.1;}
+  .fz-kpi-ic.azul{background:var(--g-planta,linear-gradient(135deg,#1E3BFF,#16B4FF));--ic-s:rgba(43,89,255,.85);}
+  .fz-kpi-ic.verde{background:var(--g-verde,linear-gradient(135deg,#0BB37C,#3DDC97));--ic-s:rgba(16,185,129,.8);}
+  .fz-kpi-ic.violeta{background:var(--g-violeta,linear-gradient(135deg,#6246FF,#A26BFF));--ic-s:rgba(124,92,255,.85);}
+  .fz-kpi-ic.coral{background:var(--g-coral,linear-gradient(135deg,#FF3D67,#FF8A5B));--ic-s:rgba(255,61,103,.8);}
+  .fz-kpi-bar{position:absolute;left:14px;right:14px;bottom:9px;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden;}
+  .fz-kpi-bar i{display:block;height:100%;border-radius:inherit;background:var(--g-verde,#10B981);transition:width .4s ease;}
+  .fz-kpi:has(.fz-kpi-bar){padding-bottom:20px;}
+  .fz-kpi.fz-kpi-alerta{border-color:color-mix(in srgb, var(--fz-verm) 35%, var(--line));background:linear-gradient(180deg, color-mix(in srgb, var(--fz-verm) 7%, transparent), transparent 70%), var(--surface);}
+  .fz-kpi.fz-kpi-alerta b{color:var(--fz-verm);}
+  .fz-kpis-cad{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .fz-kpis-cad .fz-kpi{box-shadow:var(--fz-sombra);background:var(--fz-card);flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:2px;}
+  .fz-kpis-cad .fz-kpi b{margin:0;order:2;font-size:30px;}
+  .fz-kpis-cad .fz-kpi b.fz-kpi-moeda{font-size:24px;}
+  .fz-kpis-cad .fz-kpi .fz-kpi-ic{order:1;width:40px;height:40px;border-radius:12px;}
+  .fz-kpis-cad .fz-kpi .fz-kpi-l{order:3;flex-basis:100%;padding-left:52px;margin-top:-4px;}
+  .fz-sel{position:relative;display:inline-flex;align-items:center;min-width:0;}
+  .fz-sel>.fz-ico{position:absolute;left:12px;color:var(--steel,var(--muted));pointer-events:none;width:15px;height:15px;}
+  #app #view-ferramentas .fz-sel select{height:42px;padding:0 34px 0 34px;border-radius:11px;width:100%;min-width:0;font-size:13.5px;}
+  .fz-hero-dia .fz-sel{margin-top:8px;max-width:320px;}
+
+  /* ----- seção por obra ----- */
+  .fz-sec{display:flex;align-items:center;gap:10px;margin:4px 0 -4px;}
+  .fz-sec>.fz-ico{width:28px;height:28px;padding:6px;border-radius:9px;background:var(--surface);border:1px solid var(--line);color:var(--venko-yellow-deep,#8F5D00);box-sizing:border-box;}
+  html[data-theme="dark"] .fz-sec>.fz-ico{color:#FFC94D;background:rgba(120,150,255,.06);}
+  .fz-sec h3{margin:0;font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fz-sec span{font-size:12px;color:var(--steel,var(--muted));white-space:nowrap;}
+  .fz-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+  .fz-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start;}
+
+  /* ----- card da equipe ----- */
+  .fz-team,.fz-tool{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--fz-r);background:var(--fz-card);border:1px solid var(--line);box-shadow:var(--fz-sombra);overflow:hidden;transition:transform .2s ease, box-shadow .25s ease, border-color .25s ease;min-width:0;}
+  .fz-team:hover,.fz-tool:hover{transform:translateY(-2px);box-shadow:var(--fz-sombra-hover);border-color:color-mix(in srgb, var(--c-planta,#2B59FF) 22%, var(--line));}
+  .fz-team::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--fz-faixa,transparent);}
+  .fz-team.fz-s-verde{--fz-faixa:var(--g-verde,var(--fz-verde));--fz-cor:var(--fz-verde);}
+  .fz-team.fz-s-amarelo{--fz-faixa:linear-gradient(90deg,#FFD84D,#FFB300);--fz-cor:var(--fz-amb-forte);}
+  .fz-team.fz-s-vermelho{--fz-faixa:var(--g-coral,var(--fz-verm));--fz-cor:var(--fz-verm);}
+  .fz-team.fz-s-azul{--fz-faixa:var(--g-planta,var(--fz-azul));--fz-cor:var(--fz-azul);}
+  .fz-team.fz-s-cinza{--fz-faixa:var(--line);--fz-cor:var(--fz-cinza);}
+  .fz-team.fz-s-cinza .fz-mono{filter:grayscale(1);opacity:.75;}
+  .fz-team-top,.fz-tool-top{display:flex;align-items:center;gap:12px;min-width:0;}
+  .fz-mono{flex:none;width:48px;height:48px;border-radius:14px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    background:var(--g-noite,linear-gradient(145deg,#0A1652,#1430B5 55%,#2563FF));color:#FFD84D;font:800 21px/1 var(--fz-num);letter-spacing:.01em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 10px 20px -12px rgba(20,48,181,.9);}
+  .fz-mono small{font:700 8.5px/1 Inter,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.62);}
+  .fz-team-nome,.fz-tool-nome{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;}
+  .fz-team-nome b,.fz-tool-nome b{font-size:15.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);overflow-wrap:anywhere;line-height:1.25;}
+  .fz-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12.5px;color:var(--steel,var(--muted));}
+  .fz-meta .fz-ico{width:14px;height:14px;}
+  .fz-meta>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+  .fz-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;margin:0 3px;}
+  .fz-status{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px 0 9px;border-radius:999px;font-size:12.5px;font-weight:650;background:var(--fz-cinza-bg);color:var(--fz-cinza);border:1px solid color-mix(in srgb, currentColor 22%, transparent);}
+  .fz-status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);}
+  .fz-status.fz-verde{background:var(--fz-verde-bg);color:var(--fz-verde);}
+  .fz-status.fz-amarelo{background:var(--fz-amb-bg);color:var(--fz-amb);}
+  .fz-status.fz-vermelho{background:var(--fz-verm-bg);color:var(--fz-verm);}
+  .fz-status.fz-azul{background:var(--fz-azul-bg);color:var(--fz-azul);}
+  .fz-trilha{list-style:none;margin:0;padding:6px 14px;display:flex;flex-direction:column;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  html[data-theme="dark"] .fz-trilha{background:rgba(120,150,255,.05);}
+  .fz-p{position:relative;display:flex;align-items:center;gap:12px;padding:9px 0;min-width:0;}
+  .fz-p+.fz-p{border-top:1px dashed var(--line);}
+  .fz-p+.fz-p::before{content:"";position:absolute;left:15px;top:-9px;width:2px;height:16px;background:var(--line);border-radius:2px;}
+  .fz-p>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
+  .fz-p-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;}
+  .fz-p b{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;}
+  .fz-p small{font-size:12px;color:var(--steel,var(--muted));line-height:1.3;}
+  .fz-p-ic{position:relative;z-index:1;flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);color:var(--fz-cinza);}
+  .fz-p-ic .fz-ico{width:15px;height:15px;stroke-width:2.2;}
+  .fz-p-ok .fz-p-ic{background:var(--g-verde,var(--fz-verde));border-color:transparent;color:#fff;box-shadow:0 6px 14px -8px rgba(16,185,129,.9);}
+  .fz-p-ok small{color:var(--fz-verde);font-weight:600;}
+  .fz-p-div .fz-p-ic{background:var(--g-coral,var(--fz-verm));border-color:transparent;color:#fff;box-shadow:0 6px 14px -8px rgba(255,61,103,.9);}
+  .fz-p-div small{color:var(--fz-verm);font-weight:600;}
+  .fz-p-pend .fz-p-ic{background:#FFC21A;border-color:transparent;color:#1E1500;box-shadow:0 0 0 4px rgba(255,194,26,.22);}
+  .fz-p-pend b{color:var(--fz-amb);}
+  .fz-p-bloq b,.fz-p-off b{color:var(--steel,var(--muted));font-weight:600;}
+  .fz-team-acoes,.fz-tool-acoes{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;margin-top:auto;border-top:1px solid var(--line-soft,var(--line));}
+  #app #view-ferramentas .fz-team-acoes .btn.primary{flex:1 1 180px;}
+  #app #view-ferramentas .fz-team-acoes .btn:not(.primary){flex:0 1 auto;}
+  .fz-ck .fz-team-acoes{justify-content:flex-end;}
+  #app #view-ferramentas .fz-ck .fz-team-acoes .btn.primary{flex:0 0 auto;min-width:120px;}
+
+  /* ----- pendências de dias anteriores ----- */
+  .fz-aviso{border-radius:18px;padding:16px 18px;border:1px solid color-mix(in srgb, var(--fz-verm) 28%, var(--line));
+    background:linear-gradient(180deg, color-mix(in srgb, var(--fz-verm) 7%, transparent), transparent 120px), var(--fz-card);box-shadow:var(--fz-sombra);display:flex;flex-direction:column;gap:12px;}
+  .fz-aviso-top{display:flex;align-items:center;gap:12px;}
+  .fz-aviso-top>div{display:flex;flex-direction:column;gap:2px;}
+  .fz-aviso-top b{font-size:15px;color:var(--ink);}
+  .fz-aviso-top span{font-size:12.5px;color:var(--steel,var(--muted));}
+  .fz-aviso-ic{flex:none;width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--g-coral,var(--fz-verm));color:#fff;box-shadow:0 10px 20px -12px rgba(255,61,103,.95);}
+  .fz-aviso-ic .fz-ico{width:19px;height:19px;}
+  .fz-aviso-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .fz-aviso-lista li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line-soft,var(--line));}
+  html[data-theme="dark"] .fz-aviso-lista li{background:rgba(120,150,255,.05);}
+  .fz-data{flex:none;font:600 12px/1 var(--fz-mono);padding:6px 8px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums;}
+  .fz-aviso-txt{display:flex;flex-direction:column;gap:1px;flex:1;min-width:160px;}
+  .fz-aviso-txt b{font-size:13.5px;}
+  .fz-aviso-txt span{font-size:12px;color:var(--steel,var(--muted));}
+  .fz-tag{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .fz-tag.fz-vermelho{background:var(--fz-verm-bg);color:var(--fz-verm);}
+
+  /* ----- estado vazio e carregamento ----- */
+  .fz-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:36px 24px;border-radius:20px;border:1.5px dashed var(--line);background:var(--fz-card);}
+  .fz-vazio-ic{width:56px;height:56px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:var(--g-planta,linear-gradient(135deg,#1E3BFF,#16B4FF));color:#fff;box-shadow:0 14px 28px -14px rgba(43,89,255,.9);margin-bottom:6px;}
+  .fz-vazio-ic .fz-ico{width:26px;height:26px;}
+  .fz-vazio b{font-size:16.5px;letter-spacing:-.02em;color:var(--ink);}
+  .fz-vazio p{margin:0;max-width:460px;font-size:13.5px;color:var(--steel,var(--muted));text-wrap:pretty;}
+  .fz-vazio-acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;}
+  .fz-carregando{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  .fz-carregando i{height:150px;border-radius:var(--fz-r);border:1px solid var(--line);background:linear-gradient(90deg,var(--surface) 0%,var(--surface-2) 50%,var(--surface) 100%);background-size:200% 100%;animation:fzBrilho 1.2s ease-in-out infinite;}
+  @keyframes fzBrilho{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+  /* ----- checklists das equipes ----- */
+  .fz-barra-top{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--fz-card);border:1px solid var(--line);box-shadow:var(--fz-sombra);flex-wrap:wrap;}
+  .fz-barra-top>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:240px;}
+  .fz-barra-top b{font-size:15.5px;letter-spacing:-.015em;}
+  .fz-barra-top span{font-size:13px;color:var(--steel,var(--muted));}
+  .fz-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .fz-dias span{height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:var(--surface-2);color:var(--steel,var(--muted));border:1px solid var(--line-soft,var(--line));opacity:.7;}
+  .fz-dias span.on{background:var(--g-noite,#1430B5);color:#fff;border-color:transparent;opacity:1;box-shadow:0 6px 12px -8px rgba(20,48,181,.9);}
+  .fz-ck-info{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-soft);}
+  .fz-ck-info span{display:inline-flex;align-items:center;gap:6px;}
+  .fz-ck-info .fz-ico{width:14px;height:14px;color:var(--steel,var(--muted));}
+  .fz-ck-ferr{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  html[data-theme="dark"] .fz-ck-ferr{background:rgba(120,150,255,.05);}
+  .fz-ck-ferr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--steel,var(--muted));white-space:nowrap;}
+  .fz-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .fz-chip{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;font-weight:550;color:var(--ink);}
+  .fz-chip small{font:600 11px/1 var(--fz-mono);color:var(--steel,var(--muted));}
+  .fz-chip.fz-chip-vazio{color:var(--steel,var(--muted));font-weight:500;border-style:dashed;}
+
+  /* ----- cadastro de ferramentas ----- */
+  .fz-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;padding:14px;border-radius:18px;background:var(--fz-card);border:1px solid var(--line);box-shadow:var(--fz-sombra);align-items:center;}
+  .fz-busca{position:relative;display:flex;align-items:center;min-width:0;grid-column:1/4;}
+  .fz-busca>.fz-ico{position:absolute;left:13px;color:var(--steel,var(--muted));pointer-events:none;}
+  #app #view-ferramentas .fz-busca input{width:100%;height:42px;padding:0 14px 0 38px;border-radius:11px;font-size:13.5px;border:1px solid var(--line);background:var(--surface);}
+  #app #view-ferramentas .fz-busca input:focus{outline:none;border-color:var(--c-planta,#2B59FF);box-shadow:0 0 0 4px rgba(43,89,255,.16);}
+  #app #view-ferramentas .fz-toolbar .fz-sel{grid-row:2;}
+  #app #view-ferramentas .fz-toolbar #fzCadNova{grid-column:4;grid-row:1;}
+  #app #view-ferramentas .fz-toolbar .btn{height:42px;}
+  .fz-tool-img{flex:none;width:50px;height:50px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+    background:linear-gradient(145deg, color-mix(in srgb, var(--c-planta,#2B59FF) 12%, var(--surface-2)), var(--surface-2));border:1px solid var(--line);color:var(--c-planta,#2B59FF);}
+  .fz-tool-img .fz-ico{width:22px;height:22px;}
+  .fz-tool-img img{width:100%;height:100%;object-fit:cover;}
+  .fz-tool-nome span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--steel,var(--muted));}
+  .fz-tool-nome code{font:600 11px/1 var(--fz-mono);padding:4px 6px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);letter-spacing:.02em;}
+  .fz-estado{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap;background:var(--fz-cinza-bg);color:var(--fz-cinza);}
+  .fz-estado i{width:7px;height:7px;border-radius:50%;background:currentColor;}
+  .fz-e-bom{background:var(--fz-verde-bg);color:var(--fz-verde);}
+  .fz-e-regular{background:var(--fz-amb-bg);color:var(--fz-amb);}
+  .fz-e-danificada{background:var(--fz-verm-bg);color:var(--fz-verm);}
+  .fz-e-manutencao{background:var(--fz-azul-bg);color:var(--fz-azul);}
+  .fz-tool-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));overflow:hidden;}
+  html[data-theme="dark"] .fz-tool-num{background:rgba(120,150,255,.05);}
+  .fz-tool-num>div{padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .fz-tool-num>div+div{border-left:1px solid var(--line-soft,var(--line));}
+  .fz-tool-num dt{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--steel,var(--muted));}
+  .fz-tool-num dd{margin:0;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fz-tool-num>div:last-child dd{color:var(--venko-yellow-deep,#8F5D00);}
+  html[data-theme="dark"] .fz-tool-num>div:last-child dd{color:#FFC94D;}
+  .fz-tool-loc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-soft);}
+  .fz-tool-loc span{display:inline-flex;align-items:center;gap:6px;min-width:0;}
+  .fz-tool-loc .fz-ico{width:14px;height:14px;color:var(--steel,var(--muted));}
+  #app #view-ferramentas .fz-tool-acoes .btn.primary{margin-left:auto;}
+  .fz-tool.fz-off{opacity:.62;}
+  .fz-tool.fz-off:hover{transform:none;}
+
+  /* ----- formulários (checklist e cadastro) ----- */
   .fz-barra{display:flex;flex-direction:column;gap:8px;}
   .fz-linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
-  .fz-legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);}
-  .fz-legenda span{display:inline-flex;align-items:center;gap:6px;}
-  .fz-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
-  .fz-dot.verde{background:#067A52;}.fz-dot.amarelo{background:#E0A800;}.fz-dot.vermelho{background:#C01E42;}.fz-dot.azul{background:#1F6FD1;}.fz-dot.cinza{background:#9AA0AA;}
   .fz-obra-tit{margin:18px 0 8px;font-size:15px;}
   .fz-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;}
-  .fz-card{margin:0;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line);}
-  .fz-card.fz-verde{border-left-color:#067A52;}.fz-card.fz-amarelo{border-left-color:#E0A800;}.fz-card.fz-vermelho{border-left-color:#C01E42;}.fz-card.fz-azul{border-left-color:#1F6FD1;}.fz-card.fz-cinza{border-left-color:#9AA0AA;opacity:.85;}
-  .fz-card.fz-off{opacity:.6;}
+  .fz-card{margin:0;display:flex;flex-direction:column;gap:10px;}
   .fz-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
   .fz-pill{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);white-space:nowrap;}
-  .fz-pill.fz-verde{background:rgba(6,122,82,.12);color:#067A52;border-color:rgba(6,122,82,.35);}
-  .fz-pill.fz-amarelo{background:rgba(224,168,0,.15);color:#8a6400;border-color:rgba(224,168,0,.45);}
-  .fz-pill.fz-vermelho{background:rgba(192,30,66,.1);color:#C01E42;border-color:rgba(192,30,66,.35);}
-  .fz-pill.fz-azul{background:rgba(31,111,209,.1);color:#1F6FD1;border-color:rgba(31,111,209,.35);}
+  .fz-pill.fz-verde{background:var(--fz-verde-bg);color:var(--fz-verde);border-color:transparent;}
+  .fz-pill.fz-amarelo{background:var(--fz-amb-bg);color:var(--fz-amb);border-color:transparent;}
+  .fz-pill.fz-vermelho{background:var(--fz-verm-bg);color:var(--fz-verm);border-color:transparent;}
+  .fz-pill.fz-azul{background:var(--fz-azul-bg);color:var(--fz-azul);border-color:transparent;}
   .fz-pill.fz-cinza{background:var(--surface-2);color:var(--muted);}
-  .fz-etapas{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .fz-etapas>div{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px;}
-  .fz-rot{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
+  .fz-rot{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--steel,var(--muted));}
   .fz-acoes{justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0;}
-  .fz-alerta{border-left:4px solid #C01E42;display:flex;flex-direction:column;gap:6px;}
-  .fz-pend-l{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;}
-  .fz-chips{display:flex;flex-wrap:wrap;gap:6px;}
-  .fz-chip{display:inline-flex;gap:4px;align-items:center;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;}
-  .fz-chip small,.fz-chk small{color:var(--muted);}
-  .fz-chk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;cursor:pointer;min-height:36px;white-space:nowrap;}
-  .fz-chk.on{border-color:var(--venko-yellow-deep);background:rgba(255,194,26,.14);}
+  .fz-chk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;cursor:pointer;min-height:36px;white-space:nowrap;transition:border-color .2s ease, background .2s ease;}
+  .fz-chk:hover{border-color:color-mix(in srgb, var(--c-planta,#2B59FF) 40%, var(--line));}
+  .fz-chk.on{border-color:#E0A800;background:rgba(255,194,26,.16);}
+  .fz-chk small{color:var(--muted);}
   .fz-passo{display:flex;gap:12px;align-items:flex-start;margin-top:14px;}
-  .fz-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
-  .fz-eqbox{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);}
+  .fz-num{flex:none;width:28px;height:28px;border-radius:9px;background:var(--g-noite,var(--ink));color:#FFD84D;display:inline-flex;align-items:center;justify-content:center;font:800 15px/1 var(--fz-num);box-shadow:0 6px 12px -8px rgba(20,48,181,.9);}
+  .fz-eqbox{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);}
   .fz-eqbox h4{margin:0;font-size:15px;}
   .fz-ferr-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
   .fz-nova{display:grid;grid-template-columns:2fr 1fr 70px 1fr auto;gap:6px;margin:6px 0;}
@@ -697,67 +936,102 @@
   .fz-grid2 input,.fz-grid2 select,.fz-grid3 input,.fz-grid3 select{width:100%;}
   .fz-filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;}
   .fz-filtros input,.fz-filtros select{width:100%;}
-  .fz-ferr-tit{display:flex;gap:10px;align-items:center;}
-  .fz-ferr-img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--surface-2);}
   .fz-hist{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto;}
-  .fz-hist li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;display:flex;flex-direction:column;gap:2px;}
+  .fz-hist li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;display:flex;flex-direction:column;gap:2px;background:var(--surface);}
   .fz-hist small{color:var(--muted);}
   .overlay.fz-top{z-index:10050;}
-  /* tela cheia da conferência e do bloqueio */
+
+  /* ----- tela cheia da conferência e do bloqueio ----- */
   html.fz-travado, html.fz-travado body{overflow:hidden;}
-  .fz-tela{position:fixed;inset:0;z-index:10000;background:rgba(20,22,26,.72);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:16px;}
-  .fz-tela-in{background:var(--surface);color:var(--ink);width:100%;max-width:760px;border-radius:14px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;margin:auto 0;}
+  .fz-tela{position:fixed;inset:0;z-index:10000;background:rgba(6,10,28,.62);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:24px 16px;}
+  .fz-tela-in{position:relative;background:var(--surface);color:var(--ink);width:100%;max-width:780px;border-radius:22px;padding:24px;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.08), 0 40px 90px -30px rgba(6,14,60,.7);display:flex;flex-direction:column;gap:14px;margin:auto 0;}
   .fz-bloq{z-index:9990;}
-  .fz-bloq-in{max-width:600px;border-top:6px solid #FFC21A;}
+  .fz-bloq-in{max-width:620px;overflow:hidden;padding-top:28px;}
+  .fz-bloq-in::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--g-sol,linear-gradient(90deg,#FFE04F,#FFB300,#FF7A1A));}
+  .fz-bloq-ic{width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;background:var(--g-sol,linear-gradient(135deg,#FFE04F,#FFB300 48%,#FF7A1A));color:#2A1C00;box-shadow:0 14px 28px -14px rgba(255,140,0,.95), inset 0 1px 0 rgba(255,255,255,.5);}
+  .fz-bloq-ic .fz-ico{width:24px;height:24px;stroke-width:2.1;}
   .fz-tela-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-  .fz-tela-in h2{margin:2px 0 0;font-size:20px;}
-  .fz-kicker{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--venko-yellow-deep);}
-  .fz-msg{margin:0;font-size:14px;color:var(--ink-soft);}
+  .fz-tela-in h2{margin:2px 0 0;font-size:22px;font-weight:750;letter-spacing:-.025em;}
+  .fz-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--venko-yellow-deep,#8F5D00);}
+  html[data-theme="dark"] .fz-kicker{color:#FFC94D;}
+  .fz-msg{margin:0;font-size:14px;color:var(--ink-soft);text-wrap:pretty;}
   .fz-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .fz-info>div{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px;}
+  .fz-info>div{background:var(--surface-2);border:1px solid var(--line-soft,var(--line));border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;}
   .fz-info .fz-info-col{grid-column:1/-1;}
-  .fz-ok{color:#067A52;}
-  .fz-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;}
-  .fz-prog-bar{flex:1;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;}
-  .fz-prog-bar i{display:block;height:100%;background:#067A52;transition:width .25s;}
+  .fz-ok{color:var(--fz-verde);}
+  .fz-prog{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;}
+  .fz-prog-bar{flex:1;height:8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));overflow:hidden;}
+  .fz-prog-bar i{display:block;height:100%;border-radius:inherit;background:var(--g-verde,#10B981);transition:width .3s ease;}
   .fz-itens{display:flex;flex-direction:column;gap:10px;}
-  .fz-it{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface);}
-  .fz-it.fz-it-ok{border-color:rgba(6,122,82,.5);background:rgba(6,122,82,.05);}
-  .fz-it.fz-it-div{border-color:rgba(192,30,66,.55);background:rgba(192,30,66,.05);}
+  .fz-it{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--surface);transition:border-color .2s ease, background .2s ease;}
+  .fz-it.fz-it-ok{border-color:color-mix(in srgb, var(--fz-verde) 45%, var(--line));background:color-mix(in srgb, var(--fz-verde) 5%, var(--surface));}
+  .fz-it.fz-it-div{border-color:color-mix(in srgb, var(--fz-verm) 50%, var(--line));background:color-mix(in srgb, var(--fz-verm) 5%, var(--surface));}
   .fz-it-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
-  .fz-it-top small{color:var(--muted);}
-  .fz-it-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .fz-big{min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font:700 15px Inter,sans-serif;cursor:pointer;color:var(--ink);}
-  .fz-big-ok.on{background:#067A52;border-color:#067A52;color:#fff;}
-  .fz-big-div.on{background:#C01E42;border-color:#C01E42;color:#fff;}
-  .fz-big:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
-  .fz-div{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:10px;}
-  .fz-step{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;}
-  .fz-step>div{display:flex;align-items:center;gap:10px;}
-  .fz-step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font:700 20px Inter,sans-serif;cursor:pointer;color:var(--ink);}
-  .fz-step b{min-width:28px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums;}
+  .fz-it-top b{font-size:15px;}
+  .fz-it-top small{font:600 11px/1 var(--fz-mono);color:var(--muted);}
+  .fz-it-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .fz-big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);font:700 15px Inter,sans-serif;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(16,30,90,.05);transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;}
+  .fz-big .fz-ico{width:20px;height:20px;stroke-width:2.3;}
+  .fz-big-ok{color:var(--fz-verde);}
+  .fz-big-div{color:var(--fz-verm);}
+  .fz-big:hover{transform:translateY(-1px);border-color:currentColor;box-shadow:0 10px 20px -14px currentColor;}
+  .fz-big:active{transform:scale(.98);}
+  .fz-big-ok.on{background:var(--g-verde,#067A52);border-color:transparent;color:#fff;box-shadow:0 12px 24px -14px rgba(16,185,129,.95), inset 0 1px 0 rgba(255,255,255,.25);}
+  .fz-big-div.on{background:var(--g-coral,#C01E42);border-color:transparent;color:#fff;box-shadow:0 12px 24px -14px rgba(255,61,103,.95), inset 0 1px 0 rgba(255,255,255,.25);}
+  .fz-big:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(43,89,255,.28);}
+  .fz-div{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px;}
+  .fz-step{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:4px 0;}
+  .fz-step>div{display:flex;align-items:center;gap:8px;padding:3px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  .fz-step button{width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:700 20px/1 Inter,sans-serif;cursor:pointer;color:var(--ink);transition:background .15s ease, border-color .15s ease;}
+  .fz-step button:hover{border-color:color-mix(in srgb, var(--c-planta,#2B59FF) 45%, var(--line));background:color-mix(in srgb, var(--c-planta,#2B59FF) 6%, var(--surface));}
+  .fz-step b{min-width:30px;text-align:center;font:800 20px/1 var(--fz-num);font-variant-numeric:tabular-nums;}
   .fz-soma{margin:0;font-size:12.5px;color:var(--muted);}
-  .fz-neg{color:#C01E42;}
+  .fz-neg{color:var(--fz-verm);}
   .fz-obs{width:100%;}
   .fz-just{display:flex;flex-direction:column;gap:6px;}
-  .fz-just textarea{width:100%;}
-  .fz-just.fz-obrig textarea{border-color:#C01E42;}
+  .fz-just textarea{width:100%;border-radius:12px;}
+  .fz-just.fz-obrig textarea{border-color:var(--fz-verm);box-shadow:0 0 0 3px color-mix(in srgb, var(--fz-verm) 14%, transparent);}
   .fz-fotos{display:flex;flex-wrap:wrap;gap:8px;}
-  .fz-foto{position:relative;width:84px;height:84px;}
-  .fz-foto img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);}
-  .fz-foto button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#C01E42;color:#fff;font-size:16px;cursor:pointer;}
-  .fz-foto-add{width:84px;height:84px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;cursor:pointer;color:var(--ink-soft);}
+  .fz-foto{position:relative;width:86px;height:86px;}
+  .fz-foto img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);}
+  .fz-foto button{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);background:var(--fz-verm);color:#fff;font-size:15px;line-height:1;cursor:pointer;}
+  .fz-foto-add{width:86px;height:86px;border:1.5px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--ink-soft);background:var(--surface-2);transition:border-color .2s ease, color .2s ease;}
+  .fz-foto-add:hover{border-color:var(--c-planta,#2B59FF);color:var(--c-planta,#2B59FF);}
+  .fz-foto-add .fz-ico{width:22px;height:22px;}
   .fz-foto-add input{display:none;}
-  .fz-confirma{font-size:13.5px;align-items:flex-start;}
-  .fz-rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;bottom:-20px;background:var(--surface);padding:10px 0 2px;border-top:1px solid var(--line);}
-  .fz-concluir{min-height:50px;font-size:15px;padding:0 22px;}
+  .fz-confirma{font-size:13.5px;align-items:flex-start;padding:12px 14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  .fz-rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;bottom:-24px;margin:0 -24px -24px;padding:14px 24px 16px;background:color-mix(in srgb, var(--surface) 88%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-radius:0 0 22px 22px;}
+  html .fz-tela .btn.fz-concluir{height:50px;font-size:15px;padding:0 24px;border-radius:13px;}
   .fz-bloq-lista{display:flex;flex-direction:column;gap:8px;}
-  .fz-bloq-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;flex-wrap:wrap;}
-  html[data-theme="dark"] .fz-neg,html[data-theme="dark"] .fz-pill.fz-vermelho{color:#ff8a84;}
-  html[data-theme="dark"] .fz-ok,html[data-theme="dark"] .fz-pill.fz-verde{color:#5fd68a;}
+  .fz-bloq-l{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;flex-wrap:wrap;background:var(--surface-2);}
+  .fz-bloq-in .hint{margin:0;}
+
+  @media (prefers-reduced-motion: reduce){
+    .fz-team,.fz-tool,.fz-big,#app #view-ferramentas .btn,html .fz-tela .btn{transition:none;}
+    .fz-team:hover,.fz-tool:hover,.fz-big:hover,#app #view-ferramentas .btn:hover:not(:disabled),html .fz-tela .btn:hover:not(:disabled){transform:none;}
+    .fz-carregando i{animation:none;}
+  }
+  @media (max-width:1100px){
+    .fz-hero{grid-template-columns:1fr;}
+  }
   @media (max-width:700px){
+    .fz-kpis,.fz-kpis-cad{grid-template-columns:1fr 1fr;}
+    .fz-kpi b{font-size:30px;}
+    .fz-grade{grid-template-columns:1fr;}
+    .fz-toolbar{grid-template-columns:1fr;}
+    .fz-busca,#app #view-ferramentas .fz-toolbar .fz-sel,#app #view-ferramentas .fz-toolbar #fzCadNova{grid-column:auto;grid-row:auto;}
+    #app #view-ferramentas .fz-toolbar .btn{width:100%;}
+    .fz-hero{padding:16px;border-radius:18px;}
+    .fz-hero-dia strong{font-size:22px;}
+    .fz-tabs{display:flex;}
+    .fz-tabs button{flex:1 0 auto;justify-content:center;}
+    #app #view-ferramentas .fz-team-acoes .btn:not(.fz-x){flex:1 1 100%;}
     .fz-lista{grid-template-columns:1fr;} .fz-grid2,.fz-grid3,.fz-info{grid-template-columns:1fr;} .fz-filtros{grid-template-columns:1fr 1fr;}
-    .fz-nova{grid-template-columns:1fr 1fr;} .fz-tela{padding:0;} .fz-tela-in{border-radius:0;min-height:100%;padding:16px;}
+    .fz-nova{grid-template-columns:1fr 1fr;}
+    .fz-tela{padding:0;} .fz-tela-in{border-radius:0;min-height:100%;padding:18px;}
+    .fz-rodape{margin:0 -18px -18px;padding:12px 18px 14px;border-radius:0;}
+    html .fz-tela .btn.fz-concluir{width:100%;}
+    .fz-kpis-cad .fz-kpi .fz-kpi-l{padding-left:0;margin-top:2px;}
   }
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
@@ -15431,6 +15705,36 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   var FZ_DIAS = [[1,'Seg'],[2,'Ter'],[3,'Qua'],[4,'Qui'],[5,'Sex'],[6,'Sáb'],[7,'Dom']];
   var FZ_ESTADOS = { bom:'Bom', regular:'Regular', danificada:'Danificada', manutencao:'Em manutenção', baixada:'Baixada' };
   var FZ_SIT = [['faltando','Faltando'],['danificada','Danificada'],['manutencao','Em manutenção'],['transferida','Transferida (autorizada)']];
+  var FZ_ICO = {
+    hoje:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+    lista:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5 2.5-2.5"/>',
+    chave:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    cadeado:'<rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+    pessoas:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+    alerta:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    busca:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    mais:'<path d="M12 5v14M5 12h14"/>',
+    hist:'<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7.5V12l3.5 2"/>',
+    transf:'<path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>',
+    lapis:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    pino:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    lua:'<path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10z"/>',
+    pausa:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    caixa:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+    dinheiro:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v.01M18 14.5v.01"/>',
+    camera:'<path d="M4 7.5h3l1.8-2.5h6.4L17 7.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    desativar:'<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+    filtro:'<path d="M3.5 5h17l-6.5 8v5.5l-4 2V13z"/>',
+    escudo:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+    x:'<path d="M18 6 6 18M6 6l12 12"/>',
+    seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    sair:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>'
+  };
+  function fzI(n, cls){ return '<svg class="fz-ico'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(FZ_ICO[n]||'')+'</svg>'; }
   state.fz = { aba:'hoje', ferramentas:[], checklists:[], confs:[], especiais:[], pend:null, carregou:false, carregando:false, filtroObra:'', busca:'',
     edit:null, conf:null, ultimaVerif:0 };
   function fzGerente(){ var u = state.currentUser; return !!(u && (u.is_admin || u.acesso_obras_gestao !== false)); }
@@ -15493,17 +15797,29 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   // ---------- tela ----------
   function renderFerramentas(){
     var root = document.getElementById('view-ferramentas'); if(!root) return;
-    var F = state.fz, ger = fzGerente();
+    var F = state.fz, ger = fzGerente(), u = state.currentUser || {}, hoje = fzHoje();
     if(!ger && F.aba!=='hoje') F.aba = 'hoje';
-    var abas = [['hoje','Hoje']].concat(ger ? [['checklists','Checklists das equipes'],['cadastro','Ferramentas']] : []);
-    root.innerHTML = '<div class="page-head"><div><h1>Ferramentas</h1><p>Controle diário das ferramentas de cada equipe: conferência na abertura e no encerramento, divergências e ocorrências patrimoniais.</p></div></div>'+
-      '<div class="seg fz-abas" role="tablist">'+abas.map(function(a){ return '<button type="button" role="tab" data-fzaba="'+a[0]+'"'+(F.aba===a[0]?' class="ativo" aria-selected="true"':'')+'>'+a[1]+'</button>'; }).join('')+'</div>'+
-      '<div id="fzCorpo" style="margin-top:14px;"></div>';
+    var nPend = F.carregou ? F.checklists.filter(function(c){ return (ger || c.responsavel_id===u.id) && fzSituacaoDia(c, hoje).cor==='amarelo'; }).length : 0;
+    var abas = [['hoje','Hoje','hoje', nPend]].concat(ger ? [['checklists','Checklists das equipes','lista', F.checklists.length],['cadastro','Ferramentas','chave', F.ferramentas.length]] : []);
+    root.innerHTML = '<div class="page-head fz-head"><div><span class="fz-eyebrow">'+fzI('escudo')+'Controle patrimonial</span><h1>Ferramentas</h1><p>Conferência diária das ferramentas de cada equipe, na abertura e no encerramento, com divergências e ocorrências registradas.</p></div></div>'+
+      '<nav class="fz-tabs" role="tablist" aria-label="Seções de ferramentas">'+abas.map(function(a){
+        var on = F.aba===a[0];
+        return '<button type="button" role="tab" data-fzaba="'+a[0]+'" aria-selected="'+(on?'true':'false')+'"'+(on?' class="ativo"':'')+'>'+fzI(a[2])+'<span>'+a[1]+'</span>'+(a[3] ? '<em class="fz-badge'+(a[0]==='hoje'?' fz-badge-alerta':'')+'">'+a[3]+'</em>' : '')+'</button>';
+      }).join('')+'</nav>'+
+      '<div id="fzCorpo" class="fz-corpo"></div>';
     root.querySelectorAll('[data-fzaba]').forEach(function(b){ b.addEventListener('click', function(){ F.aba = b.getAttribute('data-fzaba'); renderFerramentas(); }); });
     var corpo = document.getElementById('fzCorpo');
-    if(!F.carregou){ corpo.innerHTML = '<p class="hint">Carregando…</p>'; return; }
+    if(!F.carregou){ corpo.innerHTML = '<div class="fz-carregando"><i></i><i></i><i></i></div>'; return; }
     if(F.aba==='checklists') fzChecklistsRender(corpo); else if(F.aba==='cadastro') fzCadastroRender(corpo); else fzHojeRender(corpo);
   }
+  function fzMono(nome){
+    var m = String(nome||'').match(/\d+/); if(m) return m[0].length<2 ? '0'+m[0] : m[0].slice(0,3);
+    return String(nome||'EQ').split(/\s+/).filter(Boolean).slice(0,2).map(function(p){ return p[0]; }).join('').toUpperCase() || 'EQ';
+  }
+  function fzVazio(ic, tit, txt, botao){
+    return '<div class="fz-vazio"><span class="fz-vazio-ic">'+fzI(ic)+'</span><b>'+tit+'</b><p>'+txt+'</p>'+(botao||'')+'</div>';
+  }
+  function fzSecao(nome, extra){ return '<div class="fz-sec">'+fzI('pino')+'<h3>'+esc(nome)+'</h3>'+(extra ? '<span>'+extra+'</span>' : '')+'</div>'; }
 
   // ----- Hoje -----
   function fzHojeRender(corpo){
@@ -15511,43 +15827,62 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var cks = F.checklists.filter(function(c){ return ger || c.responsavel_id===u.id; });
     var obrasIds = []; cks.forEach(function(c){ if(obrasIds.indexOf(c.obra_id)===-1) obrasIds.push(c.obra_id); });
     var pend = ((F.pendTodos||{}).itens||[]);
-    var html = '<div class="card fz-barra"><div class="fz-linha"><b>'+esc(fmtDate(hoje))+'</b><span class="hint" style="margin:0;">Horário oficial: São Paulo (servidor)</span>'+
-      (ger && obrasIds.length>1 ? '<span class="field" style="margin:0 0 0 auto;min-width:220px;"><select id="fzFiltroObra" aria-label="Obra"><option value="">Todas as obras</option>'+obrasIds.map(function(id){ var o = fzObra(id); return '<option value="'+esc(id)+'"'+(F.filtroObra===id?' selected':'')+'>'+esc(o?o.nome:'Obra')+'</option>'; }).join('')+'</select></span>' : '')+
-      '</div><div class="fz-legenda"><span><i class="fz-dot verde"></i>Concluído</span><span><i class="fz-dot amarelo"></i>Pendente</span><span><i class="fz-dot vermelho"></i>Divergência</span><span><i class="fz-dot cinza"></i>Sem atividade</span></div></div>';
-    var atrasos = pend.filter(function(p){ return p.data!==hoje && (p.situacao==='atrasado' || p.situacao==='nao_realizado') && (ger || p.responsavel_id===u.id); });
-    if(atrasos.length) html += '<div class="card fz-alerta"><b>Pendências de dias anteriores</b>'+atrasos.map(function(p){
-      return '<div class="fz-pend-l"><span>'+esc(fmtDate(p.data))+' · '+esc(p.obra)+' · '+esc(p.equipe)+' — '+(p.tipo==='abertura' ? 'abertura não realizada' : 'encerramento não realizado')+' <small>('+esc(p.responsavel||'—')+')</small></span>'+
-        (p.tipo==='encerramento' ? '<button type="button" class="btn primary sm" data-fzconf="'+esc(p.checklist_id)+'|'+esc(p.data)+'|encerramento">Fazer encerramento</button>' : '')+'</div>'; }).join('')+'</div>';
+    var vis = cks.filter(function(c){ return !F.filtroObra || c.obra_id===F.filtroObra; });
+    var ativos = vis.filter(function(c){ return fzDiaAtividade(c, hoje); });
+    var feito = function(c, t){ var x = fzConf(c.id, hoje, t); return !!(x && x.status==='concluida'); };
+    var nAb = ativos.filter(function(c){ return feito(c,'abertura'); }).length, nEn = ativos.filter(function(c){ return feito(c,'encerramento'); }).length;
+    var nDiv = ativos.filter(function(c){ return ['abertura','encerramento'].some(function(t){ var x = fzConf(c.id, hoje, t); return x && x.status==='concluida' && fzIrregular(x); }); }).length;
+    var pct = function(a, b){ return b ? Math.round(a/b*100) : 0; };
+    var diaLongo = (function(){ try{ return new Date(hoje+'T12:00:00').toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' }); }catch(e){ return fmtDate(hoje); } })();
+    var html = '<section class="fz-hero">'+
+      '<div class="fz-hero-dia"><span class="fz-eyebrow">'+fzI('relogio')+'Hoje · horário de São Paulo</span><strong>'+esc(diaLongo)+'</strong>'+
+        '<span class="fz-hero-sub">Atualizado às '+esc(fzRelogioTxt())+' · '+esc(fmtDate(hoje))+'</span>'+
+        (ger && obrasIds.length>1 ? '<label class="fz-sel">'+fzI('pino')+'<select id="fzFiltroObra" aria-label="Filtrar por obra"><option value="">Todas as obras</option>'+obrasIds.map(function(id){ var o = fzObra(id); return '<option value="'+esc(id)+'"'+(F.filtroObra===id?' selected':'')+'>'+esc(o?o.nome:'Obra')+'</option>'; }).join('')+'</select></label>' : '')+
+      '</div>'+
+      '<div class="fz-kpis">'+
+        '<div class="fz-kpi"><span class="fz-kpi-ic azul">'+fzI('pessoas')+'</span><b>'+ativos.length+'<small>/'+vis.length+'</small></b><span class="fz-kpi-l">Equipes em atividade</span></div>'+
+        '<div class="fz-kpi"><span class="fz-kpi-ic verde">'+fzI('sol')+'</span><b>'+nAb+'<small>/'+ativos.length+'</small></b><span class="fz-kpi-l">Aberturas feitas</span><i class="fz-kpi-bar"><i style="width:'+pct(nAb, ativos.length)+'%"></i></i></div>'+
+        '<div class="fz-kpi"><span class="fz-kpi-ic violeta">'+fzI('lua')+'</span><b>'+nEn+'<small>/'+ativos.length+'</small></b><span class="fz-kpi-l">Encerramentos feitos</span><i class="fz-kpi-bar"><i style="width:'+pct(nEn, ativos.length)+'%"></i></i></div>'+
+        '<div class="fz-kpi'+(nDiv?' fz-kpi-alerta':'')+'"><span class="fz-kpi-ic coral">'+fzI('alerta')+'</span><b>'+nDiv+'</b><span class="fz-kpi-l">Com divergência</span></div>'+
+      '</div></section>';
+    var atrasos = pend.filter(function(p){ return p.data!==hoje && (p.situacao==='atrasado' || p.situacao==='nao_realizado') && (ger || p.responsavel_id===u.id) && (!F.filtroObra || cks.some(function(c){ return c.id===p.checklist_id && c.obra_id===F.filtroObra; })); });
+    if(atrasos.length) html += '<section class="fz-aviso"><div class="fz-aviso-top"><span class="fz-aviso-ic">'+fzI('alerta')+'</span><div><b>'+atrasos.length+' pendência'+(atrasos.length>1?'s':'')+' de dias anteriores</b><span>Conferências que não foram feitas no dia certo.</span></div></div><ul class="fz-aviso-lista">'+atrasos.map(function(p){
+      return '<li><span class="fz-data">'+esc(fmtDate(p.data).slice(0,5))+'</span><div class="fz-aviso-txt"><b>'+esc(p.equipe)+'</b><span>'+esc(p.obra)+' · '+esc(p.responsavel||'—')+'</span></div><span class="fz-tag fz-vermelho">'+(p.tipo==='abertura' ? 'Abertura não realizada' : 'Encerramento não realizado')+'</span>'+
+        (p.tipo==='encerramento' ? '<button type="button" class="btn primary sm" data-fzconf="'+esc(p.checklist_id)+'|'+esc(p.data)+'|encerramento">'+fzI('lua')+'Fazer encerramento</button>' : '')+'</li>'; }).join('')+'</ul></section>';
     if(!cks.length){
-      html += '<div class="card"><p class="hint" style="margin:0;">'+(ger ? 'Nenhum checklist criado ainda. Cadastre as ferramentas na aba <b>Ferramentas</b> e crie o checklist de cada equipe em <b>Checklists das equipes</b>.' : 'Você não é responsável pela conferência de nenhuma equipe.')+'</p></div>';
+      html += ger ? fzVazio('lista', 'Nenhum checklist criado ainda', 'Cadastre as ferramentas e crie o checklist de cada equipe. A partir daí, a abertura e o encerramento passam a ser cobrados todo dia de trabalho.', '<div class="fz-vazio-acoes"><button type="button" class="btn ghost" data-fzir="cadastro">'+fzI('chave')+'Cadastrar ferramentas</button><button type="button" class="btn primary" data-fzir="checklists">'+fzI('mais')+'Criar checklist</button></div>')
+        : fzVazio('check', 'Nada para conferir', 'Você não é responsável pela conferência de nenhuma equipe.');
       corpo.innerHTML = html; fzHojeEventos(corpo); return;
     }
     obrasIds.forEach(function(oid){
       if(F.filtroObra && F.filtroObra!==oid) return;
-      var o = fzObra(oid);
-      html += '<h3 class="fz-obra-tit">'+esc(o?o.nome:'Obra')+'</h3><div class="fz-lista">';
-      cks.filter(function(c){ return c.obra_id===oid; }).sort(function(a,b){ return String((fzEquipe(a.equipe_id)||{}).nome||'').localeCompare(String((fzEquipe(b.equipe_id)||{}).nome||''), 'pt-BR', {numeric:true}); }).forEach(function(ck){
+      var o = fzObra(oid), lista = cks.filter(function(c){ return c.obra_id===oid; });
+      html += fzSecao(o?o.nome:'Obra', lista.length+' equipe'+(lista.length>1?'s':''))+'<div class="fz-grade">';
+      lista.sort(function(a,b){ return String((fzEquipe(a.equipe_id)||{}).nome||'').localeCompare(String((fzEquipe(b.equipe_id)||{}).nome||''), 'pt-BR', {numeric:true}); }).forEach(function(ck){
         var eq = fzEquipe(ck.equipe_id) || { nome:'Equipe' }, p = fzPerfil(ck.responsavel_id), s = fzSituacaoDia(ck, hoje);
         var ab = fzConf(ck.id, hoje, 'abertura'), en = fzConf(ck.id, hoje, 'encerramento');
         var meu = ck.responsavel_id===u.id || ger, ativ = fzDiaAtividade(ck, hoje);
         var pEn = pend.find(function(x){ return x.checklist_id===ck.id && x.data===hoje && x.tipo==='encerramento'; });
-        var nFerr = F.ferramentas.filter(function(f){ return f.equipe_id===ck.equipe_id && f.ativo!==false && f.estado!=='baixada'; }).reduce(function(s, f){ return s + (f.quantidade||0); }, 0);
-        html += '<div class="card fz-card fz-'+s.cor+'"><div class="fz-card-top"><div><b>'+esc(eq.nome)+'</b><div class="hint" style="margin:2px 0 0;">Conferência: '+esc(p ? p.nome : '—')+' · '+nFerr+' ferramenta(s)</div></div><span class="fz-pill fz-'+s.cor+'">'+esc(s.txt)+'</span></div>'+
-          '<div class="fz-etapas">'+
-            '<div><span class="fz-rot">Abertura</span><b>'+(ab && ab.status==='concluida' ? '✓ '+esc(fzHora(ab.concluido_em))+(fzIrregular(ab)?' · divergência':'') : (ativ ? (ab ? 'Rascunho salvo' : 'Pendente') : '—'))+'</b></div>'+
-            '<div><span class="fz-rot">Encerramento</span><b>'+(en && en.status==='concluida' ? '✓ '+esc(fzHora(en.concluido_em))+(fzIrregular(en)?' · divergência':'') : (!ativ ? '—' : (!(ab && ab.status==='concluida') ? 'Depois da abertura' : (pEn && pEn.situacao==='aguardando_horario' ? 'Libera às '+esc(pEn.libera_em) : 'Pendente'))))+'</b></div>'+
-          '</div>';
+        var nFerr = F.ferramentas.filter(function(f){ return f.equipe_id===ck.equipe_id && f.ativo!==false && f.estado!=='baixada'; }).reduce(function(t, f){ return t + (f.quantidade||0); }, 0);
+        var abOk = ab && ab.status==='concluida', enOk = en && en.status==='concluida';
+        var passo = function(rot, ic, est, val, sub){ return '<li class="fz-p fz-p-'+est+'"><span class="fz-p-ic">'+fzI(ic)+'</span><div><span class="fz-rot">'+rot+'</span><span class="fz-p-v"><b>'+val+'</b>'+(sub ? '<small>'+sub+'</small>' : '')+'</span></div></li>'; };
+        var pAb = !ativ ? passo('Abertura','pausa','off','—','') : abOk ? passo('Abertura', fzIrregular(ab)?'alerta':'check', fzIrregular(ab)?'div':'ok', esc(fzHora(ab.concluido_em)), fzIrregular(ab)?'com divergência':'sem irregularidades') : passo('Abertura','relogio','pend', ab ? 'Rascunho salvo' : 'Pendente', 'antes de começar o serviço');
+        var pEnc = !ativ ? passo('Encerramento','pausa','off','—','') : enOk ? passo('Encerramento', fzIrregular(en)?'alerta':'check', fzIrregular(en)?'div':'ok', esc(fzHora(en.concluido_em)), fzIrregular(en)?'com divergência':'sem irregularidades')
+          : !abOk ? passo('Encerramento','cadeado','bloq','Depois da abertura','') : (pEn && pEn.situacao==='aguardando_horario') ? passo('Encerramento','cadeado','bloq','Libera às '+esc(pEn.libera_em),'horário do fim do serviço') : passo('Encerramento','relogio','pend', en ? 'Rascunho salvo' : 'Pendente','no fim do serviço');
+        html += '<article class="fz-team fz-s-'+s.cor+'">'+
+          '<header class="fz-team-top"><span class="fz-mono"><small>EQ</small>'+esc(fzMono(eq.nome))+'</span><div class="fz-team-nome"><b>'+esc(eq.nome)+'</b><span class="fz-meta"><span>'+fzI('user')+esc(p ? p.nome : 'Sem responsável')+'</span><i></i><span>'+fzI('chave')+nFerr+' ferramenta'+(nFerr===1?'':'s')+'</span></span></div></header>'+
+          '<span class="fz-status fz-'+s.cor+'"><i></i>'+esc(s.txt)+'</span>'+
+          '<ol class="fz-trilha">'+pAb+pEnc+'</ol>';
+        var acoes = '';
         if(meu && ativ){
-          html += '<div class="row fz-acoes">';
-          if(!(ab && ab.status==='concluida')) html += '<button type="button" class="btn primary" data-fzconf="'+esc(ck.id)+'|'+esc(hoje)+'|abertura">'+(ab ? 'Continuar abertura' : 'Fazer abertura')+'</button>';
-          else if(!(en && en.status==='concluida')){
-            if(pEn && pEn.situacao!=='aguardando_horario') html += '<button type="button" class="btn primary" data-fzconf="'+esc(ck.id)+'|'+esc(hoje)+'|encerramento">'+(en ? 'Continuar encerramento' : 'Fazer encerramento')+'</button>';
-            else if(ger) html += '<button type="button" class="btn ghost" data-fzantecipar="'+esc(ck.id)+'">Liberar encerramento antecipado</button>';
+          if(!abOk) acoes += '<button type="button" class="btn primary" data-fzconf="'+esc(ck.id)+'|'+esc(hoje)+'|abertura">'+fzI('sol')+(ab ? 'Continuar abertura' : 'Fazer abertura')+'</button>';
+          else if(!enOk){
+            if(pEn && pEn.situacao!=='aguardando_horario') acoes += '<button type="button" class="btn primary" data-fzconf="'+esc(ck.id)+'|'+esc(hoje)+'|encerramento">'+fzI('lua')+(en ? 'Continuar encerramento' : 'Fazer encerramento')+'</button>';
+            else if(ger) acoes += '<button type="button" class="btn ghost" data-fzantecipar="'+esc(ck.id)+'">'+fzI('cadeado')+'Liberar encerramento antecipado</button>';
           }
-          if(!ab) html += '<button type="button" class="btn ghost" data-fzsemativ="'+esc(ck.id)+'">Sem atividade hoje</button>';
-          html += '</div>';
+          if(!ab) acoes += '<button type="button" class="btn ghost" data-fzsemativ="'+esc(ck.id)+'">'+fzI('pausa')+'Sem atividade hoje</button>';
         }
-        html += '</div>';
+        html += (acoes ? '<footer class="fz-team-acoes">'+acoes+'</footer>' : '')+'</article>';
       });
       html += '</div>';
     });
@@ -15556,6 +15891,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzHojeEventos(corpo){
     var F = state.fz, hoje = fzHoje();
     var fo = corpo.querySelector('#fzFiltroObra'); if(fo) fo.addEventListener('change', function(){ F.filtroObra = fo.value; renderFerramentas(); });
+    corpo.querySelectorAll('[data-fzir]').forEach(function(b){ b.addEventListener('click', function(){ F.aba = b.getAttribute('data-fzir'); if(F.aba==='checklists') F.edit = { novo:true, obraId:'', equipes:[], cfg:{} }; renderFerramentas(); }); });
     corpo.querySelectorAll('[data-fzconf]').forEach(function(b){ b.addEventListener('click', function(){ var p = b.getAttribute('data-fzconf').split('|'); fzConferenciaAbrir(p[0], p[1], p[2]); }); });
     var pedir = function(ckId, tipo, titulo, texto){
       fzPedirTexto(titulo, texto, 'Motivo').then(function(motivo){
@@ -15624,7 +15960,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var membros = I.membros || [];
     var html = '<div class="fz-tela-in" role="dialog" aria-modal="true" aria-labelledby="fzConfTit">'+
       '<div class="fz-tela-topo"><div><div class="fz-kicker">'+(enc ? 'Conferência de encerramento' : 'Checklist diário de ferramentas')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+' · '+esc(I.obra)+'</h2></div>'+
-        '<button type="button" class="btn ghost sm" id="fzConfFechar">Fechar</button></div>'+
+        '<button type="button" class="btn ghost sm" id="fzConfFechar">'+fzI('x')+'Fechar</button></div>'+
       '<p class="fz-msg">'+(enc ? 'Confirme se todas as ferramentas registradas no início das atividades permanecem disponíveis e em condições adequadas. Qualquer divergência deverá ser registrada e justificada.' : 'Antes de iniciar suas atividades, realize a conferência das ferramentas pertencentes à sua equipe.')+'</p>'+
       '<div class="fz-info"><div><span class="fz-rot">Data</span><b>'+esc(fmtDate(C.data))+' · <span id="fzRelogio">'+esc(fzRelogioTxt())+'</span></b></div><div><span class="fz-rot">Responsável</span><b>'+esc(I.responsavel||'—')+'</b></div>'+
         '<div class="fz-info-col"><span class="fz-rot">Colaboradores da equipe</span><b>'+(membros.length ? membros.map(function(m){ return esc(m.nome)+(m.presente ? ' <small class="fz-ok">ponto ✓</small>' : ''); }).join(', ') : '—')+'</b></div></div>'+
@@ -15638,23 +15974,23 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         '<div class="fz-it-top"><div><b>'+esc(it.nome)+'</b>'+(it.codigo ? ' <small>'+esc(it.codigo)+'</small>' : '')+
           '<div class="hint" style="margin:2px 0 0;">'+(enc ? 'Na abertura: '+it.prevista : 'Prevista: '+it.prevista)+(it.ab_faltando ? ' · '+it.ab_faltando+' já faltava(m) na abertura' : '')+' · '+esc(fmtMoeda(it.valor))+' cada</div></div>'+
           (it.conferido ? '<span class="fz-pill '+(div?'fz-vermelho':'fz-verde')+'">'+(div ? 'Divergência' : 'Presente')+'</span>' : '')+'</div>'+
-        (it.prevista ? '<div class="fz-it-botoes"><button type="button" class="fz-big fz-big-ok'+(it.conferido && !div ? ' on' : '')+'" data-fzok="'+k+'">✓ Presente ('+it.prevista+')</button>'+
-          '<button type="button" class="fz-big fz-big-div'+(it.aberto || div ? ' on' : '')+'" data-fzdiv="'+k+'">! Divergência</button></div>' : '')+
+        (it.prevista ? '<div class="fz-it-botoes"><button type="button" class="fz-big fz-big-ok'+(it.conferido && !div ? ' on' : '')+'" data-fzok="'+k+'">'+fzI('check')+'Presente ('+it.prevista+')</button>'+
+          '<button type="button" class="fz-big fz-big-div'+(it.aberto || div ? ' on' : '')+'" data-fzdiv="'+k+'">'+fzI('alerta')+'Divergência</button></div>' : '')+
         ((it.aberto || div) && it.prevista ? '<div class="fz-div">'+
           [['ok','Presentes / ok']].concat(FZ_SIT).map(function(s){ return '<div class="fz-step"><span>'+s[1]+'</span><div><button type="button" data-fzmenos="'+k+'|'+s[0]+'" aria-label="Menos '+s[1]+'">−</button><b>'+it[s[0]]+'</b><button type="button" data-fzmais="'+k+'|'+s[0]+'" aria-label="Mais '+s[1]+'">+</button></div></div>'; }).join('')+
           '<p class="fz-soma'+(soma!==it.prevista ? ' fz-neg' : '')+'">Total informado: '+soma+' de '+it.prevista+(soma!==it.prevista ? ' — ajuste para fechar a conta' : '')+'</p>'+
           '<input type="text" class="fz-obs" data-fzobs="'+k+'" maxlength="200" placeholder="Observação desta ferramenta (opcional)" value="'+esc(it.obs||'')+'">'+
-          '<button type="button" class="btn primary sm" data-fzconfirma="'+k+'"'+(soma!==it.prevista?' disabled':'')+'>Confirmar esta ferramenta</button>'+
+          '<button type="button" class="btn primary sm" data-fzconfirma="'+k+'"'+(soma!==it.prevista?' disabled':'')+'>'+fzI('check')+'Confirmar esta ferramenta</button>'+
         '</div>' : '')+
       '</div>';
     }).join('')+'</div>';
     html += '<div class="fz-just'+(irreg ? ' fz-obrig' : '')+'"><label for="fzJust"><b>Justificativa</b>'+(irreg ? ' <span class="fz-neg">(obrigatória: há divergência)</span>' : ' (opcional)')+'</label>'+
       '<textarea id="fzJust" rows="3" maxlength="1000" placeholder="Explique o que aconteceu com as ferramentas com divergência.">'+esc(C.justificativa||'')+'</textarea>'+
       '<div class="fz-fotos">'+(C.fotos||[]).map(function(f, k){ return '<div class="fz-foto"><img alt="Evidência '+(k+1)+'" data-fzfoto="'+k+'" src="'+esc(f.url||f.dataUrl||'')+'"><button type="button" data-fzfotodel="'+k+'" aria-label="Remover foto">×</button></div>'; }).join('')+
-        '<label class="fz-foto-add"><input type="file" accept="image/*" capture="environment" multiple id="fzFotoInp"><span>📷 Adicionar foto</span></label></div></div>'+
+        '<label class="fz-foto-add"><input type="file" accept="image/*" capture="environment" multiple id="fzFotoInp">'+fzI('camera')+'<span>Adicionar foto</span></label></div></div>'+
       '<label class="checkline fz-confirma"><input type="checkbox" id="fzConfirmo"'+(C.confirmo?' checked':'')+'> Confirmo que conferi pessoalmente as ferramentas desta equipe e que as informações acima são verdadeiras.</label>'+
       '<div class="fz-rodape"><span class="hint" id="fzSalvoTxt">'+esc(C.salvoTxt||'O preenchimento é salvo automaticamente.')+'</span>'+
-        '<button type="button" class="btn primary fz-concluir" id="fzConcluir"'+(feitos<total?' disabled':'')+'>Concluir '+(enc ? 'encerramento' : 'abertura')+'</button></div>'+
+        '<button type="button" class="btn primary fz-concluir" id="fzConcluir"'+(feitos<total?' disabled':'')+'>'+fzI('check')+'Concluir '+(enc ? 'encerramento' : 'abertura')+'</button></div>'+
     '</div>';
     w.innerHTML = html;
     document.documentElement.classList.add('fz-travado');
@@ -15783,14 +16119,14 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     if(!w){ w = document.createElement('div'); w.id = 'fzBloqueio'; w.className = 'fz-tela fz-bloq'; document.body.appendChild(w); }
     var temEnc = itens.some(function(p){ return p.tipo==='encerramento'; });
     w.innerHTML = '<div class="fz-tela-in fz-bloq-in" role="alertdialog" aria-modal="true" aria-labelledby="fzBloqTit">'+
-      '<div class="fz-kicker">Obrigatório</div><h2 id="fzBloqTit">'+(temEnc && !itens.some(function(p){ return p.tipo==='abertura'; }) ? 'CONFERÊNCIA DE ENCERRAMENTO' : 'CHECKLIST DIÁRIO DE FERRAMENTAS')+'</h2>'+
+      '<span class="fz-bloq-ic">'+fzI('cadeado')+'</span><div class="fz-kicker">Obrigatório</div><h2 id="fzBloqTit">'+(temEnc && !itens.some(function(p){ return p.tipo==='abertura'; }) ? 'CONFERÊNCIA DE ENCERRAMENTO' : 'CHECKLIST DIÁRIO DE FERRAMENTAS')+'</h2>'+
       '<p class="fz-msg">'+(temEnc && !itens.some(function(p){ return p.tipo==='abertura'; }) ? 'Confirme se todas as ferramentas registradas no início das atividades permanecem disponíveis e em condições adequadas. Qualquer divergência deverá ser registrada e justificada.' : 'Antes de iniciar suas atividades, realize a conferência das ferramentas pertencentes à sua equipe.')+'</p>'+
       '<div class="fz-bloq-lista">'+itens.map(function(p){
         return '<div class="fz-bloq-l"><div><b>'+esc(p.equipe)+'</b> · '+esc(p.obra)+'<div class="hint" style="margin:2px 0 0;">'+(p.tipo==='abertura' ? 'Abertura' : 'Encerramento')+' de '+esc(fmtDate(p.data))+(p.situacao==='atrasado' ? ' (atrasado)' : '')+(p.rascunho ? ' · rascunho salvo' : '')+'</div></div>'+
-          '<button type="button" class="btn primary" data-fzbloq="'+esc(p.checklist_id)+'|'+esc(p.data)+'|'+esc(p.tipo)+'">'+(p.rascunho ? 'Continuar' : 'Fazer agora')+'</button></div>';
+          '<button type="button" class="btn primary" data-fzbloq="'+esc(p.checklist_id)+'|'+esc(p.data)+'|'+esc(p.tipo)+'">'+(p.rascunho ? 'Continuar' : 'Fazer agora')+fzI('seta')+'</button></div>';
       }).join('')+'</div>'+
       '<p class="hint">Enquanto houver conferência pendente, as outras funções do sistema ficam bloqueadas.</p>'+
-      '<div class="row" style="justify-content:flex-end;flex-wrap:wrap;gap:8px;"><button type="button" class="btn ghost sm" id="fzBloqSair">Sair do sistema</button></div></div>';
+      '<div class="row" style="justify-content:flex-end;flex-wrap:wrap;gap:8px;"><button type="button" class="btn ghost sm" id="fzBloqSair">'+fzI('sair')+'Sair do sistema</button></div></div>';
     document.documentElement.classList.add('fz-travado');
     w.querySelectorAll('[data-fzbloq]').forEach(function(b){ b.addEventListener('click', function(){ var p = b.getAttribute('data-fzbloq').split('|'); fzConferenciaAbrir(p[0], p[1], p[2]); }); });
     w.querySelector('#fzBloqSair').addEventListener('click', function(){ w.remove(); document.documentElement.classList.remove('fz-travado'); logout(); });
@@ -15806,21 +16142,25 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzChecklistsRender(corpo){
     var F = state.fz, E = F.edit;
     if(E){ fzChecklistForm(corpo); return; }
-    var html = '<div class="card fz-barra"><div class="fz-linha"><span class="hint" style="margin:0;">Cada equipe tem um checklist: ferramentas, responsável pela conferência, dias de trabalho e horário do encerramento. As ferramentas ficam vinculadas à equipe nos dias seguintes.</span>'+
-      '<button type="button" class="btn primary" id="fzNovoCk" style="margin-left:auto;">＋ Criar checklist</button></div></div>';
+    var html = '<section class="fz-barra-top"><div><b>Checklists das equipes</b><span>Cada equipe tem as suas ferramentas, um responsável pela conferência, os dias de trabalho e o horário do encerramento.</span></div>'+
+      '<button type="button" class="btn primary" id="fzNovoCk">'+fzI('mais')+'Criar checklist</button></section>';
     var porObra = {};
     F.checklists.forEach(function(c){ (porObra[c.obra_id] = porObra[c.obra_id]||[]).push(c); });
     var ids = Object.keys(porObra);
-    if(!ids.length) html += '<div class="card"><p class="hint" style="margin:0;">Nenhum checklist criado ainda.</p></div>';
+    if(!ids.length) html += fzVazio('lista', 'Nenhum checklist criado ainda', 'Crie o checklist de cada equipe para começar a cobrar a conferência de abertura e de encerramento.');
     ids.forEach(function(oid){
       var o = fzObra(oid);
-      html += '<h3 class="fz-obra-tit">'+esc(o?o.nome:'Obra')+'</h3><div class="fz-lista">'+porObra[oid].map(function(c){
+      html += fzSecao(o?o.nome:'Obra', porObra[oid].length+' checklist'+(porObra[oid].length>1?'s':''))+'<div class="fz-grade">'+porObra[oid].map(function(c){
         var eq = fzEquipe(c.equipe_id)||{ nome:'Equipe' }, p = fzPerfil(c.responsavel_id);
         var fs = F.ferramentas.filter(function(f){ return f.equipe_id===c.equipe_id && f.ativo!==false && f.estado!=='baixada'; });
-        return '<div class="card fz-card"><div class="fz-card-top"><div><b>'+esc(eq.nome)+'</b><div class="hint" style="margin:2px 0 0;">Conferência: '+esc(p?p.nome:'—')+'</div></div></div>'+
-          '<div class="hint" style="margin:0;">Dias: '+FZ_DIAS.filter(function(d){ return (c.dias||[]).indexOf(d[0])>-1; }).map(function(d){ return d[1]; }).join(', ')+(c.trabalha_feriado ? ' · trabalha em feriado' : '')+' · encerramento a partir das '+esc(String(c.encerramento_a_partir||'20:00').slice(0,5))+'</div>'+
-          '<div class="fz-chips">'+(fs.length ? fs.map(function(f){ return '<span class="fz-chip">'+esc(f.nome)+' <small>×'+f.quantidade+'</small></span>'; }).join('') : '<span class="hint">Sem ferramentas vinculadas.</span>')+'</div>'+
-          '<div class="row fz-acoes"><button type="button" class="btn ghost sm" data-fzckdesat="'+esc(c.id)+'">Desativar</button><button type="button" class="btn primary sm" data-fzckedit="'+esc(c.id)+'">Editar</button></div></div>';
+        var tot = fs.reduce(function(t,f){ return t + (f.quantidade||0)*(Number(f.valor)||0); }, 0);
+        return '<article class="fz-team fz-ck">'+
+          '<header class="fz-team-top"><span class="fz-mono"><small>EQ</small>'+esc(fzMono(eq.nome))+'</span><div class="fz-team-nome"><b>'+esc(eq.nome)+'</b><span class="fz-meta">'+fzI('user')+'Conferência: '+esc(p?p.nome:'—')+'</span></div></header>'+
+          '<div class="fz-dias" aria-label="Dias de trabalho">'+FZ_DIAS.map(function(d){ var on = (c.dias||[]).indexOf(d[0])>-1; return '<span class="'+(on?'on':'')+'" title="'+(on?'Trabalha':'Não trabalha')+'">'+d[1]+'</span>'; }).join('')+'</div>'+
+          '<div class="fz-ck-info"><span>'+fzI('relogio')+'Encerramento a partir das <b>'+esc(String(c.encerramento_a_partir||'20:00').slice(0,5))+'</b></span><span>'+fzI('hoje')+(c.trabalha_feriado ? 'Trabalha em feriado' : 'Folga em feriado')+'</span></div>'+
+          '<div class="fz-ck-ferr"><div class="fz-ck-ferr-top"><span class="fz-rot">Ferramentas da equipe</span><span>'+fs.length+(fs.length===1?' item':' itens')+' · '+esc(fmtMoeda(tot))+'</span></div>'+
+            '<div class="fz-chips">'+(fs.length ? fs.map(function(f){ return '<span class="fz-chip">'+esc(f.nome)+'<small>×'+f.quantidade+'</small></span>'; }).join('') : '<span class="fz-chip fz-chip-vazio">Nenhuma ferramenta vinculada</span>')+'</div></div>'+
+          '<footer class="fz-team-acoes"><button type="button" class="btn ghost" data-fzckdesat="'+esc(c.id)+'">'+fzI('desativar')+'Desativar</button><button type="button" class="btn primary" data-fzckedit="'+esc(c.id)+'">'+fzI('lapis')+'Editar</button></footer></article>';
       }).join('')+'</div>';
     });
     corpo.innerHTML = html;
@@ -15926,20 +16266,30 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       return true;
     });
     var obras = (state.obras||[]).filter(function(o){ return o.status==='ativa'; });
-    var html = '<div class="card fz-barra"><div class="fz-filtros">'+
-      '<input type="search" id="fzCadBusca" placeholder="Buscar por nome, código ou categoria…" value="'+esc(C.busca)+'" aria-label="Buscar ferramenta">'+
-      '<select id="fzCadObra" aria-label="Obra"><option value="">Todas as obras</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===C.obra?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select>'+
-      '<select id="fzCadEquipe" aria-label="Equipe"><option value="">Todas as equipes</option>'+(state.equipes||[]).filter(function(e){ return !C.obra || e.obraId===C.obra; }).map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===C.equipe?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select>'+
-      '<select id="fzCadEstado" aria-label="Estado"><option value="">Todos os estados</option>'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===C.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select>'+
-      '<button type="button" class="btn primary" id="fzCadNova">＋ Cadastrar ferramenta</button></div>'+
-      '<p class="hint" style="margin:0;">'+lista.length+' registro(s) · '+lista.reduce(function(s,f){ return s+(f.quantidade||0); },0)+' unidade(s) · '+esc(fmtMoeda(lista.reduce(function(s,f){ return s+(f.quantidade||0)*(Number(f.valor)||0); },0)))+' em patrimônio</p></div>';
-    html += lista.length ? '<div class="fz-lista">'+lista.map(function(f){
-      var eq = fzEquipe(f.equipe_id), o = fzObra(f.obra_id), g = fzColab(f.guarda_colaborador_id);
-      return '<div class="card fz-card fz-ferr'+(f.ativo===false||f.estado==='baixada'?' fz-off':'')+'"><div class="fz-card-top"><div class="fz-ferr-tit">'+(f.foto_path ? '<img class="fz-ferr-img" data-fzfimg="'+esc(f.foto_path)+'" alt="">' : '')+'<div><b>'+esc(f.nome)+'</b>'+(f.codigo?' <small>'+esc(f.codigo)+'</small>':'')+'<div class="hint" style="margin:2px 0 0;">'+esc(f.categoria||'Sem categoria')+' · '+f.quantidade+' un. × '+esc(fmtMoeda(f.valor))+'</div></div></div>'+
-        '<span class="fz-pill">'+esc(FZ_ESTADOS[f.estado]||f.estado)+'</span></div>'+
-        '<div class="hint" style="margin:0;">'+esc(o?o.nome:'Sem obra')+' · '+esc(eq?eq.nome:'Sem equipe')+(g?' · guarda: '+esc(pontoNomeCompleto(g)):'')+(f.data_entrega?' · entregue em '+esc(fmtDate(f.data_entrega)):'')+'</div>'+
-        '<div class="row fz-acoes"><button type="button" class="btn ghost sm" data-fzhist="'+esc(f.id)+'">Histórico</button><button type="button" class="btn ghost sm" data-fztransf="'+esc(f.id)+'">Transferir</button><button type="button" class="btn primary sm" data-fzfedit="'+esc(f.id)+'">Editar</button></div></div>';
-    }).join('')+'</div>' : '<div class="card"><p class="hint" style="margin:0;">Nenhuma ferramenta encontrada.</p></div>';
+    var nUn = lista.reduce(function(s,f){ return s+(f.quantidade||0); },0), vTot = lista.reduce(function(s,f){ return s+(f.quantidade||0)*(Number(f.valor)||0); },0);
+    var nAtencao = lista.filter(function(f){ return f.estado==='danificada' || f.estado==='manutencao'; }).length;
+    var html = '<section class="fz-toolbar">'+
+      '<label class="fz-busca">'+fzI('busca')+'<input type="search" id="fzCadBusca" placeholder="Buscar por nome, código ou categoria" value="'+esc(C.busca)+'" aria-label="Buscar ferramenta"></label>'+
+      '<label class="fz-sel">'+fzI('pino')+'<select id="fzCadObra" aria-label="Obra"><option value="">Todas as obras</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===C.obra?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></label>'+
+      '<label class="fz-sel">'+fzI('pessoas')+'<select id="fzCadEquipe" aria-label="Equipe"><option value="">Todas as equipes</option>'+(state.equipes||[]).filter(function(e){ return !C.obra || e.obraId===C.obra; }).map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===C.equipe?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select></label>'+
+      '<label class="fz-sel">'+fzI('filtro')+'<select id="fzCadEstado" aria-label="Estado"><option value="">Todos os estados</option>'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===C.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select></label>'+
+      '<button type="button" class="btn primary" id="fzCadNova">'+fzI('mais')+'Cadastrar ferramenta</button></section>'+
+      '<section class="fz-kpis fz-kpis-cad">'+
+        '<div class="fz-kpi"><span class="fz-kpi-ic azul">'+fzI('caixa')+'</span><b>'+lista.length+'</b><span class="fz-kpi-l">Itens cadastrados</span></div>'+
+        '<div class="fz-kpi"><span class="fz-kpi-ic violeta">'+fzI('chave')+'</span><b>'+nUn+'</b><span class="fz-kpi-l">Unidades</span></div>'+
+        '<div class="fz-kpi"><span class="fz-kpi-ic verde">'+fzI('dinheiro')+'</span><b class="fz-kpi-moeda">'+esc(fmtMoeda(vTot))+'</b><span class="fz-kpi-l">Em patrimônio</span></div>'+
+        '<div class="fz-kpi'+(nAtencao?' fz-kpi-alerta':'')+'"><span class="fz-kpi-ic coral">'+fzI('alerta')+'</span><b>'+nAtencao+'</b><span class="fz-kpi-l">Danificadas ou em manutenção</span></div>'+
+      '</section>';
+    html += lista.length ? '<div class="fz-grade fz-grade-ferr">'+lista.map(function(f){
+      var eq = fzEquipe(f.equipe_id), o = fzObra(f.obra_id), g = fzColab(f.guarda_colaborador_id), v = Number(f.valor)||0;
+      return '<article class="fz-tool'+(f.ativo===false||f.estado==='baixada'?' fz-off':'')+'">'+
+        '<header class="fz-tool-top"><span class="fz-tool-img">'+(f.foto_path ? '<img data-fzfimg="'+esc(f.foto_path)+'" alt="">' : fzI('chave'))+'</span>'+
+          '<div class="fz-tool-nome"><b>'+esc(f.nome)+'</b><span>'+(f.codigo ? '<code>'+esc(f.codigo)+'</code>' : '')+esc(f.categoria||'Sem categoria')+'</span></div>'+
+          '<span class="fz-estado fz-e-'+esc(f.estado)+'"><i></i>'+esc(FZ_ESTADOS[f.estado]||f.estado)+'</span></header>'+
+        '<dl class="fz-tool-num"><div><dt>Quantidade</dt><dd>'+f.quantidade+' un.</dd></div><div><dt>Unitário</dt><dd>'+esc(fmtMoeda(v))+'</dd></div><div><dt>Total</dt><dd>'+esc(fmtMoeda(v*(f.quantidade||0)))+'</dd></div></dl>'+
+        '<div class="fz-tool-loc"><span>'+fzI('pino')+esc(o?o.nome:'Sem obra')+'</span><span>'+fzI('pessoas')+esc(eq?eq.nome:'Sem equipe')+'</span>'+(g?'<span>'+fzI('user')+'Guarda: '+esc(pontoNomeCompleto(g))+'</span>':'')+(f.data_entrega?'<span>'+fzI('hoje')+'Entregue em '+esc(fmtDate(f.data_entrega))+'</span>':'')+'</div>'+
+        '<footer class="fz-tool-acoes"><button type="button" class="btn ghost sm" data-fzhist="'+esc(f.id)+'">'+fzI('hist')+'Histórico</button><button type="button" class="btn ghost sm" data-fztransf="'+esc(f.id)+'">'+fzI('transf')+'Transferir</button><button type="button" class="btn primary sm" data-fzfedit="'+esc(f.id)+'">'+fzI('lapis')+'Editar</button></footer></article>';
+    }).join('')+'</div>' : fzVazio('busca', F.ferramentas.length ? 'Nenhuma ferramenta encontrada' : 'Nenhuma ferramenta cadastrada', F.ferramentas.length ? 'Mude os filtros ou a busca para ver outras ferramentas.' : 'Cadastre as ferramentas da empresa com código, valor e a equipe que fica com cada uma.');
     corpo.innerHTML = html;
     var at = function(k, id, ev){ var el = corpo.querySelector('#'+id); if(el) el.addEventListener(ev||'change', function(){ C[k] = el.value; if(k==='obra') C.equipe = ''; if(k==='busca'){ clearTimeout(C._t); C._t = setTimeout(function(){ renderFerramentas(); var b = document.getElementById('fzCadBusca'); if(b){ b.focus(); b.setSelectionRange(b.value.length, b.value.length); } }, 250); } else renderFerramentas(); }); };
     at('busca','fzCadBusca','input'); at('obra','fzCadObra'); at('equipe','fzCadEquipe'); at('estado','fzCadEstado');
