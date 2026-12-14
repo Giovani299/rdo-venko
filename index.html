@@ -689,6 +689,28 @@
   html[data-theme="dark"] .ferr-pill-ok{color:#5fd68a;}
   html[data-theme="dark"] .ferr-pill-falta{color:#ff8a84;}
   @media (max-width:640px){ .ferr-lista{grid-template-columns:1fr;} .ferr-qtd{width:60px;} }
+  /* v110: Equipes (nome, obra e integrantes) */
+  .eq-barra{display:flex;flex-direction:column;gap:8px;}
+  .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .eq-linha select{width:100%;}
+  .eq-obra-tit{margin:18px 0 8px;font-size:15px;display:flex;gap:8px;align-items:baseline;}
+  .eq-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;}
+  .eq-card{margin:0;display:flex;flex-direction:column;gap:8px;}
+  .eq-card.eq-inativa{opacity:.7;}
+  .eq-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .eq-campos{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .eq-campos .field{margin:0;display:flex;flex-direction:column;gap:3px;}
+  .eq-campos .field:last-child{grid-column:1 / -1;}
+  .eq-campos input,.eq-campos select,.eq-card select[data-eqadd]{width:100%;}
+  .eq-rot{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+  .eq-sub{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+  .eq-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .eq-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;}
+  .eq-chip small{color:var(--muted);font-size:11px;}
+  .eq-chip button{border:0;background:transparent;cursor:pointer;font-size:15px;line-height:1;width:22px;height:22px;border-radius:50%;color:var(--muted);}
+  .eq-chip button:hover{background:var(--line);color:var(--ink);}
+  .eq-acoes{justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:2px 0 0;}
+  @media (max-width:640px){ .eq-lista{grid-template-columns:1fr;} .eq-campos{grid-template-columns:1fr;} }
   .ponto-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
   .ponto-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
   .ponto-quem b{display:block;font-size:14.5px;}
@@ -2519,7 +2541,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       <div class="page-head">
         <div>
           <h1>Equipes</h1>
-          <p>Organize os colaboradores em equipes de campo — selecione a equipe ao preencher uma RDO para agilizar a mão de obra e pontuar a produção.</p>
+          <p>Defina o nome de cada equipe, a obra onde ela atua e quem faz parte dela. Isso vale para o RDO, o ponto e o checklist de ferramentas.</p>
         </div>
       </div>
       <div class="card">
@@ -3676,7 +3698,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     return { id:row.id, nome:row.nome, createdAt:row.created_at };
   }
   function mapEquipeRow(row){
-    return { id:row.id, nome:row.nome, encarregado:row.encarregado, descricao:row.descricao, ativa:row.ativa, createdAt:row.created_at, updatedAt:row.updated_at };
+    return { id:row.id, nome:row.nome, encarregado:row.encarregado, descricao:row.descricao, ativa:row.ativa, obraId:row.obra_id||null, createdAt:row.created_at, updatedAt:row.updated_at };
   }
   function mapColaboradorRow(row){
     return { id:row.id, nome:row.nome, nomeCompleto:row.nome_completo||'', funcao:row.funcao, departamentoId:row.departamento_id, equipeId:row.equipe_id, obraId:row.obra_id||null, ativo:row.ativo, createdAt:row.created_at, updatedAt:row.updated_at };
@@ -7015,7 +7037,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   })();
   /* ---------------- computed / render: dashboard ---------------- */
   function renderAll(){
-    try{ ferrAtualizarAba(); }catch(e){}
+    try{ ferrAtualizarAba(); eqAtualizarAba(); }catch(e){}
     if(state.view==='dashboard'){ renderKpis(); renderFilters(); renderRdoTable(); }
     if(state.view==='clientes'){ renderClienteList(); }
     if(state.view==='obras'){ populateObraClienteSelect(); renderObraList(); }
@@ -11354,46 +11376,150 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     });
   });
 
+  // v110: Equipes — nome, encarregado, obra onde atua (uma por equipe) e integrantes.
+  // Integrante = colaborador com equipe_id da equipe; ao entrar numa equipe com obra, o
+  // colaborador passa para a obra da equipe (é o que o ponto, o RDO e as ferramentas usam).
+  state.eqEdit = state.eqEdit || {};
+  state.eqFiltro = state.eqFiltro || '';
+  function eqPodeEditar(){ return ehAdmin() || obrasGestaoCanAccess(); }
+  function eqAtualizarAba(){ var b = document.querySelector('.tab-btn[data-view="equipes"]'); if(b) b.style.display = (state.currentUser && eqPodeEditar()) ? '' : 'none'; }
+  function eqObraNome(id){ var o = (state.obras||[]).find(function(x){ return x.id===id; }); return o ? o.nome : ''; }
+  // rascunho só existe depois que alguém mexe no cartão; sem rascunho, mostra o que está gravado
+  function eqDraft(eq){
+    return state.eqEdit[eq.id] || { nome:eq.nome||'', encarregado:eq.encarregado||'', obraId:eq.obraId||'',
+      membros:(state.colaboradores||[]).filter(function(c){ return c.equipeId===eq.id && c.ativo!==false; }).map(function(c){ return c.id; }), mexeu:false };
+  }
+  function eqNomeColab(c){ return (c && (c.nomeCompleto || c.nome)) || ''; }
   function renderEquipeList(){
     var list = document.getElementById('equipeList');
     if(!list) return;
-    if(state.equipes.length===0){ list.innerHTML = '<p class="empty-hint">Nenhuma equipe cadastrada ainda.</p>'; return; }
-    var ordered = state.equipes.slice().sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
-    list.innerHTML = ordered.map(function(eqp){
-      var membros = state.colaboradores.filter(function(c){ return c.equipeId===eqp.id && c.ativo; });
-      return '<div class="obra-card" data-id="'+eqp.id+'">'+
-        '<div class="info"><b>'+esc(eqp.nome)+'</b>'+
-          (eqp.encarregado ? '<div class="meta">Encarregado: '+esc(eqp.encarregado)+'</div>' : '')+
-          (eqp.descricao ? '<div class="meta">'+esc(eqp.descricao)+'</div>' : '')+
-          '<div class="meta">'+membros.length+' colaborador(es)'+(membros.length?': '+membros.map(function(m){return esc(m.nome);}).join(', '):'')+'</div>'+
-        '</div>'+
-        '<div class="obra-actions">'+
-          '<span class="chip '+(eqp.ativa?'approved':'draft')+'">'+(eqp.ativa?'Ativa':'Inativa')+'</span>'+
-          '<button class="btn ghost sm" data-toggle-eqp="'+eqp.id+'">'+(eqp.ativa?'Marcar inativa':'Reativar')+'</button>'+
-          (ehAdmin() ? '<button class="btn danger sm" data-del-eqp="'+eqp.id+'">Excluir</button>' : '')+
-        '</div>'+
-      '</div>';
-    }).join('');
-    list.querySelectorAll('[data-toggle-eqp]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var id = b.getAttribute('data-toggle-eqp');
-        var eqp = state.equipes.find(function(x){ return x.id===id; });
-        supabaseClient.from('equipes').update({ ativa: !eqp.ativa, updated_at: new Date().toISOString() }).eq('id', id).then(function(res){
-          if(res.error){ toast('Erro: '+res.error.message,'error'); return; } loadEquipes();
-        });
+    var formCard = document.getElementById('equipeForm'); if(formCard && formCard.closest('.card')) formCard.closest('.card').style.display = 'none';
+    var pode = eqPodeEditar();
+    var obras = (state.obras||[]).filter(function(o){ return o.status!=='concluida'; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
+    var obraOpts = function(sel){ return '<option value="">Sem obra definida</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===sel?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join(''); };
+    var F = state.eqFiltro;
+    var eqs = (state.equipes||[]).slice().sort(function(a,b){ return String(a.nome||'').localeCompare(String(b.nome||''), 'pt-BR', {numeric:true}); });
+    var grupos = [];
+    obras.forEach(function(o){ grupos.push({ id:o.id, nome:o.nome, eqs:eqs.filter(function(e){ return e.obraId===o.id; }) }); });
+    grupos.push({ id:'__sem', nome:'Sem obra definida', eqs:eqs.filter(function(e){ return !e.obraId || !obras.some(function(o){ return o.id===e.obraId; }); }) });
+    var html = '<div class="card eq-barra"><div class="eq-linha">'+
+      '<span class="field" style="margin:0;flex:1 1 260px;"><select id="eqFiltro" aria-label="Mostrar equipes da obra"><option value="">Todas as obras</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===F?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'<option value="__sem"'+(F==='__sem'?' selected':'')+'>Sem obra definida</option></select></span>'+
+      (pode ? '<button type="button" class="btn primary" id="eqNova">＋ Nova equipe</button>' : '')+
+      '</div><p class="hint" style="margin:0;">Cada equipe atua em uma obra. Ao colocar um colaborador numa equipe, ele passa para a obra da equipe. No RDO de cada obra aparecem só as equipes dela.</p></div>';
+    if(state.eqNova){
+      var N = state.eqNova;
+      html += '<div class="card eq-card eq-nova"><h3 style="margin:0 0 8px;">Nova equipe</h3><div class="eq-campos">'+
+        '<label class="field"><span class="eq-rot">Nome</span><input type="text" id="eqNovaNome" maxlength="60" placeholder="Ex.: Equipe 03 - Suzano" value="'+esc(N.nome||'')+'"></label>'+
+        '<label class="field"><span class="eq-rot">Encarregado</span><input type="text" id="eqNovaEnc" maxlength="60" value="'+esc(N.encarregado||'')+'"></label>'+
+        '<label class="field"><span class="eq-rot">Obra onde atua</span><select id="eqNovaObra">'+obraOpts(N.obraId||'')+'</select></label>'+
+        '</div><div class="row eq-acoes"><button type="button" class="btn ghost" id="eqNovaCancelar">Cancelar</button><button type="button" class="btn primary" id="eqNovaSalvar">Criar equipe</button></div></div>';
+    }
+    var algum = false;
+    grupos.forEach(function(g){
+      if(F && F!==g.id) return;
+      if(!g.eqs.length && (g.id==='__sem' || F!==g.id)) return;
+      algum = true;
+      html += '<h3 class="eq-obra-tit">'+esc(g.nome)+' <span class="hint">'+g.eqs.length+' equipe'+(g.eqs.length===1?'':'s')+'</span></h3>';
+      html += g.eqs.length ? '<div class="eq-lista">'+g.eqs.map(function(e){ return eqCardHtml(e, obraOpts, pode); }).join('')+'</div>' : '<p class="hint">Nenhuma equipe nesta obra.</p>';
+    });
+    if(!algum) html += '<p class="empty-hint">Nenhuma equipe cadastrada ainda.</p>';
+    list.innerHTML = html;
+    eqLigar(list);
+  }
+  function eqCardHtml(e, obraOpts, pode){
+    var d = eqDraft(e);
+    var membros = d.membros.map(function(id){ return (state.colaboradores||[]).find(function(c){ return c.id===id; }); }).filter(Boolean)
+      .sort(function(a,b){ return eqNomeColab(a).localeCompare(eqNomeColab(b)); });
+    // quem pode entrar: qualquer colaborador ativo; primeiro os da obra da equipe, depois sem obra, depois de outras obras
+    var candidatos = (state.colaboradores||[]).filter(function(c){ return c.ativo!==false && d.membros.indexOf(c.id)===-1; })
+      .sort(function(a,b){ return eqNomeColab(a).localeCompare(eqNomeColab(b)); });
+    var grupoDe = function(c){ return (d.obraId && c.obraId===d.obraId) ? 0 : (!c.obraId ? 1 : 2); };
+    var rotGrupo = [d.obraId ? 'Desta obra' : 'Com obra', 'Sem obra definida', 'De outras obras (passam para esta)'];
+    var outraEq = function(c){ if(!c.equipeId || c.equipeId===e.id) return ''; var o = (state.equipes||[]).find(function(x){ return x.id===c.equipeId; }); return o ? ' — hoje na '+o.nome : ''; };
+    var dis = pode ? '' : ' disabled';
+    return '<div class="card eq-card'+(e.ativa===false?' eq-inativa':'')+'" data-eqcard="'+esc(e.id)+'">'+
+      '<div class="eq-topo"><b>'+esc(e.nome)+'</b><span class="chip '+(e.ativa!==false?'approved':'draft')+'">'+(e.ativa!==false?'Ativa':'Inativa')+'</span></div>'+
+      '<div class="eq-campos">'+
+        '<label class="field"><span class="eq-rot">Nome</span><input type="text" data-eqcampo="nome" maxlength="60" value="'+esc(d.nome)+'"'+dis+'></label>'+
+        '<label class="field"><span class="eq-rot">Encarregado</span><input type="text" data-eqcampo="encarregado" maxlength="60" value="'+esc(d.encarregado)+'"'+dis+'></label>'+
+        '<label class="field"><span class="eq-rot">Obra onde atua</span><select data-eqcampo="obraId"'+dis+'>'+obraOpts(d.obraId)+'</select></label>'+
+      '</div>'+
+      '<div class="eq-sub">Integrantes ('+membros.length+')</div>'+
+      '<div class="eq-chips">'+(membros.length ? membros.map(function(c){ return '<span class="eq-chip">'+esc(eqNomeColab(c))+(c.funcao ? ' <small>'+esc(c.funcao)+'</small>' : '')+(pode ? '<button type="button" data-eqtirar="'+esc(c.id)+'" aria-label="Tirar '+esc(eqNomeColab(c))+' da equipe">×</button>' : '')+'</span>'; }).join('') : '<span class="hint">Ninguém nesta equipe ainda.</span>')+'</div>'+
+      (pode ? '<select data-eqadd aria-label="Adicionar integrante"><option value="">＋ Adicionar integrante…</option>'+[0,1,2].map(function(g){
+          var cs = candidatos.filter(function(c){ return (d.obraId ? grupoDe(c) : (c.obraId ? 0 : 1))===g; });
+          return cs.length ? '<optgroup label="'+esc(rotGrupo[g])+'">'+cs.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(eqNomeColab(c))+(c.obraId && c.obraId!==d.obraId ? ' ('+esc(eqObraNome(c.obraId))+')' : '')+esc(outraEq(c))+'</option>'; }).join('')+'</optgroup>' : '';
+        }).join('')+'</select>' : '')+
+      (pode ? '<div class="row eq-acoes">'+
+        '<button type="button" class="btn ghost sm" data-eqativa="'+esc(e.id)+'">'+(e.ativa!==false?'Marcar inativa':'Reativar')+'</button>'+
+        (ehAdmin() ? '<button type="button" class="btn danger sm" data-eqdel="'+esc(e.id)+'">Excluir</button>' : '')+
+        (d.mexeu ? '<button type="button" class="btn ghost sm" data-eqdesfazer="'+esc(e.id)+'">Desfazer</button>' : '')+
+        '<button type="button" class="btn primary sm" data-eqsalvar="'+esc(e.id)+'"'+(d.mexeu?'':' disabled')+'>Salvar equipe</button></div>' : '')+
+    '</div>';
+  }
+  function eqLigar(list){
+    var f = list.querySelector('#eqFiltro'); if(f) f.addEventListener('change', function(){ state.eqFiltro = f.value; renderEquipeList(); });
+    var bn = list.querySelector('#eqNova'); if(bn) bn.addEventListener('click', function(){ state.eqNova = { nome:'', encarregado:'', obraId:(state.eqFiltro && state.eqFiltro!=='__sem') ? state.eqFiltro : '' }; renderEquipeList(); var i = document.getElementById('eqNovaNome'); if(i) i.focus(); });
+    var bc = list.querySelector('#eqNovaCancelar'); if(bc) bc.addEventListener('click', function(){ state.eqNova = null; renderEquipeList(); });
+    var bs = list.querySelector('#eqNovaSalvar'); if(bs) bs.addEventListener('click', function(){
+      var nome = (document.getElementById('eqNovaNome').value||'').trim(), enc = (document.getElementById('eqNovaEnc').value||'').trim(), obra = document.getElementById('eqNovaObra').value||null;
+      if(nome.length<2){ toast('Informe o nome da equipe.','error'); return; }
+      if((state.equipes||[]).some(function(x){ return String(x.nome||'').trim().toLowerCase()===nome.toLowerCase(); })){ toast('Já existe uma equipe com esse nome. Use um nome diferente (ex.: com o nome da obra).','error'); return; }
+      bs.disabled = true;
+      supabaseClient.from('equipes').insert({ nome:nome, encarregado:enc||null, obra_id:obra, ativa:true }).then(function(res){
+        bs.disabled = false;
+        if(res.error){ toast('Não foi possível criar a equipe: '+res.error.message,'error'); return; }
+        toast('Equipe '+nome+' criada. Agora adicione os integrantes.','ok'); state.eqNova = null; loadEquipes();
       });
     });
-    list.querySelectorAll('[data-del-eqp]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var id = b.getAttribute('data-del-eqp');
+    list.querySelectorAll('[data-eqcard]').forEach(function(card){
+      var id = card.getAttribute('data-eqcard'), e = (state.equipes||[]).find(function(x){ return x.id===id; }); if(!e) return;
+      var D = function(){ return state.eqEdit[id] || (state.eqEdit[id] = eqDraft(e)); };   // rascunho criado na primeira mudança
+      var mexeu = function(){ D().mexeu = true; var b = card.querySelector('[data-eqsalvar]'); if(b) b.disabled = false; };
+      card.querySelectorAll('[data-eqcampo]').forEach(function(i){
+        i.addEventListener('input', function(){ D()[i.getAttribute('data-eqcampo')] = i.value; mexeu(); });
+        if(i.tagName==='SELECT') i.addEventListener('change', function(){ D().obraId = i.value; D().mexeu = true; renderEquipeList(); });
+      });
+      card.querySelectorAll('[data-eqtirar]').forEach(function(b){ b.addEventListener('click', function(){ var cid = b.getAttribute('data-eqtirar'), d = D(); d.membros = d.membros.filter(function(x){ return x!==cid; }); d.mexeu = true; renderEquipeList(); }); });
+      var add = card.querySelector('[data-eqadd]'); if(add) add.addEventListener('change', function(){ if(!add.value) return; var d = D(); d.membros.push(add.value); d.mexeu = true; renderEquipeList(); });
+      var bd = card.querySelector('[data-eqdesfazer]'); if(bd) bd.addEventListener('click', function(){ delete state.eqEdit[id]; renderEquipeList(); });
+      var ba = card.querySelector('[data-eqativa]'); if(ba) ba.addEventListener('click', function(){
+        supabaseClient.from('equipes').update({ ativa: e.ativa===false, updated_at: new Date().toISOString() }).eq('id', id).then(function(res){ if(res.error){ toast('Erro: '+res.error.message,'error'); return; } loadEquipes(); });
+      });
+      var bx = card.querySelector('[data-eqdel]'); if(bx) bx.addEventListener('click', function(){
         confirmModal({ title:'Excluir equipe', msg:'Colaboradores vinculados a esta equipe ficarão sem equipe definida. RDOs já registradas mantêm o nome da equipe salvo no histórico. Deseja continuar?', okLabel:'Excluir', danger:true })
-          .then(function(ok){
-            if(!ok) return;
-            supabaseClient.from('equipes').delete().eq('id', id).then(function(res){
-              if(res.error){ toast('Erro: '+res.error.message,'error'); return; }
-              toast('Equipe removida.','ok'); loadEquipes(); loadColaboradores();
-            });
-          });
+          .then(function(ok){ if(!ok) return; supabaseClient.from('equipes').delete().eq('id', id).then(function(res){ if(res.error){ toast('Erro: '+res.error.message,'error'); return; } delete state.eqEdit[id]; toast('Equipe removida.','ok'); loadEquipes(); loadColaboradores(); }); });
+      });
+      var bsv = card.querySelector('[data-eqsalvar]'); if(bsv) bsv.addEventListener('click', function(){ eqSalvar(e, D(), bsv); });
+    });
+  }
+  function eqSalvar(e, d, btn){
+    var nome = String(d.nome||'').trim();
+    if(nome.length<2){ toast('Informe o nome da equipe.','error'); return; }
+    if((state.equipes||[]).some(function(x){ return x.id!==e.id && String(x.nome||'').trim().toLowerCase()===nome.toLowerCase(); })){ toast('Já existe outra equipe com esse nome.','error'); return; }
+    var antes = (state.colaboradores||[]).filter(function(c){ return c.equipeId===e.id; }).map(function(c){ return c.id; });
+    var entram = d.membros.filter(function(id){ return antes.indexOf(id)===-1; });
+    var saem = antes.filter(function(id){ return d.membros.indexOf(id)===-1; });
+    var mudamObra = d.obraId ? d.membros.filter(function(id){ var c = (state.colaboradores||[]).find(function(x){ return x.id===id; }); return c && c.obraId!==d.obraId; }) : [];
+    var outras = entram.map(function(id){ var c = (state.colaboradores||[]).find(function(x){ return x.id===id; }); return c && c.equipeId && c.equipeId!==e.id ? eqNomeColab(c) : null; }).filter(Boolean);
+    var msg = 'Equipe "'+nome+'"'+(d.obraId ? ' na obra '+eqObraNome(d.obraId) : ' sem obra definida')+' com '+d.membros.length+' integrante(s).';
+    if(mudamObra.length) msg += ' '+mudamObra.length+' colaborador(es) passam para a obra '+eqObraNome(d.obraId)+'.';
+    if(outras.length) msg += ' Saem da equipe em que estavam: '+outras.join(', ')+'.';
+    if(saem.length) msg += ' '+saem.length+' colaborador(es) ficam sem equipe.';
+    confirmModal({ title:'Salvar equipe', msg:msg, okLabel:'Salvar' }).then(function(ok){
+      if(!ok) return;
+      btn.disabled = true; btn.textContent = 'Salvando…';
+      var agora = new Date().toISOString();
+      var ps = [Promise.resolve(supabaseClient.from('equipes').update({ nome:nome, encarregado:String(d.encarregado||'').trim()||null, obra_id:d.obraId||null, updated_at:agora }).eq('id', e.id))];
+      var paraEntrar = d.membros.filter(function(id){ return entram.indexOf(id)>-1 || mudamObra.indexOf(id)>-1; });
+      if(paraEntrar.length){ var up = { equipe_id:e.id, updated_at:agora }; if(d.obraId) up.obra_id = d.obraId; ps.push(Promise.resolve(supabaseClient.from('colaboradores').update(up).in('id', paraEntrar))); }
+      if(saem.length) ps.push(Promise.resolve(supabaseClient.from('colaboradores').update({ equipe_id:null, updated_at:agora }).in('id', saem).eq('equipe_id', e.id)));
+      Promise.all(ps).then(function(rs){
+        var err = rs.map(function(r){ return r && r.error; }).filter(Boolean)[0];
+        btn.disabled = false; btn.textContent = 'Salvar equipe';
+        if(err){ toast('Não foi possível salvar: '+err.message,'error'); return; }
+        toast('Equipe '+nome+' salva.','ok');
+        Promise.all([loadEquipes(), loadColaboradores()]).then(function(){ delete state.eqEdit[e.id]; renderEquipeList(); });
       });
     });
   }
@@ -12218,12 +12344,14 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   // é gravada em numero_equipe[i].integrantes (fonte:'rdo'); mao_de_obra = todos os marcados.
   function rdoEqChave(n){ return rdoNorm(String(n||'').trim()); }
   function rdoEqLabel(nome, i){ return nome===RDO_GRUPO ? 'Sem equipe' : cdmEquipeLabel(nome, i); }
-  function rdoEqAtivas(){
-    return (state.equipes||[]).filter(function(e){ return e.ativa && e.nome; }).map(function(e){ return e.nome; })
+  // v110: com obraId, só as equipes daquela obra (e as que não têm obra definida)
+  function rdoEqAtivas(obraId){
+    return (state.equipes||[]).filter(function(e){ return e.ativa && e.nome && (!obraId || !e.obraId || e.obraId===obraId); }).map(function(e){ return e.nome; })
       .sort(function(a, b){ return String(a).localeCompare(String(b), 'pt-BR', {numeric:true}); });
   }
   function rdoEqCandidatas(rdo){
-    var c = rdoEqAtivas();
+    var selO = document.getElementById('rdoObra');
+    var c = rdoEqAtivas((selO && selO.value) || (rdo && rdo.obraId) || '');
     (rdo.equipesDia||[]).forEach(function(n){ if(c.indexOf(n)===-1) c.push(n); });
     return c;
   }
@@ -15246,6 +15374,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function ferrEquipesDaObra(obraId){
     var ids = {};
     (state.colaboradores||[]).forEach(function(c){ if(c.ativo!==false && c.obraId===obraId && c.equipeId) ids[c.equipeId] = true; });
+    (state.equipes||[]).forEach(function(e){ if(e.obraId===obraId && e.ativa!==false) ids[e.id] = true; });
     Object.keys(state.ferr.conf).forEach(function(k){ var c = state.ferr.conf[k]; if(c && c.obra_id===obraId) ids[k] = true; });
     return (state.equipes||[]).filter(function(e){ return ids[e.id]; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
   }
