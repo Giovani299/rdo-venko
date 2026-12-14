@@ -655,40 +655,110 @@
   .ponto-cont{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);}
   .ponto-cont b{font-variant-numeric:tabular-nums;color:var(--ink);}
   .ponto-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-top:12px;}
-  /* v109: Ferramentas (conferência diária por equipe) */
-  .ferr-barra{display:flex;flex-direction:column;gap:10px;}
-  .ferr-linha{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;}
-  .ferr-campo{margin:0;}
-  .ferr-campo input[type=text],.ferr-campo select{width:100%;}
-  .ferr-resumo{margin:0 0 4px;font-size:13px;color:var(--ink-soft);}
-  .ferr-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;}
-  .ferr-card{margin:0;display:flex;flex-direction:column;gap:8px;}
-  .ferr-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-  .ferr-pill{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);white-space:nowrap;}
-  .ferr-pill-saida{background:rgba(255,194,26,.16);color:var(--venko-yellow-deep);border-color:rgba(255,194,26,.45);}
-  .ferr-pill-ok{background:rgba(6,122,82,.12);color:#067A52;border-color:rgba(6,122,82,.35);}
-  .ferr-pill-falta{background:rgba(192,30,66,.1);color:#C01E42;border-color:rgba(192,30,66,.35);}
-  .ferr-tab{width:100%;border-collapse:collapse;font-size:13px;}
-  .ferr-tab th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 6px;border-bottom:1px solid var(--line);}
-  .ferr-tab td{padding:6px;border-bottom:1px solid var(--line-soft, var(--line));vertical-align:middle;}
-  .ferr-tab .n{text-align:right;font-variant-numeric:tabular-nums;}
-  .ferr-tab tr.ferr-falta td{color:#C01E42;font-weight:600;}
-  .ferr-tab tr.ferr-inativa td{opacity:.55;}
-  .ferr-tab input[type=text]{width:100%;min-width:120px;}
-  .ferr-qtd{width:72px;text-align:right;font-variant-numeric:tabular-nums;}
-  .ferr-add select{width:100%;}
-  .ferr-integ{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);}
-  .ferr-sub{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
-  .ferr-desc-l{display:flex;justify-content:space-between;gap:10px;font-size:13px;}
-  .ferr-calc{margin:0;font-size:13px;}
-  .ferr-neg{color:#C01E42;}
-  .ferr-ok{color:#067A52;font-weight:600;}
-  .ferr-acoes{margin:2px 0 0;justify-content:flex-end;flex-wrap:wrap;gap:8px;}
-  html[data-theme="dark"] .ferr-neg, html[data-theme="dark"] .ferr-tab tr.ferr-falta td{color:#ff8a84;}
-  html[data-theme="dark"] .ferr-ok{color:#5fd68a;}
-  html[data-theme="dark"] .ferr-pill-ok{color:#5fd68a;}
-  html[data-theme="dark"] .ferr-pill-falta{color:#ff8a84;}
-  @media (max-width:640px){ .ferr-lista{grid-template-columns:1fr;} .ferr-qtd{width:60px;} }
+  /* v111: Ferramentas — controle patrimonial diário */
+  .fz-barra{display:flex;flex-direction:column;gap:8px;}
+  .fz-linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .fz-legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);}
+  .fz-legenda span{display:inline-flex;align-items:center;gap:6px;}
+  .fz-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .fz-dot.verde{background:#067A52;}.fz-dot.amarelo{background:#E0A800;}.fz-dot.vermelho{background:#C01E42;}.fz-dot.azul{background:#1F6FD1;}.fz-dot.cinza{background:#9AA0AA;}
+  .fz-obra-tit{margin:18px 0 8px;font-size:15px;}
+  .fz-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;}
+  .fz-card{margin:0;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--line);}
+  .fz-card.fz-verde{border-left-color:#067A52;}.fz-card.fz-amarelo{border-left-color:#E0A800;}.fz-card.fz-vermelho{border-left-color:#C01E42;}.fz-card.fz-azul{border-left-color:#1F6FD1;}.fz-card.fz-cinza{border-left-color:#9AA0AA;opacity:.85;}
+  .fz-card.fz-off{opacity:.6;}
+  .fz-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .fz-pill{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);white-space:nowrap;}
+  .fz-pill.fz-verde{background:rgba(6,122,82,.12);color:#067A52;border-color:rgba(6,122,82,.35);}
+  .fz-pill.fz-amarelo{background:rgba(224,168,0,.15);color:#8a6400;border-color:rgba(224,168,0,.45);}
+  .fz-pill.fz-vermelho{background:rgba(192,30,66,.1);color:#C01E42;border-color:rgba(192,30,66,.35);}
+  .fz-pill.fz-azul{background:rgba(31,111,209,.1);color:#1F6FD1;border-color:rgba(31,111,209,.35);}
+  .fz-pill.fz-cinza{background:var(--surface-2);color:var(--muted);}
+  .fz-etapas{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .fz-etapas>div{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px;}
+  .fz-rot{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
+  .fz-acoes{justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0;}
+  .fz-alerta{border-left:4px solid #C01E42;display:flex;flex-direction:column;gap:6px;}
+  .fz-pend-l{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;}
+  .fz-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .fz-chip{display:inline-flex;gap:4px;align-items:center;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;}
+  .fz-chip small,.fz-chk small{color:var(--muted);}
+  .fz-chk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;cursor:pointer;min-height:36px;white-space:nowrap;}
+  .fz-chk.on{border-color:var(--venko-yellow-deep);background:rgba(255,194,26,.14);}
+  .fz-passo{display:flex;gap:12px;align-items:flex-start;margin-top:14px;}
+  .fz-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+  .fz-eqbox{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);}
+  .fz-eqbox h4{margin:0;font-size:15px;}
+  .fz-ferr-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .fz-nova{display:grid;grid-template-columns:2fr 1fr 70px 1fr auto;gap:6px;margin:6px 0;}
+  .fz-nova input{width:100%;}
+  .fz-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .fz-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+  .fz-grid2 input,.fz-grid2 select,.fz-grid3 input,.fz-grid3 select{width:100%;}
+  .fz-filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;}
+  .fz-filtros input,.fz-filtros select{width:100%;}
+  .fz-ferr-tit{display:flex;gap:10px;align-items:center;}
+  .fz-ferr-img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--surface-2);}
+  .fz-hist{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto;}
+  .fz-hist li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;display:flex;flex-direction:column;gap:2px;}
+  .fz-hist small{color:var(--muted);}
+  .overlay.fz-top{z-index:10050;}
+  /* tela cheia da conferência e do bloqueio */
+  html.fz-travado, html.fz-travado body{overflow:hidden;}
+  .fz-tela{position:fixed;inset:0;z-index:10000;background:rgba(20,22,26,.72);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:16px;}
+  .fz-tela-in{background:var(--surface);color:var(--ink);width:100%;max-width:760px;border-radius:14px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;margin:auto 0;}
+  .fz-bloq{z-index:9990;}
+  .fz-bloq-in{max-width:600px;border-top:6px solid #FFC21A;}
+  .fz-tela-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .fz-tela-in h2{margin:2px 0 0;font-size:20px;}
+  .fz-kicker{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--venko-yellow-deep);}
+  .fz-msg{margin:0;font-size:14px;color:var(--ink-soft);}
+  .fz-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .fz-info>div{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px;}
+  .fz-info .fz-info-col{grid-column:1/-1;}
+  .fz-ok{color:#067A52;}
+  .fz-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;}
+  .fz-prog-bar{flex:1;height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;}
+  .fz-prog-bar i{display:block;height:100%;background:#067A52;transition:width .25s;}
+  .fz-itens{display:flex;flex-direction:column;gap:10px;}
+  .fz-it{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface);}
+  .fz-it.fz-it-ok{border-color:rgba(6,122,82,.5);background:rgba(6,122,82,.05);}
+  .fz-it.fz-it-div{border-color:rgba(192,30,66,.55);background:rgba(192,30,66,.05);}
+  .fz-it-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+  .fz-it-top small{color:var(--muted);}
+  .fz-it-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .fz-big{min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font:700 15px Inter,sans-serif;cursor:pointer;color:var(--ink);}
+  .fz-big-ok.on{background:#067A52;border-color:#067A52;color:#fff;}
+  .fz-big-div.on{background:#C01E42;border-color:#C01E42;color:#fff;}
+  .fz-big:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+  .fz-div{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:10px;}
+  .fz-step{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;}
+  .fz-step>div{display:flex;align-items:center;gap:10px;}
+  .fz-step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font:700 20px Inter,sans-serif;cursor:pointer;color:var(--ink);}
+  .fz-step b{min-width:28px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums;}
+  .fz-soma{margin:0;font-size:12.5px;color:var(--muted);}
+  .fz-neg{color:#C01E42;}
+  .fz-obs{width:100%;}
+  .fz-just{display:flex;flex-direction:column;gap:6px;}
+  .fz-just textarea{width:100%;}
+  .fz-just.fz-obrig textarea{border-color:#C01E42;}
+  .fz-fotos{display:flex;flex-wrap:wrap;gap:8px;}
+  .fz-foto{position:relative;width:84px;height:84px;}
+  .fz-foto img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);}
+  .fz-foto button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#C01E42;color:#fff;font-size:16px;cursor:pointer;}
+  .fz-foto-add{width:84px;height:84px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;cursor:pointer;color:var(--ink-soft);}
+  .fz-foto-add input{display:none;}
+  .fz-confirma{font-size:13.5px;align-items:flex-start;}
+  .fz-rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;bottom:-20px;background:var(--surface);padding:10px 0 2px;border-top:1px solid var(--line);}
+  .fz-concluir{min-height:50px;font-size:15px;padding:0 22px;}
+  .fz-bloq-lista{display:flex;flex-direction:column;gap:8px;}
+  .fz-bloq-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;flex-wrap:wrap;}
+  html[data-theme="dark"] .fz-neg,html[data-theme="dark"] .fz-pill.fz-vermelho{color:#ff8a84;}
+  html[data-theme="dark"] .fz-ok,html[data-theme="dark"] .fz-pill.fz-verde{color:#5fd68a;}
+  @media (max-width:700px){
+    .fz-lista{grid-template-columns:1fr;} .fz-grid2,.fz-grid3,.fz-info{grid-template-columns:1fr;} .fz-filtros{grid-template-columns:1fr 1fr;}
+    .fz-nova{grid-template-columns:1fr 1fr;} .fz-tela{padding:0;} .fz-tela-in{border-radius:0;min-height:100%;padding:16px;}
+  }
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -7037,7 +7107,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   })();
   /* ---------------- computed / render: dashboard ---------------- */
   function renderAll(){
-    try{ ferrAtualizarAba(); eqAtualizarAba(); }catch(e){}
+    try{ ferrAtualizarAba(); eqAtualizarAba(); fzIniciarVerificacao(); fzVerificar(false); }catch(e){}
     if(state.view==='dashboard'){ renderKpis(); renderFilters(); renderRdoTable(); }
     if(state.view==='clientes'){ renderClienteList(); }
     if(state.view==='obras'){ populateObraClienteSelect(); renderObraList(); }
@@ -15351,343 +15421,618 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   }
   document.getElementById('btnExportCdm').addEventListener('click', openCdmModal);
 
-  /* ---------------- FERRAMENTAS (v109) ----------------
-     Checklist diário de ferramentas por equipe: o responsável pelo RDO da obra registra o que a
-     equipe levou de manhã (saída) e o que voltou no fim do dia (volta). O que faltar na volta é
-     descontado da equipe, dividido igualmente entre quem estava nela (martelo de R$ 50 com 3
-     pessoas = R$ 16,67 + 16,67 + 16,66). A gravação e a conta são feitas pelo banco
-     (vk_ferramentas_salvar), com o preço do cadastro. */
-  state.ferr = { aba:'dia', data:'', obraId:'', ferramentas:[], kits:[], conf:{}, presentes:{}, editar:{}, extras:{}, carregou:false, carregando:false,
-    desc:{ de:'', ate:'', obraId:'', linhas:null }, kitEquipe:'' };
-  function ferrHoje(){ try{ return new Date().toLocaleDateString('en-CA', { timeZone:'America/Sao_Paulo' }); }catch(e){ return todayISO(); } }
-  function ferrPodeVer(){ var u = state.currentUser; return !!(u && (u.is_admin || notifEhResponsavelRdo(u))); }
-  function ferrAtualizarAba(){ var b = document.getElementById('tabFerramentas'); if(b) b.style.display = ferrPodeVer() ? '' : 'none'; }
-  function ferrObras(){
-    var u = state.currentUser || {};
-    return (state.obras||[]).filter(function(o){ return o.status==='ativa' && (u.is_admin || o.responsavelRdo===u.id); })
-      .sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
-  }
-  function ferrMembros(equipeId, obraId){
-    return (state.colaboradores||[]).filter(function(c){ return c.ativo!==false && c.equipeId===equipeId && (!obraId || c.obraId===obraId); })
-      .sort(function(a,b){ return pontoNomeCompleto(a).localeCompare(pontoNomeCompleto(b)); });
-  }
-  function ferrEquipesDaObra(obraId){
-    var ids = {};
-    (state.colaboradores||[]).forEach(function(c){ if(c.ativo!==false && c.obraId===obraId && c.equipeId) ids[c.equipeId] = true; });
-    (state.equipes||[]).forEach(function(e){ if(e.obraId===obraId && e.ativa!==false) ids[e.id] = true; });
-    Object.keys(state.ferr.conf).forEach(function(k){ var c = state.ferr.conf[k]; if(c && c.obra_id===obraId) ids[k] = true; });
-    return (state.equipes||[]).filter(function(e){ return ids[e.id]; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
-  }
-  function ferrFerramenta(id){ return state.ferr.ferramentas.find(function(f){ return f.id===id; }); }
-  function ferrKit(equipeId){
-    return state.ferr.kits.filter(function(k){ return k.equipe_id===equipeId && k.quantidade>0; }).map(function(k){
-      var f = ferrFerramenta(k.ferramenta_id); return f && f.ativo!==false ? { ferramenta_id:f.id, nome:f.nome, valor:Number(f.valor)||0, kit:k.quantidade } : null;
-    }).filter(Boolean).sort(function(a,b){ return a.nome.localeCompare(b.nome); });
-  }
-  // divide em centavos: 50,00 por 3 = 16,67 + 16,67 + 16,66
-  function ferrRateio(total, n){
-    var c = Math.round((Number(total)||0)*100); if(!n) return [];
-    var base = Math.floor(c/n), resto = c - base*n, out = [];
-    for(var i=0;i<n;i++) out.push((base + (i<resto ? 1 : 0))/100);
-    return out;
-  }
-  function ferrErro(res){ var m = res && res.error && res.error.message || ''; return /function .*vk_ferramentas|schema cache|relation .*ferramentas/i.test(m) ? 'O banco ainda não tem a parte de ferramentas.' : m; }
+  /* ---------------- FERRAMENTAS (v111) — controle patrimonial diário ----------------
+     Cadastro patrimonial por obra/equipe, checklist por equipe (responsável, dias de trabalho,
+     horário do encerramento), conferência obrigatória de abertura e de encerramento com
+     fotos e rascunho, comparação automática e ocorrências patrimoniais. Datas, horários,
+     permissões e cálculos são decididos pelo banco (funções vk_ferr_*). Nenhum desconto é
+     aplicado automaticamente: a ocorrência só registra o valor estimado. */
+  var FZ_BUCKET = 'ferramentas-fotos';
+  var FZ_DIAS = [[1,'Seg'],[2,'Ter'],[3,'Qua'],[4,'Qui'],[5,'Sex'],[6,'Sáb'],[7,'Dom']];
+  var FZ_ESTADOS = { bom:'Bom', regular:'Regular', danificada:'Danificada', manutencao:'Em manutenção', baixada:'Baixada' };
+  var FZ_SIT = [['faltando','Faltando'],['danificada','Danificada'],['manutencao','Em manutenção'],['transferida','Transferida (autorizada)']];
+  state.fz = { aba:'hoje', ferramentas:[], checklists:[], confs:[], especiais:[], pend:null, carregou:false, carregando:false, filtroObra:'', busca:'',
+    edit:null, conf:null, ultimaVerif:0 };
+  function fzGerente(){ var u = state.currentUser; return !!(u && (u.is_admin || u.acesso_obras_gestao !== false)); }
+  function fzPodeVer(){ var u = state.currentUser; if(!u) return false; return fzGerente() || (state.fz.checklists||[]).some(function(c){ return c.responsavel_id===u.id && c.ativo; }) || notifEhResponsavelRdo(u); }
+  function ferrPodeVer(){ return fzPodeVer(); }
+  function ferrAtualizarAba(){ var b = document.getElementById('tabFerramentas'); if(b) b.style.display = fzPodeVer() ? '' : 'none'; }
+  function fzHoje(){ return (state.fz.pend && state.fz.pend.hoje) || (function(){ try{ return new Date().toLocaleDateString('en-CA', { timeZone:'America/Sao_Paulo' }); }catch(e){ return todayISO(); } })(); }
+  function fzObra(id){ return (state.obras||[]).find(function(o){ return o.id===id; }); }
+  function fzEquipe(id){ return (state.equipes||[]).find(function(e){ return e.id===id; }); }
+  function fzPerfil(id){ return (state.profiles||[]).find(function(p){ return p.id===id; }); }
+  function fzColab(id){ return (state.colaboradores||[]).find(function(c){ return c.id===id; }); }
+  function fzErro(res){ var m = (res && res.error && res.error.message) || ''; return /function .*vk_ferr|schema cache|relation .*ferr/i.test(m) ? 'O banco ainda não tem o controle de ferramentas.' : m; }
+  function fzHora(ts){ if(!ts) return '—'; try{ return new Date(ts).toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); }catch(e){ return '—'; } }
+  function fzNovoId(){ try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){} return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); }
+  function fzLS(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
 
-  function ferrCarregarBase(){
-    if(!supabaseClient) return Promise.resolve();
+  // ---------- carga ----------
+  function fzCarregar(){
+    if(!supabaseClient || state.fz.carregando) return Promise.resolve();
+    var F = state.fz; F.carregando = true;
+    var hoje = fzHoje(), de = new Date(hoje+'T12:00:00'); de.setDate(de.getDate()-6); var deIso = de.toISOString().slice(0,10);
     return Promise.all([
       Promise.resolve(supabaseClient.from('ferramentas').select('*').order('nome')),
-      Promise.resolve(supabaseClient.from('ferramentas_kit').select('*'))
+      Promise.resolve(supabaseClient.from('ferr_checklists').select('*').eq('ativo', true)),
+      Promise.resolve(supabaseClient.from('ferr_conferencias').select('id,checklist_id,data,tipo,status,itens,concluido_em,feito_por_nome,antecipado').gte('data', deIso)),
+      Promise.resolve(supabaseClient.from('ferr_dias_especiais').select('*').gte('data', deIso)),
+      Promise.resolve(supabaseClient.rpc('vk_ferr_pendencias', { p_todos: true }))
     ]).then(function(r){
-      if(r[0].error || r[1].error){ toast('Não foi possível carregar as ferramentas: '+ferrErro(r[0].error ? r[0] : r[1]), 'error'); return; }
-      state.ferr.ferramentas = r[0].data||[]; state.ferr.kits = r[1].data||[]; state.ferr.carregou = true;
+      F.carregando = false;
+      var e = r.map(function(x){ return x && x.error; }).filter(Boolean)[0];
+      if(e){ toast('Não foi possível carregar as ferramentas: '+fzErro({ error:e }), 'error'); return; }
+      F.ferramentas = r[0].data||[]; F.checklists = r[1].data||[]; F.confs = r[2].data||[]; F.especiais = r[3].data||[];
+      F.pendTodos = r[4].data || { itens:[] }; F.carregou = true;
+      ferrAtualizarAba();
+    }, function(){ F.carregando = false; });
+  }
+  function ferrAbrir(){
+    renderFerramentas();
+    Promise.all([fzCarregar(), (typeof pontoCarregarFeriados==='function' ? pontoCarregarFeriados() : null)]).then(function(){ if(state.view==='ferramentas') renderFerramentas(); });
+  }
+
+  // ---------- regras de exibição (o banco decide de verdade) ----------
+  function fzDiaAtividade(ck, data){
+    var dow = new Date(data+'T12:00:00').getDay(); dow = dow===0 ? 7 : dow;
+    if((ck.dias||[]).indexOf(dow)===-1) return false;
+    if(!ck.trabalha_feriado && (state.feriados||[]).some(function(f){ return f.data===data && (!f.obra_id || f.obra_id===ck.obra_id); })) return false;
+    return !state.fz.especiais.some(function(x){ return x.checklist_id===ck.id && x.data===data && x.tipo==='sem_atividade'; });
+  }
+  function fzConf(ckId, data, tipo){ return state.fz.confs.find(function(c){ return c.checklist_id===ckId && c.data===data && c.tipo===tipo; }); }
+  function fzIrregular(conf){ return !!(conf && (conf.itens||[]).some(function(i){ return (i.faltando||0)+(i.danificada||0)+(i.manutencao||0)+(i.transferida||0) > 0; })); }
+  function fzSituacaoDia(ck, data){
+    var ab = fzConf(ck.id, data, 'abertura'), en = fzConf(ck.id, data, 'encerramento');
+    if(!fzDiaAtividade(ck, data)) return { cor:'cinza', txt: state.fz.especiais.some(function(x){ return x.checklist_id===ck.id && x.data===data && x.tipo==='sem_atividade'; }) ? 'Sem atividade hoje' : 'Sem atividade programada' };
+    var abOk = ab && ab.status==='concluida', enOk = en && en.status==='concluida';
+    if(abOk && enOk) return { cor: (fzIrregular(ab)||fzIrregular(en)) ? 'vermelho' : 'verde', txt: (fzIrregular(ab)||fzIrregular(en)) ? 'Concluído com divergência' : 'Concluído sem irregularidades' };
+    if(abOk) return { cor: fzIrregular(ab) ? 'vermelho' : 'amarelo', txt: 'Abertura feita · encerramento pendente' };
+    return { cor:'amarelo', txt:'Abertura pendente' };
+  }
+
+  // ---------- tela ----------
+  function renderFerramentas(){
+    var root = document.getElementById('view-ferramentas'); if(!root) return;
+    var F = state.fz, ger = fzGerente();
+    if(!ger && F.aba!=='hoje') F.aba = 'hoje';
+    var abas = [['hoje','Hoje']].concat(ger ? [['checklists','Checklists das equipes'],['cadastro','Ferramentas']] : []);
+    root.innerHTML = '<div class="page-head"><div><h1>Ferramentas</h1><p>Controle diário das ferramentas de cada equipe: conferência na abertura e no encerramento, divergências e ocorrências patrimoniais.</p></div></div>'+
+      '<div class="seg fz-abas" role="tablist">'+abas.map(function(a){ return '<button type="button" role="tab" data-fzaba="'+a[0]+'"'+(F.aba===a[0]?' class="ativo" aria-selected="true"':'')+'>'+a[1]+'</button>'; }).join('')+'</div>'+
+      '<div id="fzCorpo" style="margin-top:14px;"></div>';
+    root.querySelectorAll('[data-fzaba]').forEach(function(b){ b.addEventListener('click', function(){ F.aba = b.getAttribute('data-fzaba'); renderFerramentas(); }); });
+    var corpo = document.getElementById('fzCorpo');
+    if(!F.carregou){ corpo.innerHTML = '<p class="hint">Carregando…</p>'; return; }
+    if(F.aba==='checklists') fzChecklistsRender(corpo); else if(F.aba==='cadastro') fzCadastroRender(corpo); else fzHojeRender(corpo);
+  }
+
+  // ----- Hoje -----
+  function fzHojeRender(corpo){
+    var F = state.fz, u = state.currentUser || {}, ger = fzGerente(), hoje = fzHoje();
+    var cks = F.checklists.filter(function(c){ return ger || c.responsavel_id===u.id; });
+    var obrasIds = []; cks.forEach(function(c){ if(obrasIds.indexOf(c.obra_id)===-1) obrasIds.push(c.obra_id); });
+    var pend = ((F.pendTodos||{}).itens||[]);
+    var html = '<div class="card fz-barra"><div class="fz-linha"><b>'+esc(fmtDate(hoje))+'</b><span class="hint" style="margin:0;">Horário oficial: São Paulo (servidor)</span>'+
+      (ger && obrasIds.length>1 ? '<span class="field" style="margin:0 0 0 auto;min-width:220px;"><select id="fzFiltroObra" aria-label="Obra"><option value="">Todas as obras</option>'+obrasIds.map(function(id){ var o = fzObra(id); return '<option value="'+esc(id)+'"'+(F.filtroObra===id?' selected':'')+'>'+esc(o?o.nome:'Obra')+'</option>'; }).join('')+'</select></span>' : '')+
+      '</div><div class="fz-legenda"><span><i class="fz-dot verde"></i>Concluído</span><span><i class="fz-dot amarelo"></i>Pendente</span><span><i class="fz-dot vermelho"></i>Divergência</span><span><i class="fz-dot cinza"></i>Sem atividade</span></div></div>';
+    var atrasos = pend.filter(function(p){ return p.data!==hoje && (p.situacao==='atrasado' || p.situacao==='nao_realizado') && (ger || p.responsavel_id===u.id); });
+    if(atrasos.length) html += '<div class="card fz-alerta"><b>Pendências de dias anteriores</b>'+atrasos.map(function(p){
+      return '<div class="fz-pend-l"><span>'+esc(fmtDate(p.data))+' · '+esc(p.obra)+' · '+esc(p.equipe)+' — '+(p.tipo==='abertura' ? 'abertura não realizada' : 'encerramento não realizado')+' <small>('+esc(p.responsavel||'—')+')</small></span>'+
+        (p.tipo==='encerramento' ? '<button type="button" class="btn primary sm" data-fzconf="'+esc(p.checklist_id)+'|'+esc(p.data)+'|encerramento">Fazer encerramento</button>' : '')+'</div>'; }).join('')+'</div>';
+    if(!cks.length){
+      html += '<div class="card"><p class="hint" style="margin:0;">'+(ger ? 'Nenhum checklist criado ainda. Cadastre as ferramentas na aba <b>Ferramentas</b> e crie o checklist de cada equipe em <b>Checklists das equipes</b>.' : 'Você não é responsável pela conferência de nenhuma equipe.')+'</p></div>';
+      corpo.innerHTML = html; fzHojeEventos(corpo); return;
+    }
+    obrasIds.forEach(function(oid){
+      if(F.filtroObra && F.filtroObra!==oid) return;
+      var o = fzObra(oid);
+      html += '<h3 class="fz-obra-tit">'+esc(o?o.nome:'Obra')+'</h3><div class="fz-lista">';
+      cks.filter(function(c){ return c.obra_id===oid; }).sort(function(a,b){ return String((fzEquipe(a.equipe_id)||{}).nome||'').localeCompare(String((fzEquipe(b.equipe_id)||{}).nome||''), 'pt-BR', {numeric:true}); }).forEach(function(ck){
+        var eq = fzEquipe(ck.equipe_id) || { nome:'Equipe' }, p = fzPerfil(ck.responsavel_id), s = fzSituacaoDia(ck, hoje);
+        var ab = fzConf(ck.id, hoje, 'abertura'), en = fzConf(ck.id, hoje, 'encerramento');
+        var meu = ck.responsavel_id===u.id || ger, ativ = fzDiaAtividade(ck, hoje);
+        var pEn = pend.find(function(x){ return x.checklist_id===ck.id && x.data===hoje && x.tipo==='encerramento'; });
+        var nFerr = F.ferramentas.filter(function(f){ return f.equipe_id===ck.equipe_id && f.ativo!==false && f.estado!=='baixada'; }).reduce(function(s, f){ return s + (f.quantidade||0); }, 0);
+        html += '<div class="card fz-card fz-'+s.cor+'"><div class="fz-card-top"><div><b>'+esc(eq.nome)+'</b><div class="hint" style="margin:2px 0 0;">Conferência: '+esc(p ? p.nome : '—')+' · '+nFerr+' ferramenta(s)</div></div><span class="fz-pill fz-'+s.cor+'">'+esc(s.txt)+'</span></div>'+
+          '<div class="fz-etapas">'+
+            '<div><span class="fz-rot">Abertura</span><b>'+(ab && ab.status==='concluida' ? '✓ '+esc(fzHora(ab.concluido_em))+(fzIrregular(ab)?' · divergência':'') : (ativ ? (ab ? 'Rascunho salvo' : 'Pendente') : '—'))+'</b></div>'+
+            '<div><span class="fz-rot">Encerramento</span><b>'+(en && en.status==='concluida' ? '✓ '+esc(fzHora(en.concluido_em))+(fzIrregular(en)?' · divergência':'') : (!ativ ? '—' : (!(ab && ab.status==='concluida') ? 'Depois da abertura' : (pEn && pEn.situacao==='aguardando_horario' ? 'Libera às '+esc(pEn.libera_em) : 'Pendente'))))+'</b></div>'+
+          '</div>';
+        if(meu && ativ){
+          html += '<div class="row fz-acoes">';
+          if(!(ab && ab.status==='concluida')) html += '<button type="button" class="btn primary" data-fzconf="'+esc(ck.id)+'|'+esc(hoje)+'|abertura">'+(ab ? 'Continuar abertura' : 'Fazer abertura')+'</button>';
+          else if(!(en && en.status==='concluida')){
+            if(pEn && pEn.situacao!=='aguardando_horario') html += '<button type="button" class="btn primary" data-fzconf="'+esc(ck.id)+'|'+esc(hoje)+'|encerramento">'+(en ? 'Continuar encerramento' : 'Fazer encerramento')+'</button>';
+            else if(ger) html += '<button type="button" class="btn ghost" data-fzantecipar="'+esc(ck.id)+'">Liberar encerramento antecipado</button>';
+          }
+          if(!ab) html += '<button type="button" class="btn ghost" data-fzsemativ="'+esc(ck.id)+'">Sem atividade hoje</button>';
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    });
+    corpo.innerHTML = html; fzHojeEventos(corpo);
+  }
+  function fzHojeEventos(corpo){
+    var F = state.fz, hoje = fzHoje();
+    var fo = corpo.querySelector('#fzFiltroObra'); if(fo) fo.addEventListener('change', function(){ F.filtroObra = fo.value; renderFerramentas(); });
+    corpo.querySelectorAll('[data-fzconf]').forEach(function(b){ b.addEventListener('click', function(){ var p = b.getAttribute('data-fzconf').split('|'); fzConferenciaAbrir(p[0], p[1], p[2]); }); });
+    var pedir = function(ckId, tipo, titulo, texto){
+      fzPedirTexto(titulo, texto, 'Motivo').then(function(motivo){
+        if(!motivo) return;
+        Promise.resolve(supabaseClient.rpc('vk_ferr_dia_especial', { p_checklist:ckId, p_data:hoje, p_tipo:tipo, p_motivo:motivo })).then(function(res){
+          if(res.error){ toast('Não foi possível registrar: '+fzErro(res), 'error'); return; }
+          toast(tipo==='antecipado' ? 'Encerramento antecipado liberado.' : 'Dia marcado sem atividade para esta equipe.', 'ok');
+          fzCarregar().then(function(){ renderFerramentas(); fzVerificar(true); });
+        });
+      });
+    };
+    corpo.querySelectorAll('[data-fzsemativ]').forEach(function(b){ b.addEventListener('click', function(){ pedir(b.getAttribute('data-fzsemativ'), 'sem_atividade', 'Equipe sem atividade hoje', 'O checklist desta equipe não será exigido hoje. Informe o motivo (ex.: chuva, folga, equipe em outro serviço).'); }); });
+    corpo.querySelectorAll('[data-fzantecipar]').forEach(function(b){ b.addEventListener('click', function(){ pedir(b.getAttribute('data-fzantecipar'), 'antecipado', 'Liberar encerramento antecipado', 'A jornada desta equipe terminou antes do horário do encerramento. Informe o motivo da liberação.'); }); });
+  }
+  function fzPedirTexto(titulo, texto, rotulo){
+    return new Promise(function(ok){
+      var w = document.createElement('div'); w.className = 'overlay fz-top';
+      w.innerHTML = '<div class="modal"><h3>'+esc(titulo)+'</h3><p>'+esc(texto)+'</p><div class="field"><label for="fzTxt">'+esc(rotulo)+'</label><textarea id="fzTxt" rows="3" maxlength="400"></textarea></div>'+
+        '<div class="row"><button type="button" class="btn ghost" data-a="c">Cancelar</button><button type="button" class="btn primary" data-a="o">Confirmar</button></div></div>';
+      document.getElementById('modal-root').appendChild(w);
+      var t = w.querySelector('#fzTxt'); setTimeout(function(){ t.focus(); }, 30);
+      w.addEventListener('click', function(e){ var a = e.target.getAttribute && e.target.getAttribute('data-a'); if(e.target===w || a==='c'){ w.remove(); ok(null); } if(a==='o'){ var v = t.value.trim(); if(v.length<3){ toast('Escreva o motivo.','error'); return; } w.remove(); ok(v); } });
     });
   }
-  function ferrCarregarDia(){
-    var F = state.ferr; if(!supabaseClient || !F.data) return Promise.resolve();
-    F.carregando = true;
-    return Promise.resolve(supabaseClient.from('ferramentas_conferencias').select('*').eq('data', F.data)).then(function(res){
-      F.carregando = false;
-      if(res.error){ toast('Não foi possível carregar a conferência: '+ferrErro(res), 'error'); return; }
-      F.conf = {}; (res.data||[]).forEach(function(c){ F.conf[c.equipe_id] = c; });
-      // quem bateu ponto no dia já vem marcado para dividir; sem ponto, marca a equipe toda
-      var ids = (state.colaboradores||[]).filter(function(c){ return c.obraId===F.obraId; }).map(function(c){ return c.id; });
-      if(!ids.length){ F.presentes = {}; return; }
-      return Promise.resolve(supabaseClient.from('ponto_registros').select('colaborador_id,entrada,ocorrencia').eq('data', F.data).in('colaborador_id', ids)).then(function(r2){
-        F.presentes = {};
-        if(r2 && !r2.error) (r2.data||[]).forEach(function(p){ F.presentes[p.colaborador_id] = !!p.entrada && !p.ocorrencia; });
+
+  // ---------- conferência (abertura / encerramento) ----------
+  function fzConfChave(c){ return 'vkFz:'+c.checklist_id+':'+c.data+':'+c.tipo; }
+  function fzConferenciaAbrir(ckId, data, tipo){
+    if(!supabaseClient) return;
+    var chave = 'vkFz:'+ckId+':'+data+':'+tipo, local = fzLS(chave);
+    var montar = function(info){
+      var srv = info.conferencia || {};
+      var base = info.base || [];
+      var porId = {}; (srv.itens||[]).forEach(function(i){ porId[i.ferramenta_id] = i; });
+      var locId = {}; (local && local.itens || []).forEach(function(i){ locId[i.ferramenta_id] = i; });
+      var usarLocal = local && (!srv.atualizado_em || (local.salvoEm||0) > new Date(srv.atualizado_em).getTime());
+      var itens = base.map(function(b){
+        var s = (usarLocal ? locId[b.ferramenta_id] : null) || porId[b.ferramenta_id] || null;
+        var it = { ferramenta_id:b.ferramenta_id, nome:b.nome, codigo:b.codigo, categoria:b.categoria, valor:Number(b.valor)||0, prevista:b.prevista||0, ab_faltando:b.ab_faltando||0, ab_danificada:b.ab_danificada||0,
+          ok:b.prevista||0, faltando:0, danificada:0, manutencao:0, transferida:0, obs:'', conferido:false, aberto:false };
+        if(s){ ['ok','faltando','danificada','manutencao','transferida'].forEach(function(k){ if(s[k]!=null) it[k] = Number(s[k])||0; }); it.obs = s.obs||''; it.conferido = !!s.conferido; it.aberto = (it.faltando+it.danificada+it.manutencao+it.transferida)>0; }
+        if(!it.prevista) it.conferido = true;
+        return it;
+      });
+      state.fz.conf = { checklist_id:ckId, data:data, tipo:tipo, info:info, itens:itens,
+        justificativa: (usarLocal ? local.justificativa : srv.justificativa) || '',
+        fotos: ((usarLocal ? local.fotos : srv.fotos) || []).slice(), confirmo:false, salvando:false, sujo:false };
+      fzConfRender();
+    };
+    Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_abrir', { p_checklist:ckId, p_data:data, p_tipo:tipo })).then(function(res){
+      if(res.error){
+        if(local && local.info && looksOffline(res.error)){ toast('Sem internet: abrindo o rascunho guardado neste aparelho.', 'info'); montar(local.info); return; }
+        toast('Não foi possível abrir a conferência: '+fzErro(res), 'error'); return;
+      }
+      if(res.data && res.data.base==null){ toast('Conclua a abertura deste dia antes do encerramento.', 'error'); return; }
+      montar(res.data);
+    }, function(){ if(local && local.info){ toast('Sem internet: abrindo o rascunho guardado neste aparelho.', 'info'); montar(local.info); } else toast('Sem conexão para abrir a conferência.', 'error'); });
+  }
+  function fzConfRender(){
+    var C = state.fz.conf; if(!C) return;
+    var I = C.info, enc = C.tipo==='encerramento';
+    var w = document.getElementById('fzConfModal');
+    if(!w){ w = document.createElement('div'); w.id = 'fzConfModal'; w.className = 'fz-tela'; document.body.appendChild(w); }
+    var total = C.itens.length, feitos = C.itens.filter(function(i){ return i.conferido; }).length;
+    var irreg = C.itens.some(function(i){ return i.faltando+i.danificada+i.manutencao+i.transferida > 0; });
+    var membros = I.membros || [];
+    var html = '<div class="fz-tela-in" role="dialog" aria-modal="true" aria-labelledby="fzConfTit">'+
+      '<div class="fz-tela-topo"><div><div class="fz-kicker">'+(enc ? 'Conferência de encerramento' : 'Checklist diário de ferramentas')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+' · '+esc(I.obra)+'</h2></div>'+
+        '<button type="button" class="btn ghost sm" id="fzConfFechar">Fechar</button></div>'+
+      '<p class="fz-msg">'+(enc ? 'Confirme se todas as ferramentas registradas no início das atividades permanecem disponíveis e em condições adequadas. Qualquer divergência deverá ser registrada e justificada.' : 'Antes de iniciar suas atividades, realize a conferência das ferramentas pertencentes à sua equipe.')+'</p>'+
+      '<div class="fz-info"><div><span class="fz-rot">Data</span><b>'+esc(fmtDate(C.data))+' · <span id="fzRelogio">'+esc(fzRelogioTxt())+'</span></b></div><div><span class="fz-rot">Responsável</span><b>'+esc(I.responsavel||'—')+'</b></div>'+
+        '<div class="fz-info-col"><span class="fz-rot">Colaboradores da equipe</span><b>'+(membros.length ? membros.map(function(m){ return esc(m.nome)+(m.presente ? ' <small class="fz-ok">ponto ✓</small>' : ''); }).join(', ') : '—')+'</b></div></div>'+
+      '<div class="fz-prog" aria-label="Progresso"><div class="fz-prog-bar"><i style="width:'+(total ? Math.round(feitos/total*100) : 100)+'%"></i></div><span>'+feitos+' de '+total+' conferida(s)</span></div>';
+    if(!total) html += '<p class="hint">'+(enc ? 'Nenhuma ferramenta estava com a equipe na abertura.' : 'Esta equipe ainda não tem ferramentas cadastradas. Peça ao gerente para vincular as ferramentas à equipe.')+'</p>';
+    html += '<div class="fz-itens">'+C.itens.map(function(it, k){
+      var div = it.faltando+it.danificada+it.manutencao+it.transferida;
+      var cls = !it.conferido ? '' : (div ? ' fz-it-div' : ' fz-it-ok');
+      var soma = it.ok+div;
+      return '<div class="fz-it'+cls+'" data-fzit="'+k+'">'+
+        '<div class="fz-it-top"><div><b>'+esc(it.nome)+'</b>'+(it.codigo ? ' <small>'+esc(it.codigo)+'</small>' : '')+
+          '<div class="hint" style="margin:2px 0 0;">'+(enc ? 'Na abertura: '+it.prevista : 'Prevista: '+it.prevista)+(it.ab_faltando ? ' · '+it.ab_faltando+' já faltava(m) na abertura' : '')+' · '+esc(fmtMoeda(it.valor))+' cada</div></div>'+
+          (it.conferido ? '<span class="fz-pill '+(div?'fz-vermelho':'fz-verde')+'">'+(div ? 'Divergência' : 'Presente')+'</span>' : '')+'</div>'+
+        (it.prevista ? '<div class="fz-it-botoes"><button type="button" class="fz-big fz-big-ok'+(it.conferido && !div ? ' on' : '')+'" data-fzok="'+k+'">✓ Presente ('+it.prevista+')</button>'+
+          '<button type="button" class="fz-big fz-big-div'+(it.aberto || div ? ' on' : '')+'" data-fzdiv="'+k+'">! Divergência</button></div>' : '')+
+        ((it.aberto || div) && it.prevista ? '<div class="fz-div">'+
+          [['ok','Presentes / ok']].concat(FZ_SIT).map(function(s){ return '<div class="fz-step"><span>'+s[1]+'</span><div><button type="button" data-fzmenos="'+k+'|'+s[0]+'" aria-label="Menos '+s[1]+'">−</button><b>'+it[s[0]]+'</b><button type="button" data-fzmais="'+k+'|'+s[0]+'" aria-label="Mais '+s[1]+'">+</button></div></div>'; }).join('')+
+          '<p class="fz-soma'+(soma!==it.prevista ? ' fz-neg' : '')+'">Total informado: '+soma+' de '+it.prevista+(soma!==it.prevista ? ' — ajuste para fechar a conta' : '')+'</p>'+
+          '<input type="text" class="fz-obs" data-fzobs="'+k+'" maxlength="200" placeholder="Observação desta ferramenta (opcional)" value="'+esc(it.obs||'')+'">'+
+          '<button type="button" class="btn primary sm" data-fzconfirma="'+k+'"'+(soma!==it.prevista?' disabled':'')+'>Confirmar esta ferramenta</button>'+
+        '</div>' : '')+
+      '</div>';
+    }).join('')+'</div>';
+    html += '<div class="fz-just'+(irreg ? ' fz-obrig' : '')+'"><label for="fzJust"><b>Justificativa</b>'+(irreg ? ' <span class="fz-neg">(obrigatória: há divergência)</span>' : ' (opcional)')+'</label>'+
+      '<textarea id="fzJust" rows="3" maxlength="1000" placeholder="Explique o que aconteceu com as ferramentas com divergência.">'+esc(C.justificativa||'')+'</textarea>'+
+      '<div class="fz-fotos">'+(C.fotos||[]).map(function(f, k){ return '<div class="fz-foto"><img alt="Evidência '+(k+1)+'" data-fzfoto="'+k+'" src="'+esc(f.url||f.dataUrl||'')+'"><button type="button" data-fzfotodel="'+k+'" aria-label="Remover foto">×</button></div>'; }).join('')+
+        '<label class="fz-foto-add"><input type="file" accept="image/*" capture="environment" multiple id="fzFotoInp"><span>📷 Adicionar foto</span></label></div></div>'+
+      '<label class="checkline fz-confirma"><input type="checkbox" id="fzConfirmo"'+(C.confirmo?' checked':'')+'> Confirmo que conferi pessoalmente as ferramentas desta equipe e que as informações acima são verdadeiras.</label>'+
+      '<div class="fz-rodape"><span class="hint" id="fzSalvoTxt">'+esc(C.salvoTxt||'O preenchimento é salvo automaticamente.')+'</span>'+
+        '<button type="button" class="btn primary fz-concluir" id="fzConcluir"'+(feitos<total?' disabled':'')+'>Concluir '+(enc ? 'encerramento' : 'abertura')+'</button></div>'+
+    '</div>';
+    w.innerHTML = html;
+    document.documentElement.classList.add('fz-travado');
+    fzConfEventos(w);
+    fzConfFotosUrls();
+  }
+  function fzRelogioTxt(){ try{ return new Date().toLocaleTimeString('pt-BR', { timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit' }); }catch(e){ return ''; } }
+  function fzConfFechar(){ var w = document.getElementById('fzConfModal'); if(w) w.remove(); state.fz.conf = null; if(!document.getElementById('fzBloqueio')) document.documentElement.classList.remove('fz-travado'); fzVerificar(true); }
+  function fzConfMudou(rerender){
+    var C = state.fz.conf; if(!C) return;
+    C.sujo = true;
+    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, ok:i.ok, faltando:i.faltando, danificada:i.danificada, manutencao:i.manutencao, transferida:i.transferida, obs:i.obs, conferido:i.conferido }; }),
+      justificativa:C.justificativa, fotos:(C.fotos||[]).map(function(f){ return f.path ? { path:f.path } : { dataUrl:f.dataUrl }; }), info:C.info, salvoEm:Date.now() });
+    C.salvoTxt = 'Rascunho guardado neste aparelho às '+fzRelogioTxt()+'.';
+    var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt;
+    clearTimeout(C._t); C._t = setTimeout(fzConfSalvarRascunho, 3000);
+    if(rerender) fzConfRender();
+  }
+  function fzConfPayload(C){
+    return C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, ok:i.ok, faltando:i.faltando, danificada:i.danificada, manutencao:i.manutencao, transferida:i.transferida, obs:i.obs||null }; });
+  }
+  function fzConfSalvarRascunho(){
+    var C = state.fz.conf; if(!C || !C.sujo || C.salvando || !navigator.onLine) return;
+    var fotos = (C.fotos||[]).filter(function(f){ return f.path; }).map(function(f){ return f.path; });
+    Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:false, p_confirmacao:null }))
+      .then(function(res){ if(!res.error && state.fz.conf===C){ C.sujo = false; C.salvoTxt = 'Rascunho salvo no sistema às '+fzRelogioTxt()+'.'; var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt; } }, function(){});
+  }
+  function fzConfEventos(w){
+    var C = state.fz.conf;
+    w.querySelector('#fzConfFechar').addEventListener('click', function(){ fzConfSalvarRascunho(); fzConfFechar(); });
+    w.querySelectorAll('[data-fzok]').forEach(function(b){ b.addEventListener('click', function(){ var it = C.itens[+b.getAttribute('data-fzok')]; it.ok = it.prevista; it.faltando = it.danificada = it.manutencao = it.transferida = 0; it.conferido = true; it.aberto = false; fzConfMudou(true); }); });
+    w.querySelectorAll('[data-fzdiv]').forEach(function(b){ b.addEventListener('click', function(){ var it = C.itens[+b.getAttribute('data-fzdiv')]; it.aberto = true; it.conferido = false; fzConfMudou(true); }); });
+    var passo = function(attr, d){ w.querySelectorAll('['+attr+']').forEach(function(b){ b.addEventListener('click', function(){
+      var p = b.getAttribute(attr).split('|'), it = C.itens[+p[0]], k = p[1];
+      var v = Math.max(0, (it[k]||0) + d); if(d>0 && it.ok+it.faltando+it.danificada+it.manutencao+it.transferida >= it.prevista && k!=='ok'){ if(it.ok>0) it.ok--; else return; }
+      it[k] = v; it.conferido = false; fzConfMudou(true);
+    }); }); };
+    passo('data-fzmais', 1); passo('data-fzmenos', -1);
+    w.querySelectorAll('[data-fzobs]').forEach(function(i){ i.addEventListener('input', function(){ C.itens[+i.getAttribute('data-fzobs')].obs = i.value; fzConfMudou(false); }); });
+    w.querySelectorAll('[data-fzconfirma]').forEach(function(b){ b.addEventListener('click', function(){ var it = C.itens[+b.getAttribute('data-fzconfirma')]; it.conferido = true; it.aberto = (it.faltando+it.danificada+it.manutencao+it.transferida)>0; fzConfMudou(true); }); });
+    var j = w.querySelector('#fzJust'); j.addEventListener('input', function(){ C.justificativa = j.value; fzConfMudou(false); });
+    var cf = w.querySelector('#fzConfirmo'); cf.addEventListener('change', function(){ C.confirmo = cf.checked; });
+    w.querySelectorAll('[data-fzfotodel]').forEach(function(b){ b.addEventListener('click', function(){ C.fotos.splice(+b.getAttribute('data-fzfotodel'), 1); fzConfMudou(true); }); });
+    w.querySelector('#fzFotoInp').addEventListener('change', function(e){
+      var arqs = Array.prototype.slice.call(e.target.files||[]); if(!arqs.length) return;
+      Promise.all(arqs.slice(0, 8).map(fzReduzirFoto)).then(function(urls){
+        urls.filter(Boolean).forEach(function(du){ C.fotos.push({ dataUrl:du, url:du }); });
+        fzConfMudou(true); fzConfSubirFotos();
+      });
+    });
+    w.querySelector('#fzConcluir').addEventListener('click', fzConfConcluir);
+  }
+  function fzReduzirFoto(file){
+    return new Promise(function(ok){
+      var fr = new FileReader();
+      fr.onload = function(){ var img = new Image(); img.onload = function(){
+        var m = 1600, s = Math.min(1, m/Math.max(img.width, img.height)), cv = document.createElement('canvas');
+        cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        try{ ok(cv.toDataURL('image/jpeg', 0.72)); }catch(e){ ok(null); }
+      }; img.onerror = function(){ ok(null); }; img.src = fr.result; };
+      fr.onerror = function(){ ok(null); }; fr.readAsDataURL(file);
+    });
+  }
+  function fzConfSubirFotos(){
+    var C = state.fz.conf; if(!C || !navigator.onLine) return Promise.resolve(true);
+    var obraId = (state.fz.checklists.find(function(c){ return c.id===C.checklist_id; })||{}).obra_id || 'sem-obra';
+    return Promise.all((C.fotos||[]).map(function(f){
+      if(f.path || !f.dataUrl) return true;
+      var path = obraId+'/conferencias/'+C.data+'/'+fzNovoId()+'.jpg';
+      return Promise.resolve(supabaseClient.storage.from(FZ_BUCKET).upload(path, dataUrlParaBlob(f.dataUrl), { contentType:'image/jpeg', upsert:false })).then(function(r){
+        if(r && r.error) return false; f.path = path; return true;
+      }, function(){ return false; });
+    })).then(function(rs){ fzConfMudou(false); return rs.every(Boolean); });
+  }
+  function fzConfFotosUrls(){
+    var C = state.fz.conf; if(!C) return;
+    var faltam = (C.fotos||[]).filter(function(f){ return f.path && !f.url; });
+    if(!faltam.length) return;
+    Promise.resolve(supabaseClient.storage.from(FZ_BUCKET).createSignedUrls(faltam.map(function(f){ return f.path; }), 3600)).then(function(r){
+      if(r.error) return; (r.data||[]).forEach(function(x, k){ if(x && x.signedUrl) faltam[k].url = x.signedUrl; });
+      document.querySelectorAll('[data-fzfoto]').forEach(function(img){ var f = C.fotos[+img.getAttribute('data-fzfoto')]; if(f && f.url && !img.getAttribute('src')) img.src = f.url; });
+    });
+  }
+  function fzConfConcluir(){
+    var C = state.fz.conf; if(!C) return;
+    var irreg = C.itens.some(function(i){ return i.faltando+i.danificada+i.manutencao+i.transferida > 0; });
+    if(C.itens.some(function(i){ return !i.conferido; })){ toast('Confirme todas as ferramentas antes de concluir.','error'); return; }
+    if(irreg && String(C.justificativa||'').trim().length < 5){ toast('Há divergência: escreva a justificativa.','error'); var j = document.getElementById('fzJust'); if(j) j.focus(); return; }
+    if(!C.confirmo){ toast('Marque a confirmação no fim da conferência.','error'); return; }
+    if(!navigator.onLine){ toast('Sem internet agora. O preenchimento está salvo neste aparelho; conclua quando a conexão voltar.','error'); return; }
+    var b = document.getElementById('fzConcluir'); if(b){ b.disabled = true; b.textContent = 'Enviando…'; }
+    var nome = (state.currentUser||{}).nome || 'Usuário';
+    fzConfSubirFotos().then(function(ok){
+      if(!ok){ if(b){ b.disabled = false; b.textContent = 'Concluir'; } toast('Uma foto não subiu. Verifique a conexão e tente de novo.','error'); return; }
+      var fotos = (C.fotos||[]).map(function(f){ return f.path; }).filter(Boolean);
+      var confirmacao = nome+' confirmou em '+new Date().toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo' });
+      Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:true, p_confirmacao:confirmacao })).then(function(res){
+        if(res.error){ if(b){ b.disabled = false; b.textContent = 'Concluir'; } toast('Não foi possível concluir: '+fzErro(res), 'error'); return; }
+        fzLS(fzConfChave(C), null);
+        var r = res.data || {};
+        toast(r.ocorrencias ? 'Conferência concluída. '+r.ocorrencias+' ocorrência(s) patrimonial(is) registrada(s) para análise (prejuízo estimado '+fmtMoeda(r.prejuizo)+').' : 'Conferência concluída sem novas ocorrências.', 'ok');
+        fzConfFechar();
+        fzCarregar().then(function(){ if(state.view==='ferramentas') renderFerramentas(); });
+      }, function(){ if(b){ b.disabled = false; b.textContent = 'Concluir'; } toast('Sem conexão. O preenchimento continua salvo neste aparelho.','error'); });
+    });
+  }
+
+  // ---------- bloqueio: checklist obrigatório pendente ----------
+  var fzTimer = null;
+  function fzVerificar(forcar){
+    if(!state.currentUser || !supabaseClient){ fzBloqueioMostrar([]); return; }
+    var app = document.getElementById('app'); if(app && app.style.display==='none') return;
+    var F = state.fz; if(!forcar && Date.now() - F.ultimaVerif < 55000) return;
+    F.ultimaVerif = Date.now();
+    Promise.resolve(supabaseClient.rpc('vk_ferr_pendencias', { p_todos:false })).then(function(res){
+      if(res.error) return;
+      F.pend = res.data || { itens:[] };
+      var bloq = (F.pend.itens||[]).filter(function(p){ return p.bloqueia; });
+      fzBloqueioMostrar(bloq);
+      if((F.pend.itens||[]).length && !F.carregou) fzCarregar().then(ferrAtualizarAba);
+    }, function(){});
+  }
+  function fzBloqueioMostrar(itens){
+    var w = document.getElementById('fzBloqueio');
+    if(!itens.length || !state.currentUser){ if(w) w.remove(); if(!document.getElementById('fzConfModal')) document.documentElement.classList.remove('fz-travado'); return; }
+    if(!w){ w = document.createElement('div'); w.id = 'fzBloqueio'; w.className = 'fz-tela fz-bloq'; document.body.appendChild(w); }
+    var temEnc = itens.some(function(p){ return p.tipo==='encerramento'; });
+    w.innerHTML = '<div class="fz-tela-in fz-bloq-in" role="alertdialog" aria-modal="true" aria-labelledby="fzBloqTit">'+
+      '<div class="fz-kicker">Obrigatório</div><h2 id="fzBloqTit">'+(temEnc && !itens.some(function(p){ return p.tipo==='abertura'; }) ? 'CONFERÊNCIA DE ENCERRAMENTO' : 'CHECKLIST DIÁRIO DE FERRAMENTAS')+'</h2>'+
+      '<p class="fz-msg">'+(temEnc && !itens.some(function(p){ return p.tipo==='abertura'; }) ? 'Confirme se todas as ferramentas registradas no início das atividades permanecem disponíveis e em condições adequadas. Qualquer divergência deverá ser registrada e justificada.' : 'Antes de iniciar suas atividades, realize a conferência das ferramentas pertencentes à sua equipe.')+'</p>'+
+      '<div class="fz-bloq-lista">'+itens.map(function(p){
+        return '<div class="fz-bloq-l"><div><b>'+esc(p.equipe)+'</b> · '+esc(p.obra)+'<div class="hint" style="margin:2px 0 0;">'+(p.tipo==='abertura' ? 'Abertura' : 'Encerramento')+' de '+esc(fmtDate(p.data))+(p.situacao==='atrasado' ? ' (atrasado)' : '')+(p.rascunho ? ' · rascunho salvo' : '')+'</div></div>'+
+          '<button type="button" class="btn primary" data-fzbloq="'+esc(p.checklist_id)+'|'+esc(p.data)+'|'+esc(p.tipo)+'">'+(p.rascunho ? 'Continuar' : 'Fazer agora')+'</button></div>';
+      }).join('')+'</div>'+
+      '<p class="hint">Enquanto houver conferência pendente, as outras funções do sistema ficam bloqueadas.</p>'+
+      '<div class="row" style="justify-content:flex-end;flex-wrap:wrap;gap:8px;"><button type="button" class="btn ghost sm" id="fzBloqSair">Sair do sistema</button></div></div>';
+    document.documentElement.classList.add('fz-travado');
+    w.querySelectorAll('[data-fzbloq]').forEach(function(b){ b.addEventListener('click', function(){ var p = b.getAttribute('data-fzbloq').split('|'); fzConferenciaAbrir(p[0], p[1], p[2]); }); });
+    w.querySelector('#fzBloqSair').addEventListener('click', function(){ w.remove(); document.documentElement.classList.remove('fz-travado'); logout(); });
+  }
+  function fzIniciarVerificacao(){
+    if(fzTimer) return;
+    fzTimer = setInterval(function(){ fzVerificar(false); var r = document.getElementById('fzRelogio'); if(r) r.textContent = fzRelogioTxt(); }, 30000);
+    window.addEventListener('online', function(){ fzVerificar(true); var C = state.fz.conf; if(C){ fzConfSubirFotos(); fzConfSalvarRascunho(); } });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) fzVerificar(true); });
+  }
+
+  // ---------- checklists das equipes (gerente) ----------
+  function fzChecklistsRender(corpo){
+    var F = state.fz, E = F.edit;
+    if(E){ fzChecklistForm(corpo); return; }
+    var html = '<div class="card fz-barra"><div class="fz-linha"><span class="hint" style="margin:0;">Cada equipe tem um checklist: ferramentas, responsável pela conferência, dias de trabalho e horário do encerramento. As ferramentas ficam vinculadas à equipe nos dias seguintes.</span>'+
+      '<button type="button" class="btn primary" id="fzNovoCk" style="margin-left:auto;">＋ Criar checklist</button></div></div>';
+    var porObra = {};
+    F.checklists.forEach(function(c){ (porObra[c.obra_id] = porObra[c.obra_id]||[]).push(c); });
+    var ids = Object.keys(porObra);
+    if(!ids.length) html += '<div class="card"><p class="hint" style="margin:0;">Nenhum checklist criado ainda.</p></div>';
+    ids.forEach(function(oid){
+      var o = fzObra(oid);
+      html += '<h3 class="fz-obra-tit">'+esc(o?o.nome:'Obra')+'</h3><div class="fz-lista">'+porObra[oid].map(function(c){
+        var eq = fzEquipe(c.equipe_id)||{ nome:'Equipe' }, p = fzPerfil(c.responsavel_id);
+        var fs = F.ferramentas.filter(function(f){ return f.equipe_id===c.equipe_id && f.ativo!==false && f.estado!=='baixada'; });
+        return '<div class="card fz-card"><div class="fz-card-top"><div><b>'+esc(eq.nome)+'</b><div class="hint" style="margin:2px 0 0;">Conferência: '+esc(p?p.nome:'—')+'</div></div></div>'+
+          '<div class="hint" style="margin:0;">Dias: '+FZ_DIAS.filter(function(d){ return (c.dias||[]).indexOf(d[0])>-1; }).map(function(d){ return d[1]; }).join(', ')+(c.trabalha_feriado ? ' · trabalha em feriado' : '')+' · encerramento a partir das '+esc(String(c.encerramento_a_partir||'20:00').slice(0,5))+'</div>'+
+          '<div class="fz-chips">'+(fs.length ? fs.map(function(f){ return '<span class="fz-chip">'+esc(f.nome)+' <small>×'+f.quantidade+'</small></span>'; }).join('') : '<span class="hint">Sem ferramentas vinculadas.</span>')+'</div>'+
+          '<div class="row fz-acoes"><button type="button" class="btn ghost sm" data-fzckdesat="'+esc(c.id)+'">Desativar</button><button type="button" class="btn primary sm" data-fzckedit="'+esc(c.id)+'">Editar</button></div></div>';
+      }).join('')+'</div>';
+    });
+    corpo.innerHTML = html;
+    corpo.querySelector('#fzNovoCk').addEventListener('click', function(){ F.edit = { novo:true, obraId:'', equipes:[], cfg:{} }; renderFerramentas(); });
+    corpo.querySelectorAll('[data-fzckedit]').forEach(function(b){ b.addEventListener('click', function(){
+      var c = F.checklists.find(function(x){ return x.id===b.getAttribute('data-fzckedit'); }); if(!c) return;
+      F.edit = { novo:false, obraId:c.obra_id, equipes:[c.equipe_id], cfg:{} }; F.edit.cfg[c.equipe_id] = fzCfgDe(c); renderFerramentas();
+    }); });
+    corpo.querySelectorAll('[data-fzckdesat]').forEach(function(b){ b.addEventListener('click', function(){
+      confirmModal({ title:'Desativar checklist', msg:'A equipe deixa de ter conferência obrigatória. O histórico de conferências e ocorrências é mantido.', okLabel:'Desativar' }).then(function(ok){
+        if(!ok) return;
+        Promise.resolve(supabaseClient.from('ferr_checklists').update({ ativo:false, atualizado_em:new Date().toISOString() }).eq('id', b.getAttribute('data-fzckdesat'))).then(function(res){
+          if(res.error){ toast('Não foi possível desativar: '+fzErro(res),'error'); return; } toast('Checklist desativado.','ok'); fzCarregar().then(renderFerramentas);
+        });
+      });
+    }); });
+  }
+  function fzCfgDe(c){
+    var ferr = {}; state.fz.ferramentas.forEach(function(f){ if(f.equipe_id===(c ? c.equipe_id : null) && f.ativo!==false && f.estado!=='baixada') ferr[f.id] = true; });
+    return { id:c ? c.id : null, responsavel:c ? c.responsavel_id : '', dias:c ? (c.dias||[]).slice() : [1,2,3,4,5], feriado:c ? !!c.trabalha_feriado : false, hora:c ? String(c.encerramento_a_partir||'20:00').slice(0,5) : '20:00', ferr:ferr, novas:[] };
+  }
+  function fzChecklistForm(corpo){
+    var F = state.fz, E = F.edit;
+    var obras = (state.obras||[]).filter(function(o){ return o.status==='ativa'; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
+    var html = '<div class="card"><div class="fz-card-top"><h3 style="margin:0;">'+(E.novo ? 'Criar checklist' : 'Editar checklist')+'</h3><button type="button" class="btn ghost sm" id="fzCkCancelar">Cancelar</button></div>'+
+      '<div class="fz-passo"><span class="fz-num">1</span><div class="field" style="margin:0;flex:1;"><label for="fzCkObra">Obra</label><select id="fzCkObra"'+(E.novo?'':' disabled')+'><option value="">Selecione a obra…</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===E.obraId?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></div></div>';
+    if(E.obraId){
+      var eqs = (state.equipes||[]).filter(function(e){ return e.ativa!==false && e.obraId===E.obraId; }).sort(function(a,b){ return String(a.nome).localeCompare(String(b.nome), 'pt-BR', {numeric:true}); });
+      html += '<div class="fz-passo"><span class="fz-num">2</span><div style="flex:1;"><b>Equipes desta obra</b>'+(eqs.length ? '<div class="fz-chips" style="margin-top:6px;">'+eqs.map(function(e){
+          var tem = F.checklists.find(function(c){ return c.equipe_id===e.id; }), sel = E.equipes.indexOf(e.id)>-1;
+          return '<label class="fz-chk'+(sel?' on':'')+'"><input type="checkbox" data-fzckeq="'+esc(e.id)+'"'+(sel?' checked':'')+((tem && E.novo)?' disabled':'')+'> '+esc(e.nome)+(tem && E.novo ? ' <small>(já tem checklist)</small>' : '')+'</label>';
+        }).join('')+'</div>' : '<p class="hint">Nenhuma equipe vinculada a esta obra. Defina a obra das equipes em Cadastros → Equipes.</p>')+'</div></div>';
+    }
+    E.equipes.forEach(function(eqId){
+      var eq = fzEquipe(eqId)||{ nome:'Equipe' }; if(!E.cfg[eqId]) E.cfg[eqId] = fzCfgDe(F.checklists.find(function(c){ return c.equipe_id===eqId; }) || { equipe_id:eqId, dias:[1,2,3,4,5] }); var g = E.cfg[eqId];
+      if(!g.responsavel){ var o = fzObra(E.obraId); g.responsavel = (o && o.responsavelRdo) || ''; }
+      var disp = F.ferramentas.filter(function(f){ return f.ativo!==false && f.estado!=='baixada' && (f.equipe_id===eqId || (!f.equipe_id && (!f.obra_id || f.obra_id===E.obraId))); });
+      html += '<div class="fz-eqbox"><h4>'+esc(eq.nome)+'</h4>'+
+        '<div class="fz-passo"><span class="fz-num">3</span><div style="flex:1;"><b>Ferramentas da equipe</b><p class="hint" style="margin:2px 0 6px;">Marque as ferramentas que ficam com esta equipe (só aparecem as sem equipe desta obra ou já da equipe).</p>'+
+          (disp.length ? '<div class="fz-ferr-sel">'+disp.map(function(f){ return '<label class="fz-chk'+(g.ferr[f.id]?' on':'')+'"><input type="checkbox" data-fzckf="'+esc(eqId)+'|'+esc(f.id)+'"'+(g.ferr[f.id]?' checked':'')+'> '+esc(f.nome)+(f.codigo?' <small>'+esc(f.codigo)+'</small>':'')+' <small>×'+f.quantidade+'</small></label>'; }).join('')+'</div>' : '<p class="hint">Nenhuma ferramenta disponível. Cadastre abaixo.</p>')+
+          g.novas.map(function(n, k){ return '<div class="fz-nova"><input type="text" placeholder="Nome" value="'+esc(n.nome)+'" data-fznova="'+esc(eqId)+'|'+k+'|nome"><input type="text" placeholder="Código" value="'+esc(n.codigo)+'" data-fznova="'+esc(eqId)+'|'+k+'|codigo"><input type="number" min="1" placeholder="Qtd." value="'+esc(n.quantidade)+'" data-fznova="'+esc(eqId)+'|'+k+'|quantidade"><input type="text" inputmode="decimal" placeholder="Valor R$" value="'+esc(n.valor)+'" data-fznova="'+esc(eqId)+'|'+k+'|valor"><button type="button" class="btn ghost sm" data-fznovadel="'+esc(eqId)+'|'+k+'">×</button></div>'; }).join('')+
+          '<button type="button" class="btn ghost sm" data-fznovaadd="'+esc(eqId)+'">＋ Cadastrar ferramenta nova para esta equipe</button></div></div>'+
+        '<div class="fz-passo"><span class="fz-num">4</span><div class="fz-grid2" style="flex:1;"><div class="field" style="margin:0;"><label>Responsável pela conferência</label><select data-fzckresp="'+esc(eqId)+'"><option value="">Selecione…</option>'+(state.profiles||[]).map(function(p){ return '<option value="'+esc(p.id)+'"'+(p.id===g.responsavel?' selected':'')+'>'+esc(p.nome)+(p.cargo?' — '+esc(p.cargo):'')+'</option>'; }).join('')+'</select></div>'+
+          '<div class="field" style="margin:0;"><label>Encerramento liberado a partir de</label><input type="time" data-fzckhora="'+esc(eqId)+'" value="'+esc(g.hora)+'"></div>'+
+          '<div class="field" style="margin:0;grid-column:1/-1;"><label>Dias de trabalho</label><div class="fz-chips">'+FZ_DIAS.map(function(d){ var on = g.dias.indexOf(d[0])>-1; return '<label class="fz-chk'+(on?' on':'')+'"><input type="checkbox" data-fzckdia="'+esc(eqId)+'|'+d[0]+'"'+(on?' checked':'')+'> '+d[1]+'</label>'; }).join('')+
+            '<label class="fz-chk'+(g.feriado?' on':'')+'"><input type="checkbox" data-fzckfer="'+esc(eqId)+'"'+(g.feriado?' checked':'')+'> Trabalha em feriado</label></div></div></div></div>'+
+      '</div>';
+    });
+    if(E.equipes.length) html += '<div class="row fz-acoes"><button type="button" class="btn primary" id="fzCkSalvar">5 · Salvar checklist</button></div>';
+    html += '</div>';
+    corpo.innerHTML = html;
+    corpo.querySelector('#fzCkCancelar').addEventListener('click', function(){ F.edit = null; renderFerramentas(); });
+    var so = corpo.querySelector('#fzCkObra'); if(so) so.addEventListener('change', function(){ E.obraId = so.value; E.equipes = []; E.cfg = {}; renderFerramentas(); });
+    corpo.querySelectorAll('[data-fzckeq]').forEach(function(i){ i.addEventListener('change', function(){ var id = i.getAttribute('data-fzckeq'); if(i.checked){ if(E.equipes.indexOf(id)===-1) E.equipes.push(id); } else E.equipes = E.equipes.filter(function(x){ return x!==id; }); renderFerramentas(); }); });
+    corpo.querySelectorAll('[data-fzckf]').forEach(function(i){ i.addEventListener('change', function(){ var p = i.getAttribute('data-fzckf').split('|'); var g = E.cfg[p[0]]; if(i.checked) g.ferr[p[1]] = true; else delete g.ferr[p[1]]; i.closest('.fz-chk').classList.toggle('on', i.checked); }); });
+    corpo.querySelectorAll('[data-fznovaadd]').forEach(function(b){ b.addEventListener('click', function(){ E.cfg[b.getAttribute('data-fznovaadd')].novas.push({ nome:'', codigo:'', quantidade:1, valor:'' }); renderFerramentas(); }); });
+    corpo.querySelectorAll('[data-fznovadel]').forEach(function(b){ b.addEventListener('click', function(){ var p = b.getAttribute('data-fznovadel').split('|'); E.cfg[p[0]].novas.splice(+p[1], 1); renderFerramentas(); }); });
+    corpo.querySelectorAll('[data-fznova]').forEach(function(i){ i.addEventListener('input', function(){ var p = i.getAttribute('data-fznova').split('|'); E.cfg[p[0]].novas[+p[1]][p[2]] = i.value; }); });
+    corpo.querySelectorAll('[data-fzckresp]').forEach(function(s){ s.addEventListener('change', function(){ E.cfg[s.getAttribute('data-fzckresp')].responsavel = s.value; }); });
+    corpo.querySelectorAll('[data-fzckhora]').forEach(function(s){ s.addEventListener('change', function(){ E.cfg[s.getAttribute('data-fzckhora')].hora = s.value || '20:00'; }); });
+    corpo.querySelectorAll('[data-fzckdia]').forEach(function(i){ i.addEventListener('change', function(){ var p = i.getAttribute('data-fzckdia').split('|'), g = E.cfg[p[0]], d = +p[1]; g.dias = g.dias.filter(function(x){ return x!==d; }); if(i.checked) g.dias.push(d); g.dias.sort(); i.closest('.fz-chk').classList.toggle('on', i.checked); }); });
+    corpo.querySelectorAll('[data-fzckfer]').forEach(function(i){ i.addEventListener('change', function(){ E.cfg[i.getAttribute('data-fzckfer')].feriado = i.checked; i.closest('.fz-chk').classList.toggle('on', i.checked); }); });
+    var bs = corpo.querySelector('#fzCkSalvar'); if(bs) bs.addEventListener('click', function(){ fzChecklistSalvar(bs); });
+  }
+  function fzChecklistSalvar(btn){
+    var F = state.fz, E = F.edit, u = state.currentUser || {};
+    for(var i=0;i<E.equipes.length;i++){
+      var g = E.cfg[E.equipes[i]], nomeEq = (fzEquipe(E.equipes[i])||{}).nome;
+      if(!g.responsavel){ toast('Escolha o responsável pela conferência da '+nomeEq+'.','error'); return; }
+      if(!g.dias.length){ toast('Marque pelo menos um dia de trabalho da '+nomeEq+'.','error'); return; }
+      for(var k=0;k<g.novas.length;k++){ var n = g.novas[k]; if(String(n.nome||'').trim().length<2 || !(+n.quantidade>0) || plNumero(n.valor)==null){ toast('Complete nome, quantidade e valor da ferramenta nova da '+nomeEq+'.','error'); return; } }
+    }
+    btn.disabled = true; btn.textContent = 'Salvando…';
+    var agora = new Date().toISOString(), hoje = fzHoje();
+    var passos = E.equipes.map(function(eqId){
+      var g = E.cfg[eqId];
+      var dados = { obra_id:E.obraId, equipe_id:eqId, responsavel_id:g.responsavel, dias:g.dias, trabalha_feriado:g.feriado, encerramento_a_partir:g.hora, ativo:true, atualizado_em:agora };
+      var pCk = g.id ? Promise.resolve(supabaseClient.from('ferr_checklists').update(dados).eq('id', g.id)) : Promise.resolve(supabaseClient.from('ferr_checklists').insert(Object.assign({ criado_por:u.id }, dados)));
+      var marcadas = Object.keys(g.ferr), atuais = F.ferramentas.filter(function(f){ return f.equipe_id===eqId; }).map(function(f){ return f.id; });
+      var entram = marcadas.filter(function(id){ return atuais.indexOf(id)===-1; }), saem = atuais.filter(function(id){ return marcadas.indexOf(id)===-1; });
+      var ps = [pCk];
+      if(entram.length) ps.push(Promise.resolve(supabaseClient.from('ferramentas').update({ equipe_id:eqId, obra_id:E.obraId, data_entrega:hoje }).in('id', entram)));
+      if(saem.length) ps.push(Promise.resolve(supabaseClient.from('ferramentas').update({ equipe_id:null }).in('id', saem)));
+      if(g.novas.length) ps.push(Promise.resolve(supabaseClient.from('ferramentas').insert(g.novas.map(function(n){ return { nome:String(n.nome).trim(), codigo:String(n.codigo||'').trim()||null, quantidade:+n.quantidade, valor:plNumero(n.valor), obra_id:E.obraId, equipe_id:eqId, data_entrega:hoje, estado:'bom', ativo:true, criado_por:u.id }; }))));
+      return Promise.all(ps);
+    });
+    Promise.all(passos).then(function(rs){
+      var err = [].concat.apply([], rs).map(function(r){ return r && r.error; }).filter(Boolean)[0];
+      btn.disabled = false; btn.textContent = '5 · Salvar checklist';
+      if(err){ toast('Não foi possível salvar: '+fzErro({ error:err }), 'error'); return; }
+      toast('Checklist salvo.','ok'); F.edit = null;
+      fzCarregar().then(function(){ renderFerramentas(); fzVerificar(true); });
+    });
+  }
+
+  // ---------- cadastro patrimonial (gerente) ----------
+  function fzCadastroRender(corpo){
+    var F = state.fz, C = F.cad || (F.cad = { obra:'', equipe:'', busca:'', estado:'' });
+    if(F.ferrEdit){ fzFerrForm(corpo); return; }
+    var lista = F.ferramentas.filter(function(f){
+      if(C.obra && f.obra_id!==C.obra) return false; if(C.equipe && f.equipe_id!==C.equipe) return false; if(C.estado && f.estado!==C.estado) return false;
+      if(C.busca){ var t = plNorm((f.nome||'')+' '+(f.codigo||'')+' '+(f.categoria||'')); if(t.indexOf(plNorm(C.busca))===-1) return false; }
+      return true;
+    });
+    var obras = (state.obras||[]).filter(function(o){ return o.status==='ativa'; });
+    var html = '<div class="card fz-barra"><div class="fz-filtros">'+
+      '<input type="search" id="fzCadBusca" placeholder="Buscar por nome, código ou categoria…" value="'+esc(C.busca)+'" aria-label="Buscar ferramenta">'+
+      '<select id="fzCadObra" aria-label="Obra"><option value="">Todas as obras</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===C.obra?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select>'+
+      '<select id="fzCadEquipe" aria-label="Equipe"><option value="">Todas as equipes</option>'+(state.equipes||[]).filter(function(e){ return !C.obra || e.obraId===C.obra; }).map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===C.equipe?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select>'+
+      '<select id="fzCadEstado" aria-label="Estado"><option value="">Todos os estados</option>'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===C.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select>'+
+      '<button type="button" class="btn primary" id="fzCadNova">＋ Cadastrar ferramenta</button></div>'+
+      '<p class="hint" style="margin:0;">'+lista.length+' registro(s) · '+lista.reduce(function(s,f){ return s+(f.quantidade||0); },0)+' unidade(s) · '+esc(fmtMoeda(lista.reduce(function(s,f){ return s+(f.quantidade||0)*(Number(f.valor)||0); },0)))+' em patrimônio</p></div>';
+    html += lista.length ? '<div class="fz-lista">'+lista.map(function(f){
+      var eq = fzEquipe(f.equipe_id), o = fzObra(f.obra_id), g = fzColab(f.guarda_colaborador_id);
+      return '<div class="card fz-card fz-ferr'+(f.ativo===false||f.estado==='baixada'?' fz-off':'')+'"><div class="fz-card-top"><div class="fz-ferr-tit">'+(f.foto_path ? '<img class="fz-ferr-img" data-fzfimg="'+esc(f.foto_path)+'" alt="">' : '')+'<div><b>'+esc(f.nome)+'</b>'+(f.codigo?' <small>'+esc(f.codigo)+'</small>':'')+'<div class="hint" style="margin:2px 0 0;">'+esc(f.categoria||'Sem categoria')+' · '+f.quantidade+' un. × '+esc(fmtMoeda(f.valor))+'</div></div></div>'+
+        '<span class="fz-pill">'+esc(FZ_ESTADOS[f.estado]||f.estado)+'</span></div>'+
+        '<div class="hint" style="margin:0;">'+esc(o?o.nome:'Sem obra')+' · '+esc(eq?eq.nome:'Sem equipe')+(g?' · guarda: '+esc(pontoNomeCompleto(g)):'')+(f.data_entrega?' · entregue em '+esc(fmtDate(f.data_entrega)):'')+'</div>'+
+        '<div class="row fz-acoes"><button type="button" class="btn ghost sm" data-fzhist="'+esc(f.id)+'">Histórico</button><button type="button" class="btn ghost sm" data-fztransf="'+esc(f.id)+'">Transferir</button><button type="button" class="btn primary sm" data-fzfedit="'+esc(f.id)+'">Editar</button></div></div>';
+    }).join('')+'</div>' : '<div class="card"><p class="hint" style="margin:0;">Nenhuma ferramenta encontrada.</p></div>';
+    corpo.innerHTML = html;
+    var at = function(k, id, ev){ var el = corpo.querySelector('#'+id); if(el) el.addEventListener(ev||'change', function(){ C[k] = el.value; if(k==='obra') C.equipe = ''; if(k==='busca'){ clearTimeout(C._t); C._t = setTimeout(function(){ renderFerramentas(); var b = document.getElementById('fzCadBusca'); if(b){ b.focus(); b.setSelectionRange(b.value.length, b.value.length); } }, 250); } else renderFerramentas(); }); };
+    at('busca','fzCadBusca','input'); at('obra','fzCadObra'); at('equipe','fzCadEquipe'); at('estado','fzCadEstado');
+    corpo.querySelector('#fzCadNova').addEventListener('click', function(){ F.ferrEdit = { nome:'', codigo:'', categoria:'', quantidade:1, valor:'', estado:'bom', obra_id:C.obra||'', equipe_id:C.equipe||'', guarda_colaborador_id:'', data_entrega:fzHoje(), ativo:true }; renderFerramentas(); });
+    corpo.querySelectorAll('[data-fzfedit]').forEach(function(b){ b.addEventListener('click', function(){ var f = F.ferramentas.find(function(x){ return x.id===b.getAttribute('data-fzfedit'); }); F.ferrEdit = Object.assign({}, f, { valor:Number(f.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}) }); renderFerramentas(); }); });
+    corpo.querySelectorAll('[data-fzhist]').forEach(function(b){ b.addEventListener('click', function(){ fzHistorico(b.getAttribute('data-fzhist')); }); });
+    corpo.querySelectorAll('[data-fztransf]').forEach(function(b){ b.addEventListener('click', function(){ fzTransferir(b.getAttribute('data-fztransf')); }); });
+    var imgs = corpo.querySelectorAll('[data-fzfimg]');
+    if(imgs.length) Promise.resolve(supabaseClient.storage.from(FZ_BUCKET).createSignedUrls(Array.prototype.map.call(imgs, function(i){ return i.getAttribute('data-fzfimg'); }), 3600)).then(function(r){ if(r.error) return; (r.data||[]).forEach(function(x, k){ if(x && x.signedUrl && imgs[k]) imgs[k].src = x.signedUrl; }); });
+  }
+  function fzFerrForm(corpo){
+    var F = state.fz, f = F.ferrEdit, obras = (state.obras||[]).filter(function(o){ return o.status==='ativa'; });
+    var eqs = (state.equipes||[]).filter(function(e){ return e.ativa!==false && (!f.obra_id || e.obraId===f.obra_id); });
+    var colabs = (state.colaboradores||[]).filter(function(c){ return c.ativo!==false && (!f.obra_id || c.obraId===f.obra_id); }).sort(function(a,b){ return pontoNomeCompleto(a).localeCompare(pontoNomeCompleto(b)); });
+    var campo = function(rot, inner){ return '<div class="field" style="margin:0;"><label>'+rot+'</label>'+inner+'</div>'; };
+    corpo.innerHTML = '<div class="card"><div class="fz-card-top"><h3 style="margin:0;">'+(f.id ? 'Editar ferramenta' : 'Cadastrar ferramenta')+'</h3><button type="button" class="btn ghost sm" id="fzFCancelar">Cancelar</button></div>'+
+      '<div class="fz-grid3">'+
+        campo('Nome da ferramenta', '<input type="text" data-ff="nome" maxlength="80" value="'+esc(f.nome)+'">')+
+        campo('Código patrimonial', '<input type="text" data-ff="codigo" maxlength="40" value="'+esc(f.codigo||'')+'" placeholder="Ex.: VK-0001">')+
+        campo('Categoria', '<input type="text" data-ff="categoria" maxlength="40" value="'+esc(f.categoria||'')+'" list="fzCats" placeholder="Ex.: Manual, Elétrica">')+
+        campo('Quantidade', '<input type="number" min="0" data-ff="quantidade" value="'+esc(f.quantidade)+'"'+(f.id?' disabled title="Para mudar a quantidade, use Transferir ou cadastre outra"':'')+'>')+
+        campo('Valor unitário (R$)', '<input type="text" inputmode="decimal" data-ff="valor" value="'+esc(f.valor)+'">')+
+        campo('Estado de conservação', '<select data-ff="estado">'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===f.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select>')+
+        campo('Obra vinculada', '<select data-ff="obra_id"'+(f.id?' disabled title="Para mudar de obra, use Transferir"':'')+'><option value="">Sem obra</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===f.obra_id?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select>')+
+        campo('Equipe responsável', '<select data-ff="equipe_id"'+(f.id?' disabled title="Para mudar de equipe, use Transferir"':'')+'><option value="">Sem equipe</option>'+eqs.map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===f.equipe_id?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select>')+
+        campo('Responsável pela guarda', '<select data-ff="guarda_colaborador_id"><option value="">—</option>'+colabs.map(function(c){ return '<option value="'+esc(c.id)+'"'+(c.id===f.guarda_colaborador_id?' selected':'')+'>'+esc(pontoNomeCompleto(c))+'</option>'; }).join('')+'</select>')+
+        campo('Data de entrega', '<input type="date" data-ff="data_entrega" value="'+esc(f.data_entrega||'')+'">')+
+        campo('Fotografia', '<input type="file" accept="image/*" capture="environment" id="fzFFoto">'+(f.foto_path||f._foto ? '<small class="hint">'+(f._foto?'Nova foto selecionada':'Foto cadastrada')+'</small>' : ''))+
+      '</div><datalist id="fzCats">'+Array.from(new Set(F.ferramentas.map(function(x){ return x.categoria; }).filter(Boolean))).map(function(c){ return '<option value="'+esc(c)+'">'; }).join('')+'</datalist>'+
+      '<div class="row fz-acoes">'+(f.id ? '<label class="checkline" style="margin-right:auto;"><input type="checkbox" data-ff="ativo"'+(f.ativo!==false?' checked':'')+'> Em uso</label>' : '')+'<button type="button" class="btn primary" id="fzFSalvar">Salvar</button></div></div>';
+    corpo.querySelector('#fzFCancelar').addEventListener('click', function(){ F.ferrEdit = null; renderFerramentas(); });
+    corpo.querySelectorAll('[data-ff]').forEach(function(i){ i.addEventListener(i.type==='checkbox'?'change':'input', function(){ f[i.getAttribute('data-ff')] = i.type==='checkbox' ? i.checked : i.value; if(i.getAttribute('data-ff')==='obra_id'){ f.equipe_id = ''; renderFerramentas(); } }); if(i.tagName==='SELECT') i.addEventListener('change', function(){ f[i.getAttribute('data-ff')] = i.value; }); });
+    corpo.querySelector('#fzFFoto').addEventListener('change', function(e){ var a = e.target.files && e.target.files[0]; if(!a) return; fzReduzirFoto(a).then(function(du){ if(du){ f._foto = du; toast('Foto pronta para salvar.','ok'); } }); });
+    corpo.querySelector('#fzFSalvar').addEventListener('click', function(){ fzFerrSalvar(this); });
+  }
+  function fzFerrSalvar(btn){
+    var F = state.fz, f = F.ferrEdit, valor = plNumero(f.valor), u = state.currentUser || {};
+    if(String(f.nome||'').trim().length<2){ toast('Informe o nome da ferramenta.','error'); return; }
+    if(valor==null || valor<0){ toast('Informe o valor unitário (ex.: 50,00).','error'); return; }
+    if(!f.id && !(+f.quantidade>=1)){ toast('Informe a quantidade.','error'); return; }
+    btn.disabled = true;
+    var subir = f._foto ? Promise.resolve(supabaseClient.storage.from(FZ_BUCKET).upload((f.obra_id||'sem-obra')+'/cadastro/'+fzNovoId()+'.jpg', dataUrlParaBlob(f._foto), { contentType:'image/jpeg', upsert:false })) : Promise.resolve(null);
+    subir.then(function(up){
+      if(up && up.error){ btn.disabled = false; toast('A foto não subiu: '+up.error.message,'error'); return; }
+      var dados = { nome:String(f.nome).trim(), codigo:String(f.codigo||'').trim()||null, categoria:String(f.categoria||'').trim()||null, valor:valor, estado:f.estado||'bom',
+        guarda_colaborador_id:f.guarda_colaborador_id||null, data_entrega:f.data_entrega||null, ativo:f.ativo!==false };
+      if(up && up.data) dados.foto_path = up.data.path;
+      var q;
+      if(f.id) q = supabaseClient.from('ferramentas').update(dados).eq('id', f.id);
+      else q = supabaseClient.from('ferramentas').insert(Object.assign(dados, { quantidade:+f.quantidade, obra_id:f.obra_id||null, equipe_id:f.equipe_id||null, criado_por:u.id }));
+      Promise.resolve(q).then(function(res){
+        btn.disabled = false;
+        if(res.error){ toast(/ferramentas_codigo_uq|duplicate/i.test(res.error.message) ? 'Já existe uma ferramenta com esse código patrimonial.' : 'Não foi possível salvar: '+fzErro(res), 'error'); return; }
+        toast('Ferramenta salva.','ok'); F.ferrEdit = null; fzCarregar().then(renderFerramentas);
       });
     });
   }
-  function ferrAbrir(){
-    var F = state.ferr;
-    if(!F.data) F.data = ferrHoje();
-    var obs = ferrObras();
-    if(!F.obraId || !obs.some(function(o){ return o.id===F.obraId; })){ var comEq = obs.find(function(o){ return ferrEquipesDaObra(o.id).length; }); F.obraId = comEq ? comEq.id : (obs.length ? obs[0].id : ''); }
-    if(!F.desc.de){ var h = ferrHoje(); F.desc.de = h.slice(0,8)+'01'; F.desc.ate = h; }
-    renderFerramentas();
-    (F.carregou ? Promise.resolve() : ferrCarregarBase()).then(ferrCarregarDia).then(function(){ if(state.view==='ferramentas') renderFerramentas(); });
-  }
-
-  function renderFerramentas(){
-    var root = document.getElementById('view-ferramentas'); if(!root) return;
-    var F = state.ferr, adm = ehAdmin();
-    if(!adm && F.aba==='kits') F.aba = 'dia';
-    root.innerHTML =
-      '<div class="page-head"><div><h1>Ferramentas</h1><p>Conferência diária das ferramentas de cada equipe: o que saiu de manhã e o que voltou no fim do dia. Se faltar alguma, o valor é descontado da equipe, dividido igualmente entre quem estava nela.</p></div></div>'+
-      '<div class="seg ferr-abas" role="tablist"><button type="button" data-ferraba="dia"'+(F.aba==='dia'?' class="ativo"':'')+'>Conferência do dia</button><button type="button" data-ferraba="descontos"'+(F.aba==='descontos'?' class="ativo"':'')+'>Descontos</button>'+
-        (adm ? '<button type="button" data-ferraba="kits"'+(F.aba==='kits'?' class="ativo"':'')+'>Kits e preços</button>' : '')+'</div>'+
-      '<div id="ferrCorpo" style="margin-top:14px;"></div>';
-    root.querySelectorAll('[data-ferraba]').forEach(function(b){ b.addEventListener('click', function(){ F.aba = b.getAttribute('data-ferraba'); if(F.aba==='descontos' && !F.desc.carregando) F.desc.linhas = null; renderFerramentas(); }); });
-    var corpo = document.getElementById('ferrCorpo');
-    if(F.aba==='kits') ferrKitsRender(corpo); else if(F.aba==='descontos') ferrDescRender(corpo); else ferrDiaRender(corpo);
-  }
-
-  // ----- conferência do dia -----
-  function ferrDiaRender(corpo){
-    var F = state.ferr, adm = ehAdmin(), obs = ferrObras(), hoje = ferrHoje();
-    if(!obs.length){ corpo.innerHTML = '<div class="card"><p class="hint" style="margin:0;">Você não é responsável pelo RDO de nenhuma obra ativa. A conferência de ferramentas é feita pelo responsável pelo RDO da obra ou por um administrador.</p></div>'; return; }
-    var html = '<div class="card ferr-barra">'+
-      '<div class="ferr-linha">'+
-        '<button type="button" class="btn ghost sm" data-ferrdia="-1" aria-label="Dia anterior">◀</button>'+
-        '<span class="field ferr-campo"><input type="date" id="ferrData" value="'+esc(F.data)+'"'+(adm ? '' : ' max="'+esc(hoje)+'"')+' aria-label="Dia"></span>'+
-        '<button type="button" class="btn ghost sm" data-ferrdia="1" aria-label="Próximo dia"'+(!adm && F.data>=hoje ? ' disabled' : '')+'>▶</button>'+
-        '<button type="button" class="btn ghost sm" data-ferrdia="hoje">Hoje</button>'+
-        '<span class="field ferr-campo" style="flex:1 1 240px;"><select id="ferrObra" aria-label="Obra">'+obs.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===F.obraId?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></span>'+
-      '</div>'+
-      '<p class="hint" style="margin:0;">De manhã, confira o que cada equipe levou e toque em <b>Registrar saída</b>. No fim do dia, marque o que voltou e quem estava na equipe, e toque em <b>Fechar o dia</b>.</p>'+
-    '</div>';
-    if(!F.carregou || F.carregando){ corpo.innerHTML = html + '<p class="hint">Carregando…</p>'; ferrDiaEventos(corpo); return; }
-    if(!F.ferramentas.length){
-      corpo.innerHTML = html + '<div class="card"><p class="hint" style="margin:0;">Nenhuma ferramenta cadastrada ainda.'+(adm ? ' Cadastre as ferramentas, os preços e o kit de cada equipe na aba <b>Kits e preços</b>.' : ' Peça a um administrador para cadastrar as ferramentas e os kits das equipes.')+'</p></div>';
-      ferrDiaEventos(corpo); return;
-    }
-    var eqs = ferrEquipesDaObra(F.obraId);
-    var resumo = { total:0, falta:0, fechadas:0, saida:0 };
-    var cards = eqs.map(function(e){
-      var c = F.conf[e.id]; resumo.total++;
-      if(c && c.status==='fechada'){ resumo.fechadas++; resumo.falta += Number(c.total_falta)||0; } else if(c) resumo.saida++;
-      return ferrCardHtml(e, c);
-    }).join('');
-    html += '<p class="ferr-resumo">'+resumo.total+' equipe'+(resumo.total===1?'':'s')+' · '+resumo.saida+' com saída registrada · '+resumo.fechadas+' fechada'+(resumo.fechadas===1?'':'s')+
-      (resumo.falta>0 ? ' · <b class="ferr-neg">faltou '+esc(fmtMoeda(resumo.falta))+'</b>' : '')+'</p>';
-    corpo.innerHTML = html + (eqs.length ? '<div class="ferr-lista">'+cards+'</div>' : '<div class="card"><p class="hint" style="margin:0;">Nenhuma equipe com colaboradores nesta obra. Vincule os colaboradores à obra e à equipe em Colaboradores.</p></div>');
-    ferrDiaEventos(corpo);
-  }
-  function ferrCardHtml(e, c){
-    var F = state.ferr, adm = ehAdmin(), obraId = F.obraId;
-    var editando = !!F.editar[e.id];
-    var etapa = !c || (editando && F.editar[e.id]==='saida') ? 'saida' : (c.status==='saida' || editando ? 'volta' : 'fechada');
-    var head = '<div class="ferr-card-top"><div><b>'+esc(e.nome)+'</b>'+(e.encarregado ? '<div class="hint" style="margin:2px 0 0;">Encarregado: '+esc(e.encarregado)+'</div>' : '')+'</div>';
-    var pill;
-    if(!c) pill = '<span class="ferr-pill">Sem saída</span>';
-    else if(c.status==='saida') pill = '<span class="ferr-pill ferr-pill-saida">Saída registrada</span>';
-    else pill = (Number(c.total_falta)>0 ? '<span class="ferr-pill ferr-pill-falta">Faltou '+esc(fmtMoeda(c.total_falta))+'</span>' : '<span class="ferr-pill ferr-pill-ok">Tudo voltou</span>');
-    head += pill + '</div>';
-    var corpo = '';
-    if(etapa==='saida'){
-      var linhas = ferrKit(e.id);
-      // ao refazer a saída, parte do que já tinha sido registrado
-      if(c && c.itens){ c.itens.forEach(function(i){ var l = linhas.find(function(x){ return x.ferramenta_id===i.ferramenta_id; }); if(l) l.saiu = i.saida; else linhas.push({ ferramenta_id:i.ferramenta_id, nome:i.nome, valor:Number(i.valor)||0, kit:0, saiu:i.saida }); }); }
-      (F.extras[e.id]||[]).forEach(function(id){ if(!linhas.some(function(x){ return x.ferramenta_id===id; })){ var f = ferrFerramenta(id); if(f) linhas.push({ ferramenta_id:f.id, nome:f.nome, valor:Number(f.valor)||0, kit:0, saiu:1 }); } });
-      if(!linhas.length) corpo += '<p class="hint">Esta equipe ainda não tem kit de ferramentas.'+(adm ? ' Monte o kit na aba <b>Kits e preços</b> ou adicione as ferramentas abaixo.' : ' Adicione abaixo o que ela levou.')+'</p>';
-      else corpo += '<table class="ferr-tab"><thead><tr><th>Ferramenta</th><th class="n">Valor</th><th class="n">Kit</th><th class="n">Saiu</th></tr></thead><tbody>'+
-        linhas.map(function(l){ return '<tr><td>'+esc(l.nome)+'</td><td class="n">'+esc(fmtMoeda(l.valor))+'</td><td class="n">'+(l.kit||'—')+'</td><td class="n"><input type="number" min="0" step="1" inputmode="numeric" class="ferr-qtd" data-ferrsaida="'+esc(l.ferramenta_id)+'" value="'+(l.saiu!=null ? l.saiu : l.kit)+'" aria-label="Quantidade de '+esc(l.nome)+' que saiu"></td></tr>'; }).join('')+'</tbody></table>';
-      var fora = F.ferramentas.filter(function(f){ return f.ativo!==false && !linhas.some(function(x){ return x.ferramenta_id===f.id; }); });
-      if(fora.length) corpo += '<div class="ferr-add"><select data-ferradd="'+esc(e.id)+'" aria-label="Adicionar ferramenta"><option value="">＋ Adicionar outra ferramenta…</option>'+fora.map(function(f){ return '<option value="'+esc(f.id)+'">'+esc(f.nome)+' ('+esc(fmtMoeda(f.valor))+')</option>'; }).join('')+'</select></div>';
-      corpo += '<div class="row ferr-acoes">'+(editando ? '<button type="button" class="btn ghost" data-ferrcancelar="'+esc(e.id)+'">Cancelar</button>' : '')+
-        '<button type="button" class="btn primary" data-ferrsalvar="saida" data-eq="'+esc(e.id)+'">Registrar saída</button></div>';
-    } else if(etapa==='volta'){
-      corpo += '<p class="hint" style="margin:0 0 6px;">Saída registrada por '+esc(c.saida_por_nome||'—')+' às '+esc(ferrHora(c.saida_em))+'.</p>';
-      corpo += '<table class="ferr-tab"><thead><tr><th>Ferramenta</th><th class="n">Valor</th><th class="n">Saiu</th><th class="n">Voltou</th></tr></thead><tbody>'+
-        (c.itens||[]).map(function(i){ var v = (c.status==='fechada' && i.volta!=null) ? i.volta : i.saida; return '<tr><td>'+esc(i.nome)+'</td><td class="n">'+esc(fmtMoeda(i.valor))+'</td><td class="n">'+i.saida+'</td><td class="n"><input type="number" min="0" max="'+i.saida+'" step="1" inputmode="numeric" class="ferr-qtd" data-ferrvolta="'+esc(i.ferramenta_id)+'" data-saida="'+i.saida+'" data-valor="'+(Number(i.valor)||0)+'" value="'+v+'" aria-label="Quantidade de '+esc(i.nome)+' que voltou"></td></tr>'; }).join('')+'</tbody></table>';
-      var membros = ferrMembros(e.id, obraId), marcados = {};
-      var temPonto = membros.some(function(m){ return m.id in F.presentes; });
-      if(c.status==='fechada' && (c.integrantes||[]).length) (c.integrantes||[]).forEach(function(p){ marcados[p.id] = true; });
-      else membros.forEach(function(m){ marcados[m.id] = temPonto ? !!F.presentes[m.id] : true; });
-      (c.integrantes||[]).forEach(function(p){ if(!membros.some(function(m){ return m.id===p.id; })){ var cc = (state.colaboradores||[]).find(function(x){ return x.id===p.id; }); membros.push(cc || { id:p.id, nome:p.nome }); } });
-      corpo += '<div class="ferr-integ"><div class="ferr-sub">Quem estava na equipe hoje (divide o desconto)'+(temPonto ? ' · marcados pelo ponto' : '')+'</div>'+
-        (membros.length ? membros.map(function(m){ return '<label class="checkline"><input type="checkbox" data-ferrinteg="'+esc(m.id)+'"'+(marcados[m.id]?' checked':'')+'> '+esc(pontoNomeCompleto(m))+'</label>'; }).join('') : '<p class="hint" style="margin:0;">Nenhum colaborador ativo desta equipe na obra.</p>')+'</div>';
-      corpo += '<p class="ferr-calc" data-ferrcalc="'+esc(e.id)+'"></p>';
-      corpo += '<div class="row ferr-acoes">'+
-        (editando ? '<button type="button" class="btn ghost" data-ferrcancelar="'+esc(e.id)+'">Cancelar</button>' : '<button type="button" class="btn ghost" data-ferrrefazer="'+esc(e.id)+'">Refazer saída</button>')+
-        '<button type="button" class="btn primary" data-ferrsalvar="volta" data-eq="'+esc(e.id)+'">Fechar o dia</button></div>';
-    } else {
-      corpo += '<table class="ferr-tab"><thead><tr><th>Ferramenta</th><th class="n">Saiu</th><th class="n">Voltou</th><th class="n">Faltou</th></tr></thead><tbody>'+
-        (c.itens||[]).map(function(i){ var f = Math.max(0, (i.saida||0)-(i.volta||0)); return '<tr'+(f?' class="ferr-falta"':'')+'><td>'+esc(i.nome)+'</td><td class="n">'+i.saida+'</td><td class="n">'+(i.volta==null?'—':i.volta)+'</td><td class="n">'+(f ? f+' · '+esc(fmtMoeda(f*(Number(i.valor)||0))) : '—')+'</td></tr>'; }).join('')+'</tbody></table>';
-      var integ = c.integrantes||[], partes = ferrRateio(c.total_falta, integ.length);
-      if(Number(c.total_falta)>0) corpo += '<div class="ferr-integ"><div class="ferr-sub">Desconto dividido entre '+integ.length+' pessoa'+(integ.length===1?'':'s')+'</div>'+
-        integ.map(function(p, k){ return '<div class="ferr-desc-l"><span>'+esc(p.nome)+'</span><b class="ferr-neg">'+esc(fmtMoeda(partes[k]))+'</b></div>'; }).join('')+'</div>';
-      corpo += '<p class="hint" style="margin:6px 0 0;">Saída: '+esc(c.saida_por_nome||'—')+' às '+esc(ferrHora(c.saida_em))+' · Volta: '+esc(c.volta_por_nome||'—')+' às '+esc(ferrHora(c.volta_em))+'</p>';
-      if(adm) corpo += '<div class="row ferr-acoes"><button type="button" class="btn ghost" data-ferrrefazer="'+esc(e.id)+'">Refazer saída</button><button type="button" class="btn ghost" data-ferrcorrigir="'+esc(e.id)+'">Corrigir a volta</button></div>';
-    }
-    return '<div class="card ferr-card" data-ferrcard="'+esc(e.id)+'">'+head+corpo+'</div>';
-  }
-  function ferrHora(ts){ if(!ts) return '—'; try{ return new Date(ts).toLocaleTimeString('pt-BR', { timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit' }); }catch(e){ return '—'; } }
-  function ferrCalcAtualizar(card){
-    var out = card.querySelector('[data-ferrcalc]'); if(!out) return;
-    var total = 0;
-    card.querySelectorAll('[data-ferrvolta]').forEach(function(i){ var s = +i.getAttribute('data-saida')||0, v = Math.max(0, Math.min(s, parseInt(i.value,10)||0)); total += (s - v) * (+i.getAttribute('data-valor')||0); });
-    var n = card.querySelectorAll('[data-ferrinteg]:checked').length;
-    total = Math.round(total*100)/100;
-    if(!total){ out.innerHTML = '<span class="ferr-ok">Tudo voltou: nenhum desconto.</span>'; return; }
-    var p = ferrRateio(total, n);
-    out.innerHTML = '<b class="ferr-neg">Faltando '+esc(fmtMoeda(total))+'</b>'+(n ? ' → '+(p[0]===p[n-1] ? esc(fmtMoeda(p[0]))+' para cada um' : esc(fmtMoeda(p[n-1]))+' a '+esc(fmtMoeda(p[0]))+' por pessoa')+' ('+n+' pessoa'+(n===1?'':'s')+')' : ' · marque quem estava na equipe para dividir');
-  }
-  function ferrDiaEventos(corpo){
-    var F = state.ferr;
-    var recarregar = function(){ F.editar = {}; F.extras = {}; renderFerramentas(); ferrCarregarDia().then(function(){ if(state.view==='ferramentas') renderFerramentas(); }); };
-    var d = corpo.querySelector('#ferrData'); if(d) d.addEventListener('change', function(){ if(d.value){ F.data = d.value; recarregar(); } });
-    corpo.querySelectorAll('[data-ferrdia]').forEach(function(b){ b.addEventListener('click', function(){
-      var v = b.getAttribute('data-ferrdia');
-      if(v==='hoje') F.data = ferrHoje();
-      else { var dt = new Date(F.data+'T12:00:00'); dt.setDate(dt.getDate() + (+v)); F.data = dt.toISOString().slice(0,10); }
-      recarregar();
-    }); });
-    var o = corpo.querySelector('#ferrObra'); if(o) o.addEventListener('change', function(){ F.obraId = o.value; recarregar(); });
-    corpo.querySelectorAll('[data-ferradd]').forEach(function(s){ s.addEventListener('change', function(){ if(!s.value) return; var eq = s.getAttribute('data-ferradd'); (F.extras[eq] = F.extras[eq]||[]).push(s.value); if(F.conf[eq] && F.conf[eq].status!=='saida') F.editar[eq] = 'saida'; renderFerramentas(); }); });
-    corpo.querySelectorAll('[data-ferrcancelar]').forEach(function(b){ b.addEventListener('click', function(){ var eq = b.getAttribute('data-ferrcancelar'); delete F.editar[eq]; delete F.extras[eq]; renderFerramentas(); }); });
-    corpo.querySelectorAll('[data-ferrrefazer]').forEach(function(b){ b.addEventListener('click', function(){ F.editar[b.getAttribute('data-ferrrefazer')] = 'saida'; renderFerramentas(); }); });
-    corpo.querySelectorAll('[data-ferrcorrigir]').forEach(function(b){ b.addEventListener('click', function(){ F.editar[b.getAttribute('data-ferrcorrigir')] = 'volta'; renderFerramentas(); }); });
-    corpo.querySelectorAll('.ferr-card').forEach(function(card){
-      card.querySelectorAll('[data-ferrvolta],[data-ferrinteg]').forEach(function(i){ i.addEventListener('input', function(){ ferrCalcAtualizar(card); }); i.addEventListener('change', function(){ ferrCalcAtualizar(card); }); });
-      ferrCalcAtualizar(card);
-    });
-    corpo.querySelectorAll('[data-ferrsalvar]').forEach(function(b){ b.addEventListener('click', function(){ ferrSalvar(b.getAttribute('data-eq'), b.getAttribute('data-ferrsalvar'), b); }); });
-  }
-  function ferrSalvar(equipeId, etapa, btn){
-    var F = state.ferr, card = document.querySelector('[data-ferrcard="'+equipeId+'"]'); if(!card) return;
-    var eq = (state.equipes||[]).find(function(e){ return e.id===equipeId; }) || { nome:'' };
-    var itens = [], integ = [];
-    if(etapa==='saida'){
-      card.querySelectorAll('[data-ferrsaida]').forEach(function(i){ var q = parseInt(i.value,10)||0; if(q>0) itens.push({ ferramenta_id:i.getAttribute('data-ferrsaida'), qtd:q }); });
-      if(!itens.length){ toast('Informe pelo menos uma ferramenta que saiu.','error'); return; }
-    } else {
-      card.querySelectorAll('[data-ferrvolta]').forEach(function(i){ var s = +i.getAttribute('data-saida')||0; itens.push({ ferramenta_id:i.getAttribute('data-ferrvolta'), qtd:Math.max(0, Math.min(s, parseInt(i.value,10)||0)) }); });
-      card.querySelectorAll('[data-ferrinteg]:checked').forEach(function(i){ integ.push(i.getAttribute('data-ferrinteg')); });
-    }
-    var enviar = function(){
-      btn.disabled = true; var txt = btn.textContent; btn.textContent = 'Gravando…';
-      Promise.resolve(supabaseClient.rpc('vk_ferramentas_salvar', { p_data:F.data, p_obra:F.obraId, p_equipe:equipeId, p_etapa:etapa, p_itens:itens, p_integrantes:integ, p_obs:null })).then(function(res){
-        if(res.error){ btn.disabled = false; btn.textContent = txt; toast('Não foi possível gravar: '+ferrErro(res), 'error'); return; }
-        var r = res.data || {};
-        toast(etapa==='saida' ? 'Saída das ferramentas registrada para '+eq.nome+'.' : (Number(r.total_falta)>0 ? 'Dia fechado: faltou '+fmtMoeda(r.total_falta)+', dividido entre '+r.divididos+' pessoa(s).' : 'Dia fechado: todas as ferramentas voltaram.'), 'ok');
-        delete F.editar[equipeId]; delete F.extras[equipeId];
-        ferrCarregarDia().then(function(){ if(state.view==='ferramentas') renderFerramentas(); });
-      }, function(err){ btn.disabled = false; btn.textContent = txt; toast('Sem conexão. Tente de novo.','error'); });
-    };
-    if(etapa==='volta'){
-      var total = 0; card.querySelectorAll('[data-ferrvolta]').forEach(function(i){ var s = +i.getAttribute('data-saida')||0, v = Math.max(0, Math.min(s, parseInt(i.value,10)||0)); total += (s-v)*(+i.getAttribute('data-valor')||0); });
-      total = Math.round(total*100)/100;
-      if(total>0 && !integ.length){ toast('Faltou ferramenta: marque quem estava na equipe para dividir o desconto.','error'); return; }
-      var p = ferrRateio(total, integ.length);
-      confirmModal({ title:'Fechar o dia — '+eq.nome, okLabel:'Fechar o dia',
-        msg: total>0 ? 'Faltou '+fmtMoeda(total)+' em ferramentas. Vai ser descontado de '+integ.length+' pessoa(s): '+(p[0]===p[p.length-1] ? fmtMoeda(p[0])+' de cada uma.' : 'entre '+fmtMoeda(p[p.length-1])+' e '+fmtMoeda(p[0])+' por pessoa.') : 'Todas as ferramentas voltaram. Nenhum desconto.'
-      }).then(function(ok){ if(ok) enviar(); });
-    } else enviar();
-  }
-
-  // ----- descontos -----
-  function ferrDescCarregar(){
-    var F = state.ferr, D = F.desc; if(!supabaseClient || !D.de || !D.ate) return;
-    D.linhas = null; D.carregando = true;
-    var q = supabaseClient.from('ferramentas_descontos').select('*').gte('data', D.de).lte('data', D.ate).order('data');
-    if(D.obraId) q = q.eq('obra_id', D.obraId);
-    Promise.resolve(q).then(function(res){
-      D.carregando = false;
-      if(res.error){ toast('Não foi possível carregar os descontos: '+ferrErro(res), 'error'); D.linhas = []; }
-      else D.linhas = res.data||[];
-      if(state.view==='ferramentas' && F.aba==='descontos') renderFerramentas();
+  function fzTransferir(id){
+    var F = state.fz, f = F.ferramentas.find(function(x){ return x.id===id; }); if(!f) return;
+    var obras = (state.obras||[]).filter(function(o){ return o.status==='ativa'; });
+    var w = document.createElement('div'); w.className = 'overlay fz-top';
+    var eqOpts = function(ob){ return '<option value="">Sem equipe</option>'+(state.equipes||[]).filter(function(e){ return e.ativa!==false && (!ob || e.obraId===ob); }).map(function(e){ return '<option value="'+esc(e.id)+'">'+esc(e.nome)+'</option>'; }).join(''); };
+    w.innerHTML = '<div class="modal"><h3>Transferir '+esc(f.nome)+(f.codigo?' ('+esc(f.codigo)+')':'')+'</h3><p class="hint">Hoje: '+esc((fzObra(f.obra_id)||{}).nome||'sem obra')+' · '+esc((fzEquipe(f.equipe_id)||{}).nome||'sem equipe')+' · '+f.quantidade+' un. A transferência fica no histórico com o seu nome como autorização.</p>'+
+      '<div class="fz-grid2"><div class="field"><label>Obra de destino</label><select id="fzTrObra"><option value="">Sem obra</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===f.obra_id?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></div>'+
+      '<div class="field"><label>Equipe de destino</label><select id="fzTrEq">'+eqOpts(f.obra_id)+'</select></div>'+
+      '<div class="field"><label>Quantidade</label><input type="number" id="fzTrQtd" min="1" max="'+f.quantidade+'" value="'+f.quantidade+'"></div></div>'+
+      '<div class="field"><label>Motivo</label><textarea id="fzTrMotivo" rows="2" maxlength="300"></textarea></div>'+
+      '<div class="row"><button type="button" class="btn ghost" data-a="c">Cancelar</button><button type="button" class="btn primary" data-a="o">Transferir</button></div></div>';
+    document.getElementById('modal-root').appendChild(w);
+    var so = w.querySelector('#fzTrObra'); so.addEventListener('change', function(){ w.querySelector('#fzTrEq').innerHTML = eqOpts(so.value); });
+    w.addEventListener('click', function(e){
+      var a = e.target.getAttribute && e.target.getAttribute('data-a'); if(e.target===w || a==='c'){ w.remove(); return; }
+      if(a!=='o') return;
+      var motivo = w.querySelector('#fzTrMotivo').value.trim(), qtd = parseInt(w.querySelector('#fzTrQtd').value, 10);
+      if(motivo.length<3){ toast('Informe o motivo da transferência.','error'); return; }
+      e.target.disabled = true;
+      Promise.resolve(supabaseClient.rpc('vk_ferr_transferir', { p_ferramenta:f.id, p_obra:so.value||null, p_equipe:w.querySelector('#fzTrEq').value||null, p_qtd:qtd, p_motivo:motivo })).then(function(res){
+        e.target.disabled = false;
+        if(res.error){ toast('Não foi possível transferir: '+fzErro(res),'error'); return; }
+        w.remove(); toast('Transferência registrada.','ok'); fzCarregar().then(renderFerramentas);
+      });
     });
   }
-  function ferrDescRender(corpo){
-    var F = state.ferr, D = F.desc;
-    var obs = (state.obras||[]).filter(function(o){ return ehAdmin() || o.responsavelRdo===(state.currentUser||{}).id; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
-    var html = '<div class="card ferr-barra"><div class="ferr-linha">'+
-      '<label class="field ferr-campo"><span class="hint" style="margin:0;">De</span><input type="date" id="ferrDescDe" value="'+esc(D.de)+'"></label>'+
-      '<label class="field ferr-campo"><span class="hint" style="margin:0;">Até</span><input type="date" id="ferrDescAte" value="'+esc(D.ate)+'"></label>'+
-      '<label class="field ferr-campo" style="flex:1 1 220px;"><span class="hint" style="margin:0;">Obra</span><select id="ferrDescObra"><option value="">Todas as obras</option>'+obs.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===D.obraId?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></label>'+
-      '<button type="button" class="btn ghost" id="ferrDescExcel"'+(D.linhas && D.linhas.length ? '' : ' disabled')+'>⬇ Excel</button>'+
-    '</div><p class="hint" style="margin:0;">O desconto de cada pessoa também sai na coluna “Desconto ferramentas” do relatório de ponto em Excel.</p></div>';
-    if(D.linhas==null){ corpo.innerHTML = html+'<p class="hint">Carregando…</p>'; ferrDescEventos(corpo); if(!D.carregando) ferrDescCarregar(); return; }
-    var porC = {}, ordem = [];
-    D.linhas.forEach(function(l){ var k = l.colaborador_id||l.colaborador_nome; if(!porC[k]){ porC[k] = { nome:l.colaborador_nome, total:0, itens:[] }; ordem.push(k); } porC[k].total += Number(l.valor)||0; porC[k].itens.push(l); });
-    ordem.sort(function(a,b){ return porC[b].total - porC[a].total || porC[a].nome.localeCompare(porC[b].nome); });
-    var total = sumMoeda(D.linhas, function(l){ return l.valor; });
-    if(!ordem.length){ corpo.innerHTML = html+'<div class="card"><p class="hint" style="margin:0;">Nenhum desconto de ferramenta neste período.</p></div>'; ferrDescEventos(corpo); return; }
-    html += '<div class="card"><div class="med-tab"><table><thead><tr><th>Colaborador</th><th>Dias</th><th class="n">Desconto</th></tr></thead><tbody>'+
-      ordem.map(function(k){ var x = porC[k]; return '<tr><td><b>'+esc(x.nome)+'</b>'+x.itens.map(function(l){ return '<div class="med-sub">'+esc(fmtDate(l.data))+' · '+esc(l.equipe_nome)+' · '+esc(l.descricao)+' · <b>'+esc(fmtMoeda(l.valor))+'</b></div>'; }).join('')+'</td><td>'+x.itens.length+'</td><td class="n"><b class="ferr-neg">'+esc(fmtMoeda(x.total))+'</b></td></tr>'; }).join('')+
-      '</tbody><tfoot><tr><td colspan="2">Total do período</td><td class="n">'+esc(fmtMoeda(total))+'</td></tr></tfoot></table></div></div>';
-    corpo.innerHTML = html; ferrDescEventos(corpo);
-  }
-  function ferrDescEventos(corpo){
-    var D = state.ferr.desc;
-    ['ferrDescDe','ferrDescAte','ferrDescObra'].forEach(function(id){ var el = corpo.querySelector('#'+id); if(el) el.addEventListener('change', function(){
-      if(id==='ferrDescDe') D.de = el.value; else if(id==='ferrDescAte') D.ate = el.value; else D.obraId = el.value;
-      if(D.de && D.ate && D.de<=D.ate && +D.de.slice(0,4)>=2000 && +D.ate.slice(0,4)>=2000){ ferrDescCarregar(); renderFerramentas(); }
-      else toast('Confira as datas do período (ano com 4 dígitos, início antes do fim).','error');
-    }); });
-    var bx = corpo.querySelector('#ferrDescExcel'); if(bx) bx.addEventListener('click', ferrDescExcel);
-  }
-  function ferrDescExcel(){
-    var D = state.ferr.desc; if(!D.linhas || !D.linhas.length) return;
-    carregarLibs(['xlsx']).then(function(){
-      var porC = {}, ordem = [];
-      D.linhas.forEach(function(l){ var k = l.colaborador_id||l.colaborador_nome; if(!porC[k]){ porC[k] = { nome:l.colaborador_nome, total:0, n:0 }; ordem.push(k); } porC[k].total += Number(l.valor)||0; porC[k].n++; });
-      var r1 = [['Descontos de ferramentas — '+fmtDate(D.de)+' a '+fmtDate(D.ate)], [], ['Colaborador','Ocorrências','Desconto (R$)']];
-      ordem.forEach(function(k){ r1.push([porC[k].nome, porC[k].n, Math.round(porC[k].total*100)/100]); });
-      r1.push([]); r1.push(['TOTAL','',sumMoeda(D.linhas, function(l){ return l.valor; })]);
-      var r2 = [['Data','Obra','Equipe','Colaborador','O que faltou','Desconto (R$)']];
-      D.linhas.forEach(function(l){ var o = (state.obras||[]).find(function(x){ return x.id===l.obra_id; }); r2.push([fmtDate(l.data), o ? o.nome : '', l.equipe_nome, l.colaborador_nome, l.descricao, Number(l.valor)||0]); });
-      var ws1 = XLSX.utils.aoa_to_sheet(r1); ws1['!cols'] = [{wch:40},{wch:12},{wch:16}];
-      var ws2 = XLSX.utils.aoa_to_sheet(r2); ws2['!cols'] = [{wch:11},{wch:28},{wch:16},{wch:36},{wch:70},{wch:14}];
-      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws1, 'Por colaborador'); XLSX.utils.book_append_sheet(wb, ws2, 'Lançamentos');
-      XLSX.writeFile(wb, 'Descontos_ferramentas_'+D.de+'_a_'+D.ate+'.xlsx');
-      toast('Descontos baixados em Excel.','ok');
-    }, function(){ avisoLibFalhou(['xlsx']); });
-  }
-
-  // ----- kits e preços (administrador) -----
-  function ferrKitsRender(corpo){
-    var F = state.ferr;
-    if(!F.carregou){ corpo.innerHTML = '<p class="hint">Carregando…</p>'; return; }
-    var eqs = (state.equipes||[]).filter(function(e){ return e.ativa!==false; });
-    if(!F.kitEquipe || !eqs.some(function(e){ return e.id===F.kitEquipe; })) F.kitEquipe = eqs.length ? eqs[0].id : '';
-    var ativas = F.ferramentas.filter(function(f){ return f.ativo!==false; });
-    var html = '<div class="card"><h3 style="margin:0 0 4px;">Ferramentas e preços</h3><p class="hint" style="margin:0 0 10px;">O preço vale para os próximos fechamentos; os dias já fechados guardam o preço da época.</p>'+
-      '<div class="ferr-linha"><span class="field ferr-campo" style="flex:2 1 220px;"><input type="text" id="ferrNovoNome" maxlength="80" placeholder="Nome da ferramenta (ex.: Martelo)" aria-label="Nome da nova ferramenta"></span>'+
-      '<span class="field ferr-campo" style="flex:1 1 120px;"><input type="text" id="ferrNovoValor" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor da nova ferramenta"></span>'+
-      '<button type="button" class="btn primary" id="ferrNovoAdd">Cadastrar</button></div>'+
-      (F.ferramentas.length ? '<table class="ferr-tab" style="margin-top:10px;"><thead><tr><th>Ferramenta</th><th class="n">Valor (R$)</th><th class="n">Em uso</th></tr></thead><tbody>'+
-        F.ferramentas.map(function(f){ return '<tr'+(f.ativo===false?' class="ferr-inativa"':'')+'><td><input type="text" data-ferrnome="'+esc(f.id)+'" value="'+esc(f.nome)+'" maxlength="80" aria-label="Nome"></td><td class="n"><input type="text" inputmode="decimal" class="ferr-qtd" style="width:96px;" data-ferrvalor="'+esc(f.id)+'" value="'+esc(Number(f.valor).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}))+'" aria-label="Valor de '+esc(f.nome)+'"></td><td class="n"><input type="checkbox" data-ferrativo="'+esc(f.id)+'"'+(f.ativo!==false?' checked':'')+' aria-label="'+esc(f.nome)+' em uso"></td></tr>'; }).join('')+'</tbody></table>' : '<p class="hint">Nenhuma ferramenta cadastrada.</p>')+
-    '</div>';
-    html += '<div class="card"><h3 style="margin:0 0 4px;">Kit de cada equipe</h3><p class="hint" style="margin:0 0 10px;">Quantidade de cada ferramenta que a equipe recebe no começo do dia (0 = não faz parte do kit).</p>'+
-      (eqs.length ? '<div class="field ferr-campo" style="max-width:360px;"><select id="ferrKitEq" aria-label="Equipe">'+eqs.map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===F.kitEquipe?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select></div>' : '<p class="hint">Nenhuma equipe cadastrada.</p>')+
-      (eqs.length && ativas.length ? '<table class="ferr-tab" style="margin-top:10px;"><thead><tr><th>Ferramenta</th><th class="n">Valor</th><th class="n">Qtd. no kit</th></tr></thead><tbody>'+
-        ativas.map(function(f){ var k = F.kits.find(function(x){ return x.equipe_id===F.kitEquipe && x.ferramenta_id===f.id; }); return '<tr><td>'+esc(f.nome)+'</td><td class="n">'+esc(fmtMoeda(f.valor))+'</td><td class="n"><input type="number" min="0" step="1" inputmode="numeric" class="ferr-qtd" data-ferrkit="'+esc(f.id)+'" value="'+(k ? k.quantidade : 0)+'" aria-label="Quantidade de '+esc(f.nome)+' no kit"></td></tr>'; }).join('')+
-        '</tbody></table><div class="row ferr-acoes"><button type="button" class="btn primary" id="ferrKitSalvar">Salvar kit</button></div>' : '')+
-    '</div>';
-    corpo.innerHTML = html;
-    var recarregar = function(){ return ferrCarregarBase().then(function(){ if(state.view==='ferramentas') renderFerramentas(); }); };
-    corpo.querySelector('#ferrNovoAdd').addEventListener('click', function(){
-      var nome = (corpo.querySelector('#ferrNovoNome').value||'').trim(), valor = plNumero(corpo.querySelector('#ferrNovoValor').value);
-      if(nome.length<2){ toast('Escreva o nome da ferramenta.','error'); return; }
-      if(valor==null || valor<0){ toast('Informe o valor da ferramenta (ex.: 50,00).','error'); return; }
-      if(F.ferramentas.some(function(f){ return plNorm(f.nome)===plNorm(nome); })){ toast('Já existe uma ferramenta com esse nome.','error'); return; }
-      Promise.resolve(supabaseClient.from('ferramentas').insert({ nome:nome, valor:valor })).then(function(res){ if(res.error){ toast('Não foi possível cadastrar: '+ferrErro(res),'error'); return; } toast(nome+' cadastrada.','ok'); recarregar(); });
-    });
-    var atualizar = function(id, campos, msg){ campos.updated_at = new Date().toISOString(); Promise.resolve(supabaseClient.from('ferramentas').update(campos).eq('id', id)).then(function(res){ if(res.error){ toast('Não foi possível salvar: '+ferrErro(res),'error'); return; } toast(msg,'ok'); recarregar(); }); };
-    corpo.querySelectorAll('[data-ferrvalor]').forEach(function(i){ i.addEventListener('change', function(){ var v = plNumero(i.value); if(v==null || v<0){ toast('Valor inválido.','error'); return; } atualizar(i.getAttribute('data-ferrvalor'), { valor:v }, 'Valor atualizado.'); }); });
-    corpo.querySelectorAll('[data-ferrnome]').forEach(function(i){ i.addEventListener('change', function(){ var v = (i.value||'').trim(); if(v.length<2){ toast('Nome muito curto.','error'); return; } atualizar(i.getAttribute('data-ferrnome'), { nome:v }, 'Nome atualizado.'); }); });
-    corpo.querySelectorAll('[data-ferrativo]').forEach(function(i){ i.addEventListener('change', function(){ atualizar(i.getAttribute('data-ferrativo'), { ativo:i.checked }, i.checked ? 'Ferramenta de volta em uso.' : 'Ferramenta fora de uso (sai dos kits na conferência).'); }); });
-    var sel = corpo.querySelector('#ferrKitEq'); if(sel) sel.addEventListener('change', function(){ F.kitEquipe = sel.value; renderFerramentas(); });
-    var bk = corpo.querySelector('#ferrKitSalvar'); if(bk) bk.addEventListener('click', function(){
-      var up = [], zerar = [];
-      corpo.querySelectorAll('[data-ferrkit]').forEach(function(i){ var q = Math.max(0, parseInt(i.value,10)||0), fid = i.getAttribute('data-ferrkit'); if(q>0) up.push({ equipe_id:F.kitEquipe, ferramenta_id:fid, quantidade:q }); else zerar.push(fid); });
-      bk.disabled = true;
-      var p1 = up.length ? Promise.resolve(supabaseClient.from('ferramentas_kit').upsert(up, { onConflict:'equipe_id,ferramenta_id' })) : Promise.resolve({});
-      var p2 = zerar.length ? Promise.resolve(supabaseClient.from('ferramentas_kit').delete().eq('equipe_id', F.kitEquipe).in('ferramenta_id', zerar)) : Promise.resolve({});
-      Promise.all([p1, p2]).then(function(r){ bk.disabled = false; var e = r[0].error || r[1].error; if(e){ toast('Não foi possível salvar o kit: '+(e.message||''),'error'); return; } toast('Kit salvo.','ok'); recarregar(); });
+  function fzHistorico(id){
+    var f = state.fz.ferramentas.find(function(x){ return x.id===id; }); if(!f) return;
+    var w = document.createElement('div'); w.className = 'overlay fz-top';
+    w.innerHTML = '<div class="modal" style="max-width:640px;"><h3>Histórico — '+esc(f.nome)+(f.codigo?' ('+esc(f.codigo)+')':'')+'</h3><div id="fzHistLista"><p class="hint">Carregando…</p></div><div class="row"><button type="button" class="btn primary" data-a="c">Fechar</button></div></div>';
+    document.getElementById('modal-root').appendChild(w);
+    w.addEventListener('click', function(e){ if(e.target===w || (e.target.getAttribute && e.target.getAttribute('data-a')==='c')) w.remove(); });
+    Promise.resolve(supabaseClient.from('ferramentas_mov').select('*').eq('ferramenta_id', id).order('criado_em', { ascending:false })).then(function(res){
+      var el = w.querySelector('#fzHistLista'); if(!el) return;
+      if(res.error){ el.innerHTML = '<p class="hint">'+esc(fzErro(res))+'</p>'; return; }
+      el.innerHTML = (res.data||[]).length ? '<ul class="fz-hist">'+res.data.map(function(m){ return '<li><b>'+esc(m.descricao)+'</b>'+(m.motivo?'<div>Motivo: '+esc(m.motivo)+'</div>':'')+'<small>'+esc(fzHora(m.criado_em))+' · '+esc(m.feito_por_nome||'—')+'</small></li>'; }).join('')+'</ul>' : '<p class="hint">Sem movimentações.</p>';
     });
   }
 
@@ -16625,12 +16970,12 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     return wb;
   }
 
-  // v109: descontos de ferramentas do período (por colaborador) entram no resumo do ponto
+  // v111: só ocorrências de ferramentas com desconto APROVADO (responsável apurado e valor definidos) entram no resumo do ponto
   function pontoExcel(){
     var H = state.ponto.hist;
     if(!H.linhas || !H.per || !supabaseClient){ pontoExcelGerar({}); return; }
-    Promise.resolve(supabaseClient.from('ferramentas_descontos').select('colaborador_id,valor').gte('data', H.per.de).lte('data', H.per.ate)).then(function(res){
-      var m = {}; if(res && !res.error) (res.data||[]).forEach(function(d){ if(d.colaborador_id) m[d.colaborador_id] = Math.round(((m[d.colaborador_id]||0) + (Number(d.valor)||0))*100)/100; });
+    Promise.resolve(supabaseClient.from('ferr_ocorrencias').select('responsavel_apurado_id,valor_desconto').eq('status','desconto_aprovado').gte('data', H.per.de).lte('data', H.per.ate)).then(function(res){
+      var m = {}; if(res && !res.error) (res.data||[]).forEach(function(d){ if(d.responsavel_apurado_id && d.valor_desconto != null) m[d.responsavel_apurado_id] = Math.round(((m[d.responsavel_apurado_id]||0) + (Number(d.valor_desconto)||0))*100)/100; });
       pontoExcelGerar(m);
     }, function(){ pontoExcelGerar({}); });
   }
