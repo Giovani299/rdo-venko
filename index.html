@@ -16472,23 +16472,31 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var K = state.fz.chk || {}, obraSel = (typeof obraIni==='string' && obraIni) || K.obra, hoje = fzHoje(), ym = hoje.slice(0,7), lim = fzMesLimites(ym);
     var w = document.createElement('div'); w.className = 'overlay fz-top';
     w.innerHTML = '<div class="modal fz-rel" role="dialog" aria-modal="true" aria-labelledby="fzRelTit"><h3 id="fzRelTit">'+fzI('lista')+'Relatório de ferramentas</h3>'+
-      '<p class="hint" style="margin:0 0 10px;">Excel com a quantidade de equipamentos da obra, quanto tinha no começo e no fim do período, o valor gasto em compras e o valor das perdas, além dos checklists e das divergências.</p>'+
+      '<p class="hint" style="margin:0 0 10px;">Excel ou PDF (para imprimir) com a quantidade de equipamentos da obra, quanto tinha no começo e no fim do período, o valor gasto em compras e o valor das perdas, além dos checklists e das divergências.</p>'+
       '<div class="field"><label for="fzRelObra">Obra</label><select id="fzRelObra">'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===obraSel?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></div>'+
       '<div class="fz-grid3"><div class="field"><label for="fzRelMes">Mês</label><input type="month" id="fzRelMes" value="'+esc(ym)+'"></div>'+
         '<div class="field"><label for="fzRelDe">De</label><input type="date" id="fzRelDe" value="'+esc(lim[0])+'"></div>'+
         '<div class="field"><label for="fzRelAte">Até</label><input type="date" id="fzRelAte" value="'+esc(lim[1])+'"></div></div>'+
       '<p class="hint" style="margin:0;">Escolha o mês para preencher as datas, ou ajuste o dia de início e de fim.</p>'+
-      '<div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px;"><button type="button" class="btn ghost" data-a="c">Cancelar</button><button type="button" class="btn primary" data-a="o">'+fzI('lista')+'Gerar Excel</button></div></div>';
+      '<div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px;"><button type="button" class="btn ghost" data-a="c">Cancelar</button><button type="button" class="btn ghost" data-a="p">'+fzI('hist')+'Gerar PDF</button><button type="button" class="btn primary" data-a="o">'+fzI('lista')+'Gerar Excel</button></div></div>';
     document.getElementById('modal-root').appendChild(w);
     var mes = w.querySelector('#fzRelMes'), de = w.querySelector('#fzRelDe'), ate = w.querySelector('#fzRelAte');
     mes.addEventListener('change', function(){ if(!/^\d{4}-\d{2}$/.test(mes.value)) return; var l = fzMesLimites(mes.value); de.value = l[0]; ate.value = l[1]; });
     w.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('[data-a]'); a = a && a.getAttribute('data-a');
       if(e.target===w || a==='c'){ w.remove(); return; }
-      if(a!=='o') return;
+      if(a!=='o' && a!=='p') return;
       var ob = w.querySelector('#fzRelObra').value;
       if(!ob){ toast('Escolha a obra.','error'); return; }
       if(!de.value || !ate.value || ate.value < de.value){ toast('Confira as datas: a data final não pode ser antes da inicial.','error'); return; }
+      if(a==='p'){
+        var bp = w.querySelector('[data-a="p"]'), rp = fzI('hist')+'Gerar PDF'; bp.disabled = true; bp.textContent = 'Gerando…';
+        Promise.resolve(supabaseClient.rpc('vk_ferr_relatorio', { p_obra:ob, p_de:de.value, p_ate:ate.value })).then(function(res){
+          if(res.error){ bp.disabled = false; bp.innerHTML = rp; toast('Não foi possível gerar o relatório: '+fzErro(res), 'error'); return; }
+          w.remove(); fzRelatorioPdf(res.data || {}, null, '');
+        }, function(){ bp.disabled = false; bp.innerHTML = rp; toast('Sem conexão para gerar o relatório.','error'); });
+        return;
+      }
       var bt = w.querySelector('[data-a="o"]'); bt.disabled = true; bt.textContent = 'Gerando…';
       fzRelatorioGerar(ob, de.value, ate.value).then(function(){ w.remove(); }, function(){ bt.disabled = false; bt.innerHTML = fzI('lista')+'Gerar Excel'; });
     });
@@ -17104,6 +17112,95 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     return wb;
   }
 
+  // ---------- v128: PDF para imprimir (lista de ferramentas e relatório do mês), no mesmo padrão dos outros PDFs do sistema ----------
+  function fzPdfGerar(titulo, corpoHtml, arquivo, btn, rotuloBtn){
+    var volta = function(){ if(btn){ btn.disabled = false; btn.innerHTML = rotuloBtn; } };
+    if(!libsProntas(['jspdf','html2canvas'])){
+      if(btn){ btn.disabled = true; btn.textContent = 'Gerando…'; }
+      return carregarLibs(['jspdf','html2canvas']).then(function(){ volta(); return fzPdfGerar(titulo, corpoHtml, arquivo, btn, rotuloBtn); }, function(){ volta(); avisoLibFalhou(['jspdf','html2canvas']); });
+    }
+    if(btn){ btn.disabled = true; btn.textContent = 'Gerando…'; }
+    toast('Gerando PDF…','ok');
+    var html = '<div style="width:800px;background:'+RDO_SHELL+';color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;padding:18px 16px 24px;">'+
+      rdoCard('<div style="display:flex;align-items:center;justify-content:center;padding:14px 0 6px;"><img src="'+LOGO_DATA+'" style="height:30px;"></div>'+
+        '<div style="text-align:center;font-weight:bold;font-size:14.5px;padding:0 16px 14px;">'+esc(titulo)+'</div>')+
+      corpoHtml+'</div>';
+    var container = document.createElement('div');
+    container.style.cssText = 'position:fixed;left:-10000px;top:0;z-index:-1;';
+    container.setAttribute('data-theme','light');
+    container.innerHTML = html;
+    document.body.appendChild(container);
+    paginateAndSavePdf(container.firstChild, container, arquivo, function(n){ setTimeout(volta, 0); return 'PDF gerado ('+n+' página'+(n>1?'s':'')+').'; });
+    setTimeout(volta, 15000);
+  }
+  // tabela simples em HTML para o PDF: cols = [{t:'Título', w:px|null, al:'left'|'center'|'right'}]
+  function fzPdfTabela(cols, linhas, total){
+    var cel = function(c, v, extra){ return '<div style="'+(c.w ? 'width:'+c.w+'px;flex:none;' : 'flex:1;min-width:0;')+'text-align:'+(c.al||'left')+';padding:0 6px;'+(extra||'')+'">'+v+'</div>'; };
+    var cab = '<div style="display:flex;padding:7px 8px;font-weight:bold;font-size:9.5px;background:#F5C400;color:#1D1F23;border-bottom:1px solid '+RDO_BORDER+';text-transform:uppercase;letter-spacing:.3px;">'+cols.map(function(c){ return cel(c, esc(c.t)); }).join('')+'</div>';
+    var corpo = linhas.map(function(l, i){
+      return '<div data-pdf-row="1" style="display:flex;padding:6px 8px;border-bottom:1px solid '+RDO_LINE_SOFT+';font-size:10.5px;'+(i%2 ? 'background:#FAFAF7;' : '')+'">'+cols.map(function(c, k){ return cel(c, l[k]); }).join('')+'</div>';
+    }).join('');
+    var tot = total ? '<div data-pdf-row="1" style="display:flex;padding:8px;font-weight:bold;font-size:11px;background:'+RDO_HEAD+';border-top:2px solid #1D1F23;">'+cols.map(function(c, k){ return cel(c, total[k]==null ? '' : total[k]); }).join('')+'</div>' : '';
+    return cab+corpo+tot;
+  }
+  function fzPdfNomeArq(base){ return base.replace(/[\\/:*?"<>|]+/g, '-').slice(0, 90)+'.pdf'; }
+  function fzMoedaPdf(v){ v = Number(v)||0; return v ? esc(fmtMoeda(v)) : '—'; }
+  function fzNumPdf(v){ v = Number(v)||0; return v ? String(v) : '—'; }
+
+  // lista de ferramentas (mesmos filtros da tela)
+  function fzCadPdf(btn){
+    var C = state.fz.cad || {}, lista = fzCadLista(C), adm = ehAdmin();
+    if(!lista.length){ toast('Nenhuma ferramenta para exportar com esses filtros.','error'); return; }
+    var obraNome = C.obra ? ((fzObra(C.obra)||{}).nome||'Obra') : 'Todas as obras';
+    var filtros = [obraNome]; if(C.equipe) filtros.push((fzEquipe(C.equipe)||{}).nome||'Equipe'); if(C.estado) filtros.push(FZ_ESTADOS[C.estado]||C.estado); if(C.busca) filtros.push('busca "'+C.busca+'"');
+    var nUn = lista.reduce(function(s,f){ return s+(f.quantidade||0); }, 0), vTot = lista.reduce(function(s,f){ return s+(f.quantidade||0)*(Number(f.valor)||0); }, 0);
+    var obrasN = {}; lista.forEach(function(f){ obrasN[f.obra_id||'-'] = 1; });
+    var tiles = [{ label:'Ferramentas (itens)', value:String(lista.length) }, { label:'Unidades', value:String(nUn) }, adm ? { label:'Valor em patrimônio', value:fmtMoeda(vTot), total:true } : { label:'Obras', value:String(Object.keys(obrasN).length) }];
+    var cols = [{ t:'Ferramenta' }, { t:'Obra / equipe', w:190 }, { t:'Estado', w:80, al:'center' }, { t:'Qtd.', w:44, al:'center' }].concat(adm ? [{ t:'Unitário', w:84, al:'right' }, { t:'Total', w:90, al:'right' }] : []);
+    var linhas = lista.map(function(f){
+      var o = fzObra(f.obra_id), e = fzEquipe(f.equipe_id), v = Number(f.valor)||0;
+      var est = FZ_ESTADOS[f.estado]||f.estado||'', alerta = f.estado==='danificada' || f.estado==='manutencao';
+      var l = ['<b>'+esc(f.nome||'')+'</b><div style="font-size:9.5px;color:#6B6E73;">'+esc([f.codigo, f.categoria].filter(Boolean).join(' · '))+'</div>',
+        esc(o ? o.nome : 'Sem obra')+'<div style="font-size:9.5px;color:#6B6E73;">'+esc(e ? e.nome : 'Sem equipe')+'</div>',
+        alerta ? '<span style="background:#FFF3CC;color:#7A5900;font-weight:bold;padding:2px 6px;border-radius:8px;">'+esc(est)+'</span>' : esc(est),
+        '<b>'+(f.quantidade||0)+'</b>'];
+      if(adm) l.push(esc(fmtMoeda(v)), '<b>'+esc(fmtMoeda(v*(f.quantidade||0)))+'</b>');
+      return l;
+    });
+    var total = ['TOTAL', '', '', String(nUn)].concat(adm ? ['', esc(fmtMoeda(vTot))] : []);
+    var corpo = rdoCard(rdoRow(rdoCell(rdoLabelValue('Filtros', filtros.join(' · ')), 2, 'border-right:1px solid '+RDO_BORDER+';')+rdoCell(rdoLabelValue('Gerado em', new Date().toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo' })+' por '+((state.currentUser||{}).nome||'')), 1)))+
+      rdoCard(rdoCardHead('Resumo')+rdoTileGridHtml(tiles, 3))+
+      rdoCard(rdoCardHead('Ferramentas', lista.length)+fzPdfTabela(cols, linhas, total));
+    fzPdfGerar('Ferramentas — '+obraNome, corpo, fzPdfNomeArq('Ferramentas - '+obraNome+' - '+fmtDate(fzHoje()).replace(/\//g,'-')), btn, fzI('hist')+'Exportar PDF');
+  }
+
+  // relatório do mês em PDF (mesmos dados do Excel)
+  function fzRelatorioPdf(d, btn, rotulo){
+    var fs = d.ferramentas || [], cs = d.conferencias || [], oc = d.ocorrencias || [];
+    var t = fs.reduce(function(a, f){ a.q0 += f.q_inicio||0; a.q1 += f.q_fim||0; a.qa += f.q_atual||0; a.cq += f.compra_q||0; a.pq += f.perda_q||0; a.cv += Number(f.compra_v)||0; a.pv += Number(f.perda_v)||0; a.est += (f.q_fim||0)*(Number(f.valor)||0); return a; }, { q0:0, q1:0, qa:0, cq:0, pq:0, cv:0, pv:0, est:0 });
+    var periodo = fmtDate(d.de)+' a '+fmtDate(d.ate);
+    var tiles = [{ label:'Equipamentos na obra (hoje)', value:String(t.qa) }, { label:'Qtd. no começo do período', value:String(t.q0) }, { label:'Qtd. no fim do período', value:String(t.q1) },
+      { label:'Gasto em compras', value:fmtMoeda(t.cv), total:true }, { label:'Perdas de material', value:fmtMoeda(t.pv), total:true }, { label:'Checklists concluídos', value:String(cs.length) }];
+    var colsF = [{ t:'Ferramenta' }, { t:'Unitário', w:72, al:'right' }, { t:'Início', w:44, al:'center' }, { t:'Compras', w:62, al:'center' }, { t:'Perdas', w:56, al:'center' }, { t:'Fim', w:40, al:'center' }, { t:'Gasto compras', w:82, al:'right' }, { t:'Perdas R$', w:76, al:'right' }];
+    var linF = fs.map(function(f){ return ['<b>'+esc(f.nome||'')+'</b><div style="font-size:9.5px;color:#6B6E73;">'+esc([f.codigo, f.equipe||'Sem equipe'].filter(Boolean).join(' · '))+'</div>',
+      esc(fmtMoeda(f.valor)), fzNumPdf(f.q_inicio), f.compra_q ? '<span style="color:#2E8F4E;font-weight:bold;">'+f.compra_q+'</span>' : '—', f.perda_q ? '<span style="color:#C6433F;font-weight:bold;">'+f.perda_q+'</span>' : '—',
+      '<b>'+fzNumPdf(f.q_fim)+'</b>', fzMoedaPdf(f.compra_v), f.perda_v ? '<span style="color:#C6433F;font-weight:bold;">'+esc(fmtMoeda(f.perda_v))+'</span>' : '—']; });
+    var totF = ['TOTAL', '', String(t.q0), String(t.cq), String(t.pq), String(t.q1), esc(fmtMoeda(t.cv)), esc(fmtMoeda(t.pv))];
+    var colsC = [{ t:'Data', w:70 }, { t:'Tipo', w:72 }, { t:'Equipes' }, { t:'Feito por', w:140 }, { t:'Contado', w:56, al:'center' }, { t:'Faltou', w:50, al:'center' }, { t:'Pessoas', w:54, al:'center' }];
+    var linC = cs.map(function(c){ return [esc(fmtDate(c.data)), c.tipo==='abertura' ? 'Abertura' : 'Fim do dia', esc(c.equipes||''), esc(c.feito_por||''), String(c.contado||0), c.faltou ? '<b style="color:#C6433F;">'+c.faltou+'</b>' : '—', String(c.pessoas||0)]; });
+    var colsO = [{ t:'Data', w:66 }, { t:'Ferramenta' }, { t:'Equipe', w:110 }, { t:'Qtd.', w:36, al:'center' }, { t:'Valor', w:80, al:'right' }, { t:'Situação', w:118, al:'center' }, { t:'Descontado', w:76, al:'right' }];
+    var linO = oc.map(function(o){ var perda = o.status==='desconto_aprovado';
+      return [esc(fmtDate(o.data)), '<b>'+esc(o.ferramenta||'')+'</b>'+(o.pessoas ? '<div style="font-size:9.5px;color:#6B6E73;">'+esc(o.pessoas)+'</div>' : ''), esc(o.equipe||''), String(o.quantidade||0),
+        perda ? '<b style="color:#C6433F;">'+esc(fmtMoeda(o.valor))+'</b>' : esc(fmtMoeda(o.valor)), esc(FZ_OC_SIT[o.status]||o.status), fzMoedaPdf(o.descontado)]; });
+    var corpo = rdoCard(rdoRow(rdoCell(rdoLabelValue('Obra', d.obra||''), 2, 'border-right:1px solid '+RDO_BORDER+';')+rdoCell(rdoLabelValue('Período', periodo), 1, 'border-right:1px solid '+RDO_BORDER+';')+rdoCell(rdoLabelValue('Gerado em', new Date().toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo' })), 1)))+
+      rdoCard(rdoCardHead('Resumo do período')+rdoTileGridHtml(tiles, 3))+
+      rdoCard(rdoCardHead('Ferramentas', fs.length)+(fs.length ? fzPdfTabela(colsF, linF, totF) : rdoEmptyMsg()))+
+      rdoCard(rdoCardHead('Checklists concluídos', cs.length)+(cs.length ? fzPdfTabela(colsC, linC) : rdoEmptyMsg()))+
+      rdoCard(rdoCardHead('Perdas e divergências', oc.length)+(oc.length ? fzPdfTabela(colsO, linO) : rdoEmptyMsg()))+
+      '<div style="font-size:9.5px;color:#6B6E73;padding:0 4px;">Início = o que estava na obra no começo do primeiro dia. Fim = o que estava no fim do último dia. Compras = ferramentas cadastradas ou acrescentadas na obra no período. Perdas = faltas com perda aprovada pelos administradores.</div>';
+    fzPdfGerar('Relatório de ferramentas — '+(d.obra||''), corpo, fzPdfNomeArq('Ferramentas - '+(d.obra||'Obra')+' - '+periodo.replace(/\//g,'-')), btn, rotulo);
+  }
+
   // ---------- cadastro patrimonial (gerente) ----------
   function fzCadastroRender(corpo){
     var F = state.fz, C = F.cad || (F.cad = { obra:'', equipe:'', busca:'', estado:'' });
@@ -17121,7 +17218,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       '<label class="fz-busca">'+fzI('busca')+'<input type="search" id="fzCadBusca" placeholder="Buscar por nome, código ou categoria" value="'+esc(C.busca)+'" aria-label="Buscar ferramenta"></label>'+
       '<label class="fz-sel">'+fzI('pessoas')+'<select id="fzCadEquipe" aria-label="Equipe"><option value="">Todas as equipes</option>'+(state.equipes||[]).filter(function(e){ return !C.obra || e.obraId===C.obra; }).map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===C.equipe?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select></label>'+
       '<label class="fz-sel">'+fzI('filtro')+'<select id="fzCadEstado" aria-label="Estado"><option value="">Todos os estados</option>'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===C.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select></label>'+
-      '<div class="fz-cad-acoes"><button type="button" class="btn ghost" id="fzCadExcel">'+fzI('lista')+'Exportar Excel</button>'+
+      '<div class="fz-cad-acoes"><button type="button" class="btn ghost" id="fzCadExcel">'+fzI('lista')+'Exportar Excel</button><button type="button" class="btn ghost" id="fzCadPdf">'+fzI('hist')+'Exportar PDF</button>'+
         (ehAdmin() ? '<button type="button" class="btn ghost" id="fzCadRel">'+fzI('hoje')+'Relatório do mês</button>' : '')+
         '<button type="button" class="btn primary" id="fzCadNova">'+fzI('mais')+'Cadastrar ferramenta</button></div></section>'+
       '<section class="fz-kpis fz-kpis-cad">'+
@@ -17144,6 +17241,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var at = function(k, id, ev){ var el = corpo.querySelector('#'+id); if(el) el.addEventListener(ev||'change', function(){ C[k] = el.value; if(k==='obra') C.equipe = ''; if(k==='busca'){ clearTimeout(C._t); C._t = setTimeout(function(){ renderFerramentas(); var b = document.getElementById('fzCadBusca'); if(b){ b.focus(); b.setSelectionRange(b.value.length, b.value.length); } }, 250); } else renderFerramentas(); }); };
     at('busca','fzCadBusca','input'); at('obra','fzCadObra'); at('equipe','fzCadEquipe'); at('estado','fzCadEstado');
     var bxl = corpo.querySelector('#fzCadExcel'); if(bxl) bxl.addEventListener('click', function(){ fzCadExportar(bxl); });
+    var bpd = corpo.querySelector('#fzCadPdf'); if(bpd) bpd.addEventListener('click', function(){ fzCadPdf(bpd); });
     var brl = corpo.querySelector('#fzCadRel'); if(brl) brl.addEventListener('click', function(){ fzRelatorioAbrir(C.obra); });
     corpo.querySelector('#fzCadNova').addEventListener('click', function(){ F.ferrEdit = { nome:'', codigo:'', categoria:'', quantidade:1, valor:'', estado:'bom', obra_id:C.obra||'', equipe_id:C.equipe||'', guarda_colaborador_id:'', data_entrega:fzHoje(), ativo:true }; renderFerramentas(); });
     corpo.querySelectorAll('[data-fzfedit]').forEach(function(b){ b.addEventListener('click', function(){ var f = F.ferramentas.find(function(x){ return x.id===b.getAttribute('data-fzfedit'); }); F.ferrEdit = Object.assign({}, f, ehAdmin() ? { valor:Number(f.valor||0).toLocaleString('pt-BR',{minimumFractionDigits:2}) } : {}); renderFerramentas(); }); });
