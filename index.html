@@ -1110,6 +1110,16 @@
     .fz-oc .fz-team-top{flex-wrap:wrap;}
     #app #view-ferramentas .fz-oc .fz-team-acoes .btn.fz-oc-ap{margin-left:0;flex:1 1 100%;}
   }
+
+  /* v114: quebrou x sumiu */
+  .fz-cont-aviso{flex-wrap:wrap;}
+  .fz-cont-falta-txt{display:inline-flex;align-items:center;gap:6px;}
+  .fz-qb{display:inline-flex;align-items:center;gap:6px;margin-left:auto;color:var(--ink);font-weight:600;}
+  .fz-qb>span{font-size:12.5px;color:var(--ink-soft);}
+  .fz-qb button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font:700 17px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;}
+  .fz-qb b{min-width:22px;text-align:center;font:800 19px/1 var(--fz-num);font-variant-numeric:tabular-nums;}
+  .fz-oc-motivo{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;background:var(--fz-verm-bg);color:var(--fz-verm);}
+  .fz-oc-motivo.qb{background:var(--fz-amb-bg);color:var(--fz-amb);}
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -16019,7 +16029,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         var s = (usarLocal ? locId[b.ferramenta_id] : null) || porId[b.ferramenta_id] || null;
         var c = (s && s.contado!=null && s.contado!=='') ? Math.max(0, parseInt(s.contado, 10)||0) : null;
         var prev = b.prevista||0;
-        return { ferramenta_id:b.ferramenta_id, nome:b.nome, codigo:b.codigo, valor:Number(b.valor)||0, prevista:prev, contado: prev ? c : 0 };
+        return { ferramenta_id:b.ferramenta_id, nome:b.nome, codigo:b.codigo, valor:Number(b.valor)||0, prevista:prev, contado: prev ? c : 0, quebrada: Math.max(0, parseInt(s && s.quebrada, 10)||0) };
       });
       state.fz.conf = { checklist_id:ckId, data:data, tipo:tipo, info:info, itens:itens,
         justificativa: (usarLocal ? local.justificativa : srv.justificativa) || '',
@@ -16039,8 +16049,8 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var falta = 0, valor = 0, feitos = 0, lista = [];
     C.itens.forEach(function(i){
       if(i.contado!=null) feitos++;
-      var f = i.contado==null ? 0 : Math.max(0, i.prevista - i.contado);
-      if(f){ falta += f; valor += f*i.valor; lista.push(f+'× '+i.nome); }
+      var f = i.contado==null ? 0 : Math.max(0, i.prevista - i.contado), q = Math.min(f, i.quebrada||0);
+      if(f){ falta += f; valor += f*i.valor; if(f-q) lista.push('sumiu '+(f-q)+'× '+i.nome); if(q) lista.push('quebrou '+q+'× '+i.nome); }
     });
     return { total:C.itens.length, feitos:feitos, falta:falta, valor:Math.round(valor*100)/100, lista:lista };
   }
@@ -16054,7 +16064,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       '<div class="fz-tela-topo"><div><div class="fz-kicker">'+fzI(enc ? 'lua' : 'sol')+(enc ? 'Fim do dia' : 'Abertura do dia')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+'</h2>'+
         '<div class="fz-conf-meta"><span>'+fzI('pino')+esc(I.obra)+'</span><span>'+fzI('hoje')+esc(fmtDate(C.data))+' · <b id="fzRelogio">'+esc(fzRelogioTxt())+'</b></span><span>'+fzI('pessoas')+pres+' de '+membros.length+' com ponto hoje</span></div></div>'+
         '<button type="button" class="btn ghost sm" id="fzConfFechar">'+fzI('x')+'Fechar</button></div>'+
-      '<p class="fz-msg">'+(enc ? 'Conte as ferramentas e digite quantas estão com a equipe agora. Tem que bater com a contagem da manhã.' : 'Conte as ferramentas e digite quantas estão com a equipe agora.')+'</p>';
+      '<p class="fz-msg">'+(enc ? 'Digite quantas ferramentas estão com a equipe e funcionando. Tem que bater com a contagem da manhã. Se faltar, diga quantas quebraram.' : 'Digite quantas ferramentas estão com a equipe e funcionando.')+'</p>';
     if(!C.itens.length) html += '<p class="hint">'+(enc ? 'Nenhuma ferramenta foi contada na abertura.' : 'Esta equipe ainda não tem ferramentas cadastradas. Peça ao gerente para cadastrar na aba Ferramentas.')+'</p>';
     html += '<div class="fz-cont-lista">'+C.itens.map(function(it, k){
       return '<div class="fz-cont" data-fzrow="'+k+'">'+
@@ -16085,7 +16095,10 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       var row = document.querySelector('[data-fzrow="'+k+'"]'), av = document.querySelector('[data-fzaviso="'+k+'"]'); if(!row) return;
       var st = it.contado==null ? '' : (it.contado < it.prevista ? 'falta' : (it.contado > it.prevista ? 'sobra' : 'ok'));
       row.className = 'fz-cont'+(st ? ' fz-cont-'+st : '');
-      av.innerHTML = st==='falta' ? fzI('alerta')+'Falta'+(it.prevista-it.contado>1?'m':'')+' '+(it.prevista-it.contado)+' · '+esc(fmtMoeda((it.prevista-it.contado)*it.valor)) : (st==='sobra' ? 'Tem '+(it.contado-it.prevista)+' a mais que o esperado' : (st==='ok' ? fzI('check')+'Confere' : ''));
+      var fal = st==='falta' ? it.prevista-it.contado : 0; if((it.quebrada||0) > fal) it.quebrada = fal;
+      av.innerHTML = st==='falta' ? '<span class="fz-cont-falta-txt">'+fzI('alerta')+'Falta'+(fal>1?'m':'')+' '+fal+' · '+esc(fmtMoeda(fal*it.valor))+'</span>'+
+          '<span class="fz-qb"><span>Quantas quebraram?</span><button type="button" data-fzqb="'+k+'|-1" aria-label="Menos quebradas">−</button><b>'+(it.quebrada||0)+'</b><button type="button" data-fzqb="'+k+'|1" aria-label="Mais quebradas">+</button></span>'
+        : (st==='sobra' ? 'Tem '+(it.contado-it.prevista)+' a mais que o esperado' : (st==='ok' ? fzI('check')+'Confere' : ''));
     });
     var r = fzConfResumo(C), t = document.getElementById('fzResumoTxt'), b = document.getElementById('fzConcluir');
     if(t){ t.className = r.falta ? 'fz-neg' : (r.feitos===r.total ? 'fz-ok' : ''); t.textContent = r.feitos<r.total ? 'Faltam '+(r.total-r.feitos)+' de '+r.total+' para contar' : (r.falta ? 'Divergência: '+r.lista.join(', ')+' — '+fmtMoeda(r.valor)+'. Os administradores serão avisados.' : 'Tudo confere.'); }
@@ -16096,14 +16109,14 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzConfMudou(rerender){
     var C = state.fz.conf; if(!C) return;
     C.sujo = true;
-    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado }; }),
+    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado, quebrada:i.quebrada||0 }; }),
       justificativa:C.justificativa, fotos:(C.fotos||[]).map(function(f){ return f.path ? { path:f.path } : { dataUrl:f.dataUrl }; }), info:C.info, salvoEm:Date.now() });
     C.salvoTxt = 'Guardado neste aparelho às '+fzRelogioTxt()+'.';
     var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt;
     clearTimeout(C._t); C._t = setTimeout(fzConfSalvarRascunho, 3000);
     if(rerender) fzConfRender(); else fzConfAtualizar();
   }
-  function fzConfPayload(C){ return C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado }; }); }
+  function fzConfPayload(C){ return C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado, quebrada:i.quebrada||0 }; }); }
   function fzConfSalvarRascunho(){
     var C = state.fz.conf; if(!C || !C.sujo || C.salvando || !navigator.onLine) return;
     var fotos = (C.fotos||[]).filter(function(f){ return f.path; }).map(function(f){ return f.path; });
@@ -16126,6 +16139,9 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       fzConfMudou(false);
     }); }); };
     passo('data-fzmais', 1); passo('data-fzmenos', -1);
+    w.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-fzqb]'); if(!b) return;
+      var p = b.getAttribute('data-fzqb').split('|'), it = C.itens[+p[0]], fal = it.contado==null ? 0 : Math.max(0, it.prevista - it.contado);
+      it.quebrada = Math.max(0, Math.min(fal, (it.quebrada||0) + (+p[1]))); fzConfMudou(false); });
     var j = w.querySelector('#fzJust'); j.addEventListener('input', function(){ C.justificativa = j.value; fzConfMudou(false); });
     w.querySelectorAll('[data-fzfotodel]').forEach(function(b){ b.addEventListener('click', function(){ C.fotos.splice(+b.getAttribute('data-fzfotodel'), 1); fzConfMudou(true); }); });
     w.querySelector('#fzFotoInp').addEventListener('change', function(e){
@@ -16238,7 +16254,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var r = aberta ? F.rat[o.id] : (o.rateio||[]);
     var cor = aberta ? 'vermelho' : (o.status==='desconto_aprovado' ? 'amarelo' : 'verde');
     var h = '<article class="fz-team fz-oc fz-s-'+cor+'">'+
-      '<header class="fz-team-top"><span class="fz-oc-ic">'+fzI('alerta')+'</span><div class="fz-team-nome"><b>'+o.quantidade+'× '+esc(o.ferramenta_nome||'Ferramenta')+(o.codigo ? ' <code class="fz-oc-cod">'+esc(o.codigo)+'</code>' : '')+'</b>'+
+      '<header class="fz-team-top"><span class="fz-oc-ic">'+fzI('alerta')+'</span><div class="fz-team-nome"><b>'+o.quantidade+'× '+esc(o.ferramenta_nome||'Ferramenta')+(o.codigo ? ' <code class="fz-oc-cod">'+esc(o.codigo)+'</code>' : '')+' <span class="fz-oc-motivo'+(o.tipo==='dano'?' qb':'')+'">'+(o.tipo==='dano' ? 'Quebrou' : 'Sumiu')+'</span></b>'+
         '<span class="fz-meta"><span>'+fzI('pessoas')+esc(o.equipe_nome||'')+'</span><i></i><span>'+fzI('pino')+esc(o.obra_nome||'')+'</span></span></div>'+
         '<div class="fz-oc-valor"><b>'+esc(fmtMoeda(o.valor_estimado))+'</b><small>'+o.quantidade+' × '+esc(fmtMoeda(o.valor_unit))+'</small></div></header>'+
       '<div class="fz-oc-info"><span class="fz-status fz-'+(aberta ? 'vermelho' : (o.status==='desconto_aprovado' ? 'amarelo' : 'verde'))+'"><i></i>'+esc(FZ_OC_TXT[o.status]||o.status)+'</span>'+
