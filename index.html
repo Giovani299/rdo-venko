@@ -15821,6 +15821,13 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',
     sair:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>'
   };
+  // campos de valor (R$) e quantidade: só números. O valor é digitado como no caixa: 5 → 0,05 · 5000 → 50,00
+  function fzMoedaTxt(v){ if(v==null || v==='') return ''; var n = typeof v==='number' ? v : plNumero(v); return n==null ? '' : n.toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+  document.addEventListener('input', function(e){
+    var i = e.target; if(!i || !i.hasAttribute) return;
+    if(i.hasAttribute('data-fzmoeda')){ var d = String(i.value).replace(/\D/g, '').replace(/^0+/, '').slice(0, 11); i.value = d ? (parseInt(d, 10)/100).toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 }) : ''; }
+    else if(i.hasAttribute('data-fzint')){ var s = String(i.value).replace(/\D/g, ''); if(s!==i.value) i.value = s; }
+  }, true);
   function fzI(n, cls){ return '<svg class="fz-ico'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(FZ_ICO[n]||'')+'</svg>'; }
   state.fz = { aba:'hoje', ferramentas:[], checklists:[], confs:[], especiais:[], pend:null, carregou:false, carregando:false, filtroObra:'', busca:'',
     edit:null, conf:null, ultimaVerif:0 };
@@ -16385,7 +16392,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       html += '<div class="fz-eqbox"><h4>'+esc(eq.nome)+'</h4>'+
         '<div class="fz-passo"><span class="fz-num">3</span><div style="flex:1;"><b>Ferramentas da equipe</b><p class="hint" style="margin:2px 0 6px;">Marque as ferramentas que ficam com esta equipe (só aparecem as sem equipe desta obra ou já da equipe).</p>'+
           (disp.length ? '<div class="fz-ferr-sel">'+disp.map(function(f){ return '<label class="fz-chk'+(g.ferr[f.id]?' on':'')+'"><input type="checkbox" data-fzckf="'+esc(eqId)+'|'+esc(f.id)+'"'+(g.ferr[f.id]?' checked':'')+'> '+esc(f.nome)+(f.codigo?' <small>'+esc(f.codigo)+'</small>':'')+' <small>×'+f.quantidade+'</small></label>'; }).join('')+'</div>' : '<p class="hint">Nenhuma ferramenta disponível. Cadastre abaixo.</p>')+
-          g.novas.map(function(n, k){ return '<div class="fz-nova"><input type="text" placeholder="Nome" value="'+esc(n.nome)+'" data-fznova="'+esc(eqId)+'|'+k+'|nome"><input type="text" placeholder="Código" value="'+esc(n.codigo)+'" data-fznova="'+esc(eqId)+'|'+k+'|codigo"><input type="number" min="1" placeholder="Qtd." value="'+esc(n.quantidade)+'" data-fznova="'+esc(eqId)+'|'+k+'|quantidade"><input type="text" inputmode="decimal" placeholder="Valor R$" value="'+esc(n.valor)+'" data-fznova="'+esc(eqId)+'|'+k+'|valor"><button type="button" class="btn ghost sm" data-fznovadel="'+esc(eqId)+'|'+k+'">×</button></div>'; }).join('')+
+          g.novas.map(function(n, k){ return '<div class="fz-nova"><input type="text" placeholder="Nome" value="'+esc(n.nome)+'" data-fznova="'+esc(eqId)+'|'+k+'|nome"><input type="text" placeholder="Código" value="'+esc(n.codigo)+'" data-fznova="'+esc(eqId)+'|'+k+'|codigo"><input type="text" inputmode="numeric" data-fzint maxlength="5" placeholder="Qtd." value="'+esc(n.quantidade)+'" data-fznova="'+esc(eqId)+'|'+k+'|quantidade"><input type="text" inputmode="numeric" data-fzmoeda placeholder="Valor R$ 0,00" value="'+esc(n.valor)+'" data-fznova="'+esc(eqId)+'|'+k+'|valor"><button type="button" class="btn ghost sm" data-fznovadel="'+esc(eqId)+'|'+k+'">×</button></div>'; }).join('')+
           '<button type="button" class="btn ghost sm" data-fznovaadd="'+esc(eqId)+'">＋ Cadastrar ferramenta nova para esta equipe</button></div></div>'+
         '<div class="fz-passo"><span class="fz-num">4</span><div class="fz-grid2" style="flex:1;"><div class="field" style="margin:0;"><label>Responsável pela conferência</label><select data-fzckresp="'+esc(eqId)+'"><option value="">Selecione…</option>'+(state.profiles||[]).map(function(p){ return '<option value="'+esc(p.id)+'"'+(p.id===g.responsavel?' selected':'')+'>'+esc(p.nome)+(p.cargo?' — '+esc(p.cargo):'')+'</option>'; }).join('')+'</select></div>'+
           '<div class="field" style="margin:0;"><label>Encerramento liberado a partir de</label><input type="time" data-fzckhora="'+esc(eqId)+'" value="'+esc(g.hora)+'"></div>'+
@@ -16494,8 +16501,8 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         campo('Nome da ferramenta', '<input type="text" data-ff="nome" maxlength="80" value="'+esc(f.nome)+'">')+
         campo('Código patrimonial', '<input type="text" data-ff="codigo" maxlength="40" value="'+esc(f.codigo||'')+'" placeholder="Ex.: VK-0001">')+
         campo('Categoria', '<input type="text" data-ff="categoria" maxlength="40" value="'+esc(f.categoria||'')+'" list="fzCats" placeholder="Ex.: Manual, Elétrica">')+
-        campo('Quantidade', '<input type="number" min="0" data-ff="quantidade" value="'+esc(f.quantidade)+'"'+(f.id?' disabled title="Para mudar a quantidade, use Transferir ou cadastre outra"':'')+'>')+
-        campo('Valor unitário (R$)', '<input type="text" inputmode="decimal" data-ff="valor" value="'+esc(f.valor)+'">')+
+        campo('Quantidade', '<input type="text" inputmode="numeric" data-fzint maxlength="5" data-ff="quantidade" value="'+esc(f.quantidade)+'"'+(f.id?' disabled title="Para mudar a quantidade, use Transferir ou cadastre outra"':'')+'>')+
+        campo('Valor unitário (R$)', '<input type="text" inputmode="numeric" data-fzmoeda placeholder="0,00" data-ff="valor" value="'+esc(fzMoedaTxt(f.valor))+'">')+
         campo('Estado de conservação', '<select data-ff="estado">'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===f.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select>')+
         campo('Obra vinculada', '<select data-ff="obra_id"'+(f.id?' disabled title="Para mudar de obra, use Transferir"':'')+'><option value="">Sem obra</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===f.obra_id?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select>')+
         campo('Equipe responsável', '<select data-ff="equipe_id"'+(f.id?' disabled title="Para mudar de equipe, use Transferir"':'')+'><option value="">Sem equipe</option>'+eqs.map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===f.equipe_id?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select>')+
