@@ -1033,6 +1033,83 @@
     html .fz-tela .btn.fz-concluir{width:100%;}
     .fz-kpis-cad .fz-kpi .fz-kpi-l{padding-left:0;margin-top:2px;}
   }
+
+  /* v113: contagem numérica e divergências */
+  .fz-kicker{display:inline-flex;align-items:center;gap:6px;}
+  .fz-kicker .fz-ico{width:14px;height:14px;}
+  .fz-conf-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--steel,var(--muted));}
+  .fz-conf-meta span{display:inline-flex;align-items:center;gap:5px;}
+  .fz-conf-meta .fz-ico{width:14px;height:14px;}
+  .fz-cont-lista{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);}
+  .fz-cont{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"nome prev inp" "aviso aviso aviso";align-items:center;gap:4px 14px;padding:12px 14px;border-left:4px solid transparent;transition:background .2s ease,border-color .2s ease;}
+  .fz-cont+.fz-cont{border-top:1px solid var(--line-soft,var(--line));}
+  .fz-cont-nome{grid-area:nome;display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .fz-cont-nome b{font-size:15px;letter-spacing:-.01em;overflow-wrap:anywhere;}
+  .fz-cont-nome small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--steel,var(--muted));}
+  .fz-cont-nome code{font:600 10.5px/1 var(--fz-mono);padding:3px 5px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);}
+  .fz-cont-prev{grid-area:prev;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:54px;}
+  .fz-cont-prev span{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--steel,var(--muted));}
+  .fz-cont-prev b{font:800 24px/1 var(--fz-num);color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .fz-cont-inp{grid-area:inp;display:flex;align-items:center;gap:4px;padding:3px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  .fz-cont-inp button{width:40px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font:700 20px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;}
+  .fz-cont-inp button:hover{border-color:color-mix(in srgb, var(--c-planta,#2B59FF) 45%, var(--line));}
+  .fz-tela .fz-cont-inp input{width:64px;height:44px;padding:0;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);text-align:center;font:800 24px/1 var(--fz-num);color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield;}
+  .fz-tela .fz-cont-inp input::-webkit-outer-spin-button,.fz-tela .fz-cont-inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .fz-tela .fz-cont-inp input:focus{outline:none;border-color:var(--c-planta,#2B59FF);box-shadow:0 0 0 4px rgba(43,89,255,.18);}
+  .fz-tela .fz-cont-inp input::placeholder{color:var(--steel,var(--muted));opacity:.6;}
+  .fz-cont-aviso{grid-area:aviso;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;min-height:0;}
+  .fz-cont-aviso:empty{display:none;}
+  .fz-cont-aviso .fz-ico{width:14px;height:14px;}
+  .fz-cont.fz-cont-ok{border-left-color:var(--fz-verde);background:color-mix(in srgb, var(--fz-verde) 5%, var(--surface));}
+  .fz-cont.fz-cont-ok .fz-cont-aviso{color:var(--fz-verde);}
+  .fz-cont.fz-cont-ok input{border-color:color-mix(in srgb, var(--fz-verde) 55%, var(--line)) !important;}
+  .fz-cont.fz-cont-falta{border-left-color:var(--fz-verm);background:color-mix(in srgb, var(--fz-verm) 6%, var(--surface));}
+  .fz-cont.fz-cont-falta .fz-cont-aviso{color:var(--fz-verm);}
+  .fz-cont.fz-cont-falta input{border-color:var(--fz-verm) !important;color:var(--fz-verm) !important;}
+  .fz-cont.fz-cont-sobra{border-left-color:var(--fz-azul);}
+  .fz-cont.fz-cont-sobra .fz-cont-aviso{color:var(--fz-azul);}
+  .fz-rod-info{display:flex;flex-direction:column;gap:2px;flex:1;min-width:200px;font-size:13px;}
+  .fz-rod-info b{font-weight:650;}
+  .fz-rod-info b.fz-ok{color:var(--fz-verde);}
+  .fz-div-banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;border-radius:16px;cursor:pointer;font:inherit;color:var(--ink);
+    border:1px solid color-mix(in srgb, var(--fz-verm) 35%, var(--line));background:linear-gradient(90deg, color-mix(in srgb, var(--fz-verm) 9%, transparent), transparent 70%), var(--fz-card);box-shadow:var(--fz-sombra);transition:transform .15s ease, box-shadow .2s ease;}
+  .fz-div-banner:hover{transform:translateY(-1px);box-shadow:var(--fz-sombra-hover);}
+  .fz-div-banner>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;}
+  .fz-div-banner small{font-size:12.5px;color:var(--steel,var(--muted));}
+  .fz-div-banner>.fz-ico{width:20px;height:20px;color:var(--fz-verm);}
+  .fz-oc-ic{flex:none;width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:var(--g-coral,var(--fz-verm));color:#fff;box-shadow:0 10px 20px -12px rgba(255,61,103,.95);}
+  .fz-oc.fz-s-verde .fz-oc-ic{background:var(--g-verde,var(--fz-verde));box-shadow:none;}
+  .fz-oc.fz-s-amarelo .fz-oc-ic{background:linear-gradient(135deg,#FFD84D,#FFB300);color:#2A1C00;box-shadow:none;}
+  .fz-oc-ic .fz-ico{width:21px;height:21px;}
+  .fz-oc-cod{font:600 10.5px/1 var(--fz-mono);padding:3px 5px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);vertical-align:middle;}
+  .fz-oc-valor{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+  .fz-oc-valor b{font:800 26px/1 var(--fz-num);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .fz-oc-valor small{font-size:11.5px;color:var(--steel,var(--muted));white-space:nowrap;}
+  .fz-oc-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--ink-soft);}
+  .fz-oc-info>span:not(.fz-status){display:inline-flex;align-items:center;gap:5px;}
+  .fz-oc-info .fz-ico{width:14px;height:14px;color:var(--steel,var(--muted));}
+  .fz-oc-obs{margin:0;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:13px;color:var(--ink-soft);font-style:italic;}
+  .fz-oc-fotos{display:flex;gap:6px;flex-wrap:wrap;}
+  .fz-oc-fotos img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);}
+  .fz-rat{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  html[data-theme="dark"] .fz-rat{background:rgba(120,150,255,.05);}
+  .fz-rat-l{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;cursor:pointer;opacity:.6;transition:opacity .2s ease,border-color .2s ease;}
+  .fz-rat-l.on{opacity:1;border-color:color-mix(in srgb, var(--fz-amb-forte) 45%, var(--line));}
+  .fz-rat-l input{width:18px;height:18px;margin:0;accent-color:#E0A800;}
+  .fz-rat-nome{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere;}
+  .fz-rat-tag{font-size:11px;font-weight:650;padding:3px 8px;border-radius:999px;background:var(--fz-cinza-bg);color:var(--fz-cinza);white-space:nowrap;}
+  .fz-rat-tag.pres{background:var(--fz-verde-bg);color:var(--fz-verde);}
+  .fz-rat-l b{min-width:84px;text-align:right;font-variant-numeric:tabular-nums;}
+  .fz-oc-dec{margin:0;font-size:12px;color:var(--steel,var(--muted));}
+  #app #view-ferramentas .fz-oc .fz-team-acoes .btn.fz-oc-ap{margin-left:auto;flex:0 0 auto;}
+  @media (max-width:700px){
+    .fz-cont{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nome prev" "inp inp" "aviso aviso";}
+    .fz-cont-inp{justify-content:space-between;}
+    .fz-cont-inp button{width:56px;}
+    .fz-tela .fz-cont-inp input{flex:1;}
+    .fz-oc .fz-team-top{flex-wrap:wrap;}
+    #app #view-ferramentas .fz-oc .fz-team-acoes .btn.fz-oc-ap{margin-left:0;flex:1 1 100%;}
+  }
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -15756,18 +15833,25 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     if(!supabaseClient || state.fz.carregando) return Promise.resolve();
     var F = state.fz; F.carregando = true;
     var hoje = fzHoje(), de = new Date(hoje+'T12:00:00'); de.setDate(de.getDate()-6); var deIso = de.toISOString().slice(0,10);
+    var d60 = new Date(hoje+'T12:00:00'); d60.setDate(d60.getDate()-60); var de60 = d60.toISOString().slice(0,10);
     return Promise.all([
       Promise.resolve(supabaseClient.from('ferramentas').select('*').order('nome')),
       Promise.resolve(supabaseClient.from('ferr_checklists').select('*').eq('ativo', true)),
       Promise.resolve(supabaseClient.from('ferr_conferencias').select('id,checklist_id,data,tipo,status,itens,concluido_em,feito_por_nome,antecipado').gte('data', deIso)),
       Promise.resolve(supabaseClient.from('ferr_dias_especiais').select('*').gte('data', deIso)),
-      Promise.resolve(supabaseClient.rpc('vk_ferr_pendencias', { p_todos: true }))
+      Promise.resolve(supabaseClient.rpc('vk_ferr_pendencias', { p_todos: true })),
+      (fzGerente() || ehAdmin()) ? Promise.resolve(supabaseClient.from('ferr_ocorrencias').select('*').gte('data', de60).order('data', { ascending:false }).limit(300)) : Promise.resolve({ data:[] })
     ]).then(function(r){
       F.carregando = false;
       var e = r.map(function(x){ return x && x.error; }).filter(Boolean)[0];
       if(e){ toast('Não foi possível carregar as ferramentas: '+fzErro({ error:e }), 'error'); return; }
       F.ferramentas = r[0].data||[]; F.checklists = r[1].data||[]; F.confs = r[2].data||[]; F.especiais = r[3].data||[];
       F.pendTodos = r[4].data || { itens:[] }; F.carregou = true;
+      F.ocorr = (r[5] && !r[5].error && r[5].data) || [];
+      // a divisão sugerida é refeita pelo ponto de agora (quem bateu ponto depois da contagem também entra)
+      F.rat = F.rat || {};
+      var abertas = F.ocorr.filter(function(o){ return fzOcAberta(o) && !F.rat[o.id] && o.equipe_id; });
+      if(abertas.length) Promise.all(abertas.map(function(o){ return Promise.resolve(supabaseClient.rpc('vk_ferr_rateio', { p_equipe:o.equipe_id, p_data:o.data, p_total:o.valor_estimado })).then(function(x){ if(x && !x.error && Array.isArray(x.data) && x.data.length) o.rateio = x.data; }, function(){}); })).then(function(){ if(state.view==='ferramentas' && F.aba==='divergencias') renderFerramentas(); });
       ferrAtualizarAba();
     }, function(){ F.carregando = false; });
   }
@@ -15800,17 +15884,18 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var F = state.fz, ger = fzGerente(), u = state.currentUser || {}, hoje = fzHoje();
     if(!ger && F.aba!=='hoje') F.aba = 'hoje';
     var nPend = F.carregou ? F.checklists.filter(function(c){ return (ger || c.responsavel_id===u.id) && fzSituacaoDia(c, hoje).cor==='amarelo'; }).length : 0;
-    var abas = [['hoje','Hoje','hoje', nPend]].concat(ger ? [['checklists','Checklists das equipes','lista', F.checklists.length],['cadastro','Ferramentas','chave', F.ferramentas.length]] : []);
+    var nDivAb = (F.ocorr||[]).filter(fzOcAberta).length;
+    var abas = [['hoje','Hoje','hoje', nPend]].concat(ger ? [['divergencias','Divergências','alerta', nDivAb],['checklists','Checklists das equipes','lista', F.checklists.length],['cadastro','Ferramentas','chave', F.ferramentas.length]] : []);
     root.innerHTML = '<div class="page-head fz-head"><div><span class="fz-eyebrow">'+fzI('escudo')+'Controle patrimonial</span><h1>Ferramentas</h1><p>Conferência diária das ferramentas de cada equipe, na abertura e no encerramento, com divergências e ocorrências registradas.</p></div></div>'+
       '<nav class="fz-tabs" role="tablist" aria-label="Seções de ferramentas">'+abas.map(function(a){
         var on = F.aba===a[0];
-        return '<button type="button" role="tab" data-fzaba="'+a[0]+'" aria-selected="'+(on?'true':'false')+'"'+(on?' class="ativo"':'')+'>'+fzI(a[2])+'<span>'+a[1]+'</span>'+(a[3] ? '<em class="fz-badge'+(a[0]==='hoje'?' fz-badge-alerta':'')+'">'+a[3]+'</em>' : '')+'</button>';
+        return '<button type="button" role="tab" data-fzaba="'+a[0]+'" aria-selected="'+(on?'true':'false')+'"'+(on?' class="ativo"':'')+'>'+fzI(a[2])+'<span>'+a[1]+'</span>'+(a[3] ? '<em class="fz-badge'+((a[0]==='hoje'||a[0]==='divergencias')?' fz-badge-alerta':'')+'">'+a[3]+'</em>' : '')+'</button>';
       }).join('')+'</nav>'+
       '<div id="fzCorpo" class="fz-corpo"></div>';
     root.querySelectorAll('[data-fzaba]').forEach(function(b){ b.addEventListener('click', function(){ F.aba = b.getAttribute('data-fzaba'); renderFerramentas(); }); });
     var corpo = document.getElementById('fzCorpo');
     if(!F.carregou){ corpo.innerHTML = '<div class="fz-carregando"><i></i><i></i><i></i></div>'; return; }
-    if(F.aba==='checklists') fzChecklistsRender(corpo); else if(F.aba==='cadastro') fzCadastroRender(corpo); else fzHojeRender(corpo);
+    if(F.aba==='checklists') fzChecklistsRender(corpo); else if(F.aba==='cadastro') fzCadastroRender(corpo); else if(F.aba==='divergencias') fzDivRender(corpo); else fzHojeRender(corpo);
   }
   function fzMono(nome){
     var m = String(nome||'').match(/\d+/); if(m) return m[0].length<2 ? '0'+m[0] : m[0].slice(0,3);
@@ -15819,7 +15904,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzVazio(ic, tit, txt, botao){
     return '<div class="fz-vazio"><span class="fz-vazio-ic">'+fzI(ic)+'</span><b>'+tit+'</b><p>'+txt+'</p>'+(botao||'')+'</div>';
   }
-  function fzSecao(nome, extra){ return '<div class="fz-sec">'+fzI('pino')+'<h3>'+esc(nome)+'</h3>'+(extra ? '<span>'+extra+'</span>' : '')+'</div>'; }
+  function fzSecao(nome, extra, ic){ return '<div class="fz-sec">'+fzI(ic||'pino')+'<h3>'+esc(nome)+'</h3>'+(extra ? '<span>'+extra+'</span>' : '')+'</div>'; }
 
   // ----- Hoje -----
   function fzHojeRender(corpo){
@@ -15845,6 +15930,8 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         '<div class="fz-kpi"><span class="fz-kpi-ic violeta">'+fzI('lua')+'</span><b>'+nEn+'<small>/'+ativos.length+'</small></b><span class="fz-kpi-l">Encerramentos feitos</span><i class="fz-kpi-bar"><i style="width:'+pct(nEn, ativos.length)+'%"></i></i></div>'+
         '<div class="fz-kpi'+(nDiv?' fz-kpi-alerta':'')+'"><span class="fz-kpi-ic coral">'+fzI('alerta')+'</span><b>'+nDiv+'</b><span class="fz-kpi-l">Com divergência</span></div>'+
       '</div></section>';
+    var ocAb = ger ? (F.ocorr||[]).filter(fzOcAberta) : [];
+    if(ocAb.length) html += '<button type="button" class="fz-div-banner" data-fzir="divergencias"><span class="fz-aviso-ic">'+fzI('alerta')+'</span><span><b>'+ocAb.length+' divergência'+(ocAb.length>1?'s':'')+' aguardando decisão</b><small>'+esc(fmtMoeda(ocAb.reduce(function(s,o){ return s+(Number(o.valor_estimado)||0); },0)))+' em ferramentas que faltaram</small></span>'+fzI('seta')+'</button>';
     var atrasos = pend.filter(function(p){ return p.data!==hoje && (p.situacao==='atrasado' || p.situacao==='nao_realizado') && (ger || p.responsavel_id===u.id) && (!F.filtroObra || cks.some(function(c){ return c.id===p.checklist_id && c.obra_id===F.filtroObra; })); });
     if(atrasos.length) html += '<section class="fz-aviso"><div class="fz-aviso-top"><span class="fz-aviso-ic">'+fzI('alerta')+'</span><div><b>'+atrasos.length+' pendência'+(atrasos.length>1?'s':'')+' de dias anteriores</b><span>Conferências que não foram feitas no dia certo.</span></div></div><ul class="fz-aviso-lista">'+atrasos.map(function(p){
       return '<li><span class="fz-data">'+esc(fmtDate(p.data).slice(0,5))+'</span><div class="fz-aviso-txt"><b>'+esc(p.equipe)+'</b><span>'+esc(p.obra)+' · '+esc(p.responsavel||'—')+'</span></div><span class="fz-tag fz-vermelho">'+(p.tipo==='abertura' ? 'Abertura não realizada' : 'Encerramento não realizado')+'</span>'+
@@ -15917,7 +16004,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     });
   }
 
-  // ---------- conferência (abertura / encerramento) ----------
+  // ---------- conferência (abertura / fim do dia): só a contagem de cada ferramenta ----------
   function fzConfChave(c){ return 'vkFz:'+c.checklist_id+':'+c.data+':'+c.tipo; }
   function fzConferenciaAbrir(ckId, data, tipo){
     if(!supabaseClient) return;
@@ -15930,15 +16017,13 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       var usarLocal = local && (!srv.atualizado_em || (local.salvoEm||0) > new Date(srv.atualizado_em).getTime());
       var itens = base.map(function(b){
         var s = (usarLocal ? locId[b.ferramenta_id] : null) || porId[b.ferramenta_id] || null;
-        var it = { ferramenta_id:b.ferramenta_id, nome:b.nome, codigo:b.codigo, categoria:b.categoria, valor:Number(b.valor)||0, prevista:b.prevista||0, ab_faltando:b.ab_faltando||0, ab_danificada:b.ab_danificada||0,
-          ok:b.prevista||0, faltando:0, danificada:0, manutencao:0, transferida:0, obs:'', conferido:false, aberto:false };
-        if(s){ ['ok','faltando','danificada','manutencao','transferida'].forEach(function(k){ if(s[k]!=null) it[k] = Number(s[k])||0; }); it.obs = s.obs||''; it.conferido = !!s.conferido; it.aberto = (it.faltando+it.danificada+it.manutencao+it.transferida)>0; }
-        if(!it.prevista) it.conferido = true;
-        return it;
+        var c = (s && s.contado!=null && s.contado!=='') ? Math.max(0, parseInt(s.contado, 10)||0) : null;
+        var prev = b.prevista||0;
+        return { ferramenta_id:b.ferramenta_id, nome:b.nome, codigo:b.codigo, valor:Number(b.valor)||0, prevista:prev, contado: prev ? c : 0 };
       });
       state.fz.conf = { checklist_id:ckId, data:data, tipo:tipo, info:info, itens:itens,
         justificativa: (usarLocal ? local.justificativa : srv.justificativa) || '',
-        fotos: ((usarLocal ? local.fotos : srv.fotos) || []).slice(), confirmo:false, salvando:false, sujo:false };
+        fotos: ((usarLocal ? local.fotos : srv.fotos) || []).slice(), salvando:false, sujo:false };
       fzConfRender();
     };
     Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_abrir', { p_checklist:ckId, p_data:data, p_tipo:tipo })).then(function(res){
@@ -15946,93 +16031,102 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         if(local && local.info && looksOffline(res.error)){ toast('Sem internet: abrindo o rascunho guardado neste aparelho.', 'info'); montar(local.info); return; }
         toast('Não foi possível abrir a conferência: '+fzErro(res), 'error'); return;
       }
-      if(res.data && res.data.base==null){ toast('Conclua a abertura deste dia antes do encerramento.', 'error'); return; }
+      if(res.data && res.data.base==null){ toast('Conclua a abertura deste dia antes do fim do dia.', 'error'); return; }
       montar(res.data);
     }, function(){ if(local && local.info){ toast('Sem internet: abrindo o rascunho guardado neste aparelho.', 'info'); montar(local.info); } else toast('Sem conexão para abrir a conferência.', 'error'); });
+  }
+  function fzConfResumo(C){
+    var falta = 0, valor = 0, feitos = 0, lista = [];
+    C.itens.forEach(function(i){
+      if(i.contado!=null) feitos++;
+      var f = i.contado==null ? 0 : Math.max(0, i.prevista - i.contado);
+      if(f){ falta += f; valor += f*i.valor; lista.push(f+'× '+i.nome); }
+    });
+    return { total:C.itens.length, feitos:feitos, falta:falta, valor:Math.round(valor*100)/100, lista:lista };
   }
   function fzConfRender(){
     var C = state.fz.conf; if(!C) return;
     var I = C.info, enc = C.tipo==='encerramento';
     var w = document.getElementById('fzConfModal');
     if(!w){ w = document.createElement('div'); w.id = 'fzConfModal'; w.className = 'fz-tela'; document.body.appendChild(w); }
-    var total = C.itens.length, feitos = C.itens.filter(function(i){ return i.conferido; }).length;
-    var irreg = C.itens.some(function(i){ return i.faltando+i.danificada+i.manutencao+i.transferida > 0; });
-    var membros = I.membros || [];
-    var html = '<div class="fz-tela-in" role="dialog" aria-modal="true" aria-labelledby="fzConfTit">'+
-      '<div class="fz-tela-topo"><div><div class="fz-kicker">'+(enc ? 'Conferência de encerramento' : 'Checklist diário de ferramentas')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+' · '+esc(I.obra)+'</h2></div>'+
+    var membros = I.membros || [], pres = membros.filter(function(m){ return m.presente; }).length;
+    var html = '<div class="fz-tela-in fz-conf" role="dialog" aria-modal="true" aria-labelledby="fzConfTit">'+
+      '<div class="fz-tela-topo"><div><div class="fz-kicker">'+fzI(enc ? 'lua' : 'sol')+(enc ? 'Fim do dia' : 'Abertura do dia')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+'</h2>'+
+        '<div class="fz-conf-meta"><span>'+fzI('pino')+esc(I.obra)+'</span><span>'+fzI('hoje')+esc(fmtDate(C.data))+' · <b id="fzRelogio">'+esc(fzRelogioTxt())+'</b></span><span>'+fzI('pessoas')+pres+' de '+membros.length+' com ponto hoje</span></div></div>'+
         '<button type="button" class="btn ghost sm" id="fzConfFechar">'+fzI('x')+'Fechar</button></div>'+
-      '<p class="fz-msg">'+(enc ? 'Confirme se todas as ferramentas registradas no início das atividades permanecem disponíveis e em condições adequadas. Qualquer divergência deverá ser registrada e justificada.' : 'Antes de iniciar suas atividades, realize a conferência das ferramentas pertencentes à sua equipe.')+'</p>'+
-      '<div class="fz-info"><div><span class="fz-rot">Data</span><b>'+esc(fmtDate(C.data))+' · <span id="fzRelogio">'+esc(fzRelogioTxt())+'</span></b></div><div><span class="fz-rot">Responsável</span><b>'+esc(I.responsavel||'—')+'</b></div>'+
-        '<div class="fz-info-col"><span class="fz-rot">Colaboradores da equipe</span><b>'+(membros.length ? membros.map(function(m){ return esc(m.nome)+(m.presente ? ' <small class="fz-ok">ponto ✓</small>' : ''); }).join(', ') : '—')+'</b></div></div>'+
-      '<div class="fz-prog" aria-label="Progresso"><div class="fz-prog-bar"><i style="width:'+(total ? Math.round(feitos/total*100) : 100)+'%"></i></div><span>'+feitos+' de '+total+' conferida(s)</span></div>';
-    if(!total) html += '<p class="hint">'+(enc ? 'Nenhuma ferramenta estava com a equipe na abertura.' : 'Esta equipe ainda não tem ferramentas cadastradas. Peça ao gerente para vincular as ferramentas à equipe.')+'</p>';
-    html += '<div class="fz-itens">'+C.itens.map(function(it, k){
-      var div = it.faltando+it.danificada+it.manutencao+it.transferida;
-      var cls = !it.conferido ? '' : (div ? ' fz-it-div' : ' fz-it-ok');
-      var soma = it.ok+div;
-      return '<div class="fz-it'+cls+'" data-fzit="'+k+'">'+
-        '<div class="fz-it-top"><div><b>'+esc(it.nome)+'</b>'+(it.codigo ? ' <small>'+esc(it.codigo)+'</small>' : '')+
-          '<div class="hint" style="margin:2px 0 0;">'+(enc ? 'Na abertura: '+it.prevista : 'Prevista: '+it.prevista)+(it.ab_faltando ? ' · '+it.ab_faltando+' já faltava(m) na abertura' : '')+' · '+esc(fmtMoeda(it.valor))+' cada</div></div>'+
-          (it.conferido ? '<span class="fz-pill '+(div?'fz-vermelho':'fz-verde')+'">'+(div ? 'Divergência' : 'Presente')+'</span>' : '')+'</div>'+
-        (it.prevista ? '<div class="fz-it-botoes"><button type="button" class="fz-big fz-big-ok'+(it.conferido && !div ? ' on' : '')+'" data-fzok="'+k+'">'+fzI('check')+'Presente ('+it.prevista+')</button>'+
-          '<button type="button" class="fz-big fz-big-div'+(it.aberto || div ? ' on' : '')+'" data-fzdiv="'+k+'">'+fzI('alerta')+'Divergência</button></div>' : '')+
-        ((it.aberto || div) && it.prevista ? '<div class="fz-div">'+
-          [['ok','Presentes / ok']].concat(FZ_SIT).map(function(s){ return '<div class="fz-step"><span>'+s[1]+'</span><div><button type="button" data-fzmenos="'+k+'|'+s[0]+'" aria-label="Menos '+s[1]+'">−</button><b>'+it[s[0]]+'</b><button type="button" data-fzmais="'+k+'|'+s[0]+'" aria-label="Mais '+s[1]+'">+</button></div></div>'; }).join('')+
-          '<p class="fz-soma'+(soma!==it.prevista ? ' fz-neg' : '')+'">Total informado: '+soma+' de '+it.prevista+(soma!==it.prevista ? ' — ajuste para fechar a conta' : '')+'</p>'+
-          '<input type="text" class="fz-obs" data-fzobs="'+k+'" maxlength="200" placeholder="Observação desta ferramenta (opcional)" value="'+esc(it.obs||'')+'">'+
-          '<button type="button" class="btn primary sm" data-fzconfirma="'+k+'"'+(soma!==it.prevista?' disabled':'')+'>'+fzI('check')+'Confirmar esta ferramenta</button>'+
-        '</div>' : '')+
-      '</div>';
+      '<p class="fz-msg">'+(enc ? 'Conte as ferramentas e digite quantas estão com a equipe agora. Tem que bater com a contagem da manhã.' : 'Conte as ferramentas e digite quantas estão com a equipe agora.')+'</p>';
+    if(!C.itens.length) html += '<p class="hint">'+(enc ? 'Nenhuma ferramenta foi contada na abertura.' : 'Esta equipe ainda não tem ferramentas cadastradas. Peça ao gerente para cadastrar na aba Ferramentas.')+'</p>';
+    html += '<div class="fz-cont-lista">'+C.itens.map(function(it, k){
+      return '<div class="fz-cont" data-fzrow="'+k+'">'+
+        '<div class="fz-cont-nome"><b>'+esc(it.nome)+'</b><small>'+(it.codigo ? '<code>'+esc(it.codigo)+'</code>' : '')+esc(fmtMoeda(it.valor))+' cada</small></div>'+
+        '<div class="fz-cont-prev"><span>'+(enc ? 'Manhã' : 'Cadastro')+'</span><b>'+it.prevista+'</b></div>'+
+        '<div class="fz-cont-inp"><button type="button" data-fzmenos="'+k+'" aria-label="Menos '+esc(it.nome)+'">−</button>'+
+          '<input type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" data-fzcont="'+k+'" aria-label="Quantidade de '+esc(it.nome)+'" placeholder="?" value="'+(it.contado==null ? '' : it.contado)+'">'+
+          '<button type="button" data-fzmais="'+k+'" aria-label="Mais '+esc(it.nome)+'">+</button></div>'+
+        '<div class="fz-cont-aviso" data-fzaviso="'+k+'"></div></div>';
     }).join('')+'</div>';
-    html += '<div class="fz-just'+(irreg ? ' fz-obrig' : '')+'"><label for="fzJust"><b>Justificativa</b>'+(irreg ? ' <span class="fz-neg">(obrigatória: há divergência)</span>' : ' (opcional)')+'</label>'+
-      '<textarea id="fzJust" rows="3" maxlength="1000" placeholder="Explique o que aconteceu com as ferramentas com divergência.">'+esc(C.justificativa||'')+'</textarea>'+
-      '<div class="fz-fotos">'+(C.fotos||[]).map(function(f, k){ return '<div class="fz-foto"><img alt="Evidência '+(k+1)+'" data-fzfoto="'+k+'" src="'+esc(f.url||f.dataUrl||'')+'"><button type="button" data-fzfotodel="'+k+'" aria-label="Remover foto">×</button></div>'; }).join('')+
-        '<label class="fz-foto-add"><input type="file" accept="image/*" capture="environment" multiple id="fzFotoInp">'+fzI('camera')+'<span>Adicionar foto</span></label></div></div>'+
-      '<label class="checkline fz-confirma"><input type="checkbox" id="fzConfirmo"'+(C.confirmo?' checked':'')+'> Confirmo que conferi pessoalmente as ferramentas desta equipe e que as informações acima são verdadeiras.</label>'+
-      '<div class="fz-rodape"><span class="hint" id="fzSalvoTxt">'+esc(C.salvoTxt||'O preenchimento é salvo automaticamente.')+'</span>'+
-        '<button type="button" class="btn primary fz-concluir" id="fzConcluir"'+(feitos<total?' disabled':'')+'>'+fzI('check')+'Concluir '+(enc ? 'encerramento' : 'abertura')+'</button></div>'+
+    html += '<div class="fz-just"><label for="fzJust"><b>Observação</b> <span class="hint" style="margin:0;">(opcional)</span></label>'+
+      '<textarea id="fzJust" rows="2" maxlength="1000" placeholder="Ex.: o carrinho ficou na outra frente de serviço.">'+esc(C.justificativa||'')+'</textarea>'+
+      '<div class="fz-fotos">'+(C.fotos||[]).map(function(f, k){ return '<div class="fz-foto"><img alt="Foto '+(k+1)+'" data-fzfoto="'+k+'" src="'+esc(f.url||f.dataUrl||'')+'"><button type="button" data-fzfotodel="'+k+'" aria-label="Remover foto">×</button></div>'; }).join('')+
+        '<label class="fz-foto-add"><input type="file" accept="image/*" capture="environment" multiple id="fzFotoInp">'+fzI('camera')+'<span>Foto</span></label></div></div>'+
+      '<div class="fz-rodape"><div class="fz-rod-info"><b id="fzResumoTxt"></b><span class="hint" id="fzSalvoTxt" style="margin:0;">'+esc(C.salvoTxt||'Salvo automaticamente.')+'</span></div>'+
+        '<button type="button" class="btn primary fz-concluir" id="fzConcluir">'+fzI('check')+'Concluir</button></div>'+
     '</div>';
     w.innerHTML = html;
     document.documentElement.classList.add('fz-travado');
     fzConfEventos(w);
+    fzConfAtualizar();
     fzConfFotosUrls();
+  }
+  // atualiza linhas e rodapé sem redesenhar (o teclado do celular não fecha)
+  function fzConfAtualizar(){
+    var C = state.fz.conf; if(!C) return;
+    C.itens.forEach(function(it, k){
+      var row = document.querySelector('[data-fzrow="'+k+'"]'), av = document.querySelector('[data-fzaviso="'+k+'"]'); if(!row) return;
+      var st = it.contado==null ? '' : (it.contado < it.prevista ? 'falta' : (it.contado > it.prevista ? 'sobra' : 'ok'));
+      row.className = 'fz-cont'+(st ? ' fz-cont-'+st : '');
+      av.innerHTML = st==='falta' ? fzI('alerta')+'Falta'+(it.prevista-it.contado>1?'m':'')+' '+(it.prevista-it.contado)+' · '+esc(fmtMoeda((it.prevista-it.contado)*it.valor)) : (st==='sobra' ? 'Tem '+(it.contado-it.prevista)+' a mais que o esperado' : (st==='ok' ? fzI('check')+'Confere' : ''));
+    });
+    var r = fzConfResumo(C), t = document.getElementById('fzResumoTxt'), b = document.getElementById('fzConcluir');
+    if(t){ t.className = r.falta ? 'fz-neg' : (r.feitos===r.total ? 'fz-ok' : ''); t.textContent = r.feitos<r.total ? 'Faltam '+(r.total-r.feitos)+' de '+r.total+' para contar' : (r.falta ? 'Divergência: '+r.lista.join(', ')+' — '+fmtMoeda(r.valor)+'. Os administradores serão avisados.' : 'Tudo confere.'); }
+    if(b) b.disabled = r.feitos<r.total;
   }
   function fzRelogioTxt(){ try{ return new Date().toLocaleTimeString('pt-BR', { timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit' }); }catch(e){ return ''; } }
   function fzConfFechar(){ var w = document.getElementById('fzConfModal'); if(w) w.remove(); state.fz.conf = null; if(!document.getElementById('fzBloqueio')) document.documentElement.classList.remove('fz-travado'); fzVerificar(true); }
   function fzConfMudou(rerender){
     var C = state.fz.conf; if(!C) return;
     C.sujo = true;
-    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, ok:i.ok, faltando:i.faltando, danificada:i.danificada, manutencao:i.manutencao, transferida:i.transferida, obs:i.obs, conferido:i.conferido }; }),
+    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado }; }),
       justificativa:C.justificativa, fotos:(C.fotos||[]).map(function(f){ return f.path ? { path:f.path } : { dataUrl:f.dataUrl }; }), info:C.info, salvoEm:Date.now() });
-    C.salvoTxt = 'Rascunho guardado neste aparelho às '+fzRelogioTxt()+'.';
+    C.salvoTxt = 'Guardado neste aparelho às '+fzRelogioTxt()+'.';
     var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt;
     clearTimeout(C._t); C._t = setTimeout(fzConfSalvarRascunho, 3000);
-    if(rerender) fzConfRender();
+    if(rerender) fzConfRender(); else fzConfAtualizar();
   }
-  function fzConfPayload(C){
-    return C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, ok:i.ok, faltando:i.faltando, danificada:i.danificada, manutencao:i.manutencao, transferida:i.transferida, obs:i.obs||null }; });
-  }
+  function fzConfPayload(C){ return C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado }; }); }
   function fzConfSalvarRascunho(){
     var C = state.fz.conf; if(!C || !C.sujo || C.salvando || !navigator.onLine) return;
     var fotos = (C.fotos||[]).filter(function(f){ return f.path; }).map(function(f){ return f.path; });
     Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:false, p_confirmacao:null }))
-      .then(function(res){ if(!res.error && state.fz.conf===C){ C.sujo = false; C.salvoTxt = 'Rascunho salvo no sistema às '+fzRelogioTxt()+'.'; var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt; } }, function(){});
+      .then(function(res){ if(!res.error && state.fz.conf===C){ C.sujo = false; C.salvoTxt = 'Salvo no sistema às '+fzRelogioTxt()+'.'; var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt; } }, function(){});
   }
   function fzConfEventos(w){
     var C = state.fz.conf;
     w.querySelector('#fzConfFechar').addEventListener('click', function(){ fzConfSalvarRascunho(); fzConfFechar(); });
-    w.querySelectorAll('[data-fzok]').forEach(function(b){ b.addEventListener('click', function(){ var it = C.itens[+b.getAttribute('data-fzok')]; it.ok = it.prevista; it.faltando = it.danificada = it.manutencao = it.transferida = 0; it.conferido = true; it.aberto = false; fzConfMudou(true); }); });
-    w.querySelectorAll('[data-fzdiv]').forEach(function(b){ b.addEventListener('click', function(){ var it = C.itens[+b.getAttribute('data-fzdiv')]; it.aberto = true; it.conferido = false; fzConfMudou(true); }); });
+    var inps = Array.prototype.slice.call(w.querySelectorAll('[data-fzcont]'));
+    inps.forEach(function(i, pos){
+      i.addEventListener('input', function(){ var it = C.itens[+i.getAttribute('data-fzcont')]; var v = String(i.value).replace(/[^0-9]/g, ''); it.contado = v==='' ? null : Math.min(9999, parseInt(v, 10)); fzConfMudou(false); });
+      i.addEventListener('focus', function(){ try{ i.select(); }catch(e){} });
+      i.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); var prox = inps[pos+1]; if(prox) prox.focus(); else i.blur(); } });
+    });
     var passo = function(attr, d){ w.querySelectorAll('['+attr+']').forEach(function(b){ b.addEventListener('click', function(){
-      var p = b.getAttribute(attr).split('|'), it = C.itens[+p[0]], k = p[1];
-      var v = Math.max(0, (it[k]||0) + d); if(d>0 && it.ok+it.faltando+it.danificada+it.manutencao+it.transferida >= it.prevista && k!=='ok'){ if(it.ok>0) it.ok--; else return; }
-      it[k] = v; it.conferido = false; fzConfMudou(true);
+      var k = +b.getAttribute(attr), it = C.itens[k];
+      it.contado = Math.max(0, (it.contado==null ? (d>0 ? it.prevista-1 : it.prevista+1) : it.contado) + d);
+      var inp = w.querySelector('[data-fzcont="'+k+'"]'); if(inp) inp.value = it.contado;
+      fzConfMudou(false);
     }); }); };
     passo('data-fzmais', 1); passo('data-fzmenos', -1);
-    w.querySelectorAll('[data-fzobs]').forEach(function(i){ i.addEventListener('input', function(){ C.itens[+i.getAttribute('data-fzobs')].obs = i.value; fzConfMudou(false); }); });
-    w.querySelectorAll('[data-fzconfirma]').forEach(function(b){ b.addEventListener('click', function(){ var it = C.itens[+b.getAttribute('data-fzconfirma')]; it.conferido = true; it.aberto = (it.faltando+it.danificada+it.manutencao+it.transferida)>0; fzConfMudou(true); }); });
     var j = w.querySelector('#fzJust'); j.addEventListener('input', function(){ C.justificativa = j.value; fzConfMudou(false); });
-    var cf = w.querySelector('#fzConfirmo'); cf.addEventListener('change', function(){ C.confirmo = cf.checked; });
     w.querySelectorAll('[data-fzfotodel]').forEach(function(b){ b.addEventListener('click', function(){ C.fotos.splice(+b.getAttribute('data-fzfotodel'), 1); fzConfMudou(true); }); });
     w.querySelector('#fzFotoInp').addEventListener('change', function(e){
       var arqs = Array.prototype.slice.call(e.target.files||[]); if(!arqs.length) return;
@@ -16076,26 +16170,100 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   }
   function fzConfConcluir(){
     var C = state.fz.conf; if(!C) return;
-    var irreg = C.itens.some(function(i){ return i.faltando+i.danificada+i.manutencao+i.transferida > 0; });
-    if(C.itens.some(function(i){ return !i.conferido; })){ toast('Confirme todas as ferramentas antes de concluir.','error'); return; }
-    if(irreg && String(C.justificativa||'').trim().length < 5){ toast('Há divergência: escreva a justificativa.','error'); var j = document.getElementById('fzJust'); if(j) j.focus(); return; }
-    if(!C.confirmo){ toast('Marque a confirmação no fim da conferência.','error'); return; }
-    if(!navigator.onLine){ toast('Sem internet agora. O preenchimento está salvo neste aparelho; conclua quando a conexão voltar.','error'); return; }
-    var b = document.getElementById('fzConcluir'); if(b){ b.disabled = true; b.textContent = 'Enviando…'; }
-    var nome = (state.currentUser||{}).nome || 'Usuário';
+    var r = fzConfResumo(C);
+    if(r.feitos < r.total){ toast('Digite a quantidade de todas as ferramentas.','error'); var v = document.querySelector('[data-fzcont][value=""]'); if(v) v.focus(); return; }
+    if(!navigator.onLine){ toast('Sem internet agora. A contagem está salva neste aparelho; conclua quando a conexão voltar.','error'); return; }
+    var b = document.getElementById('fzConcluir'); var volta = function(){ if(b){ b.disabled = false; b.innerHTML = fzI('check')+'Concluir'; } };
+    if(b){ b.disabled = true; b.textContent = 'Enviando…'; }
     fzConfSubirFotos().then(function(ok){
-      if(!ok){ if(b){ b.disabled = false; b.textContent = 'Concluir'; } toast('Uma foto não subiu. Verifique a conexão e tente de novo.','error'); return; }
+      if(!ok){ volta(); toast('Uma foto não subiu. Verifique a conexão e tente de novo.','error'); return; }
       var fotos = (C.fotos||[]).map(function(f){ return f.path; }).filter(Boolean);
-      var confirmacao = nome+' confirmou em '+new Date().toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo' });
-      Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:true, p_confirmacao:confirmacao })).then(function(res){
-        if(res.error){ if(b){ b.disabled = false; b.textContent = 'Concluir'; } toast('Não foi possível concluir: '+fzErro(res), 'error'); return; }
+      Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:true, p_confirmacao:null })).then(function(res){
+        if(res.error){ volta(); toast('Não foi possível concluir: '+fzErro(res), 'error'); return; }
         fzLS(fzConfChave(C), null);
-        var r = res.data || {};
-        toast(r.ocorrencias ? 'Conferência concluída. '+r.ocorrencias+' ocorrência(s) patrimonial(is) registrada(s) para análise (prejuízo estimado '+fmtMoeda(r.prejuizo)+').' : 'Conferência concluída sem novas ocorrências.', 'ok');
+        var x = res.data || {};
+        toast(x.ocorrencias ? 'Concluído. A divergência ('+fmtMoeda(x.prejuizo)+') foi enviada aos administradores.' : (x.irregular ? 'Concluído. Essa falta já estava registrada nas divergências.' : 'Concluído: tudo confere.'), 'ok');
         fzConfFechar();
         fzCarregar().then(function(){ if(state.view==='ferramentas') renderFerramentas(); });
-      }, function(){ if(b){ b.disabled = false; b.textContent = 'Concluir'; } toast('Sem conexão. O preenchimento continua salvo neste aparelho.','error'); });
+      }, function(){ volta(); toast('Sem conexão. A contagem continua salva neste aparelho.','error'); });
     });
+  }
+
+  // ---------- divergências: decisão dos administradores ----------
+  var FZ_OC_ABERTA = ['aguardando_analise','em_investigacao','aguardando_justificativa','responsabilidade_confirmada'];
+  var FZ_OC_TXT = { aguardando_analise:'Aguardando decisão', em_investigacao:'Aguardando decisão', aguardando_justificativa:'Aguardando decisão', responsabilidade_confirmada:'Aguardando decisão',
+    desconto_aprovado:'Desconto aprovado', recuperada:'Ferramenta apareceu', cancelada:'Cancelada', resolvida:'Resolvida' };
+  function fzOcAberta(o){ return FZ_OC_ABERTA.indexOf(o.status) > -1; }
+  function fzRatear(lista, total){
+    var pagam = lista.filter(function(p){ return p.paga; }), n = pagam.length, cada = n ? Math.floor(total*100/n)/100 : 0, resto = n ? Math.round((total - cada*n)*100)/100 : 0;
+    var k = 0;
+    lista.forEach(function(p){ if(p.paga){ p.valor = Math.round((cada + (k===0 ? resto : 0))*100)/100; k++; } else p.valor = 0; });
+    return lista;
+  }
+  function fzDivRender(corpo){
+    var F = state.fz, adm = ehAdmin(), lista = F.ocorr || [];
+    var abertas = lista.filter(fzOcAberta), feitas = lista.filter(function(o){ return !fzOcAberta(o); });
+    F.rat = F.rat || {};
+    var html = '<section class="fz-barra-top"><div><b>Divergências</b><span>'+(adm ? 'Confira, escolha quem paga e aprove. O valor só entra no Excel do ponto depois da sua aprovação.' : 'Só os administradores decidem as divergências.')+'</span></div></section>';
+    if(!lista.length) html += fzVazio('check', 'Nenhuma divergência', 'Quando a contagem não bater, a divergência aparece aqui e os administradores recebem um aviso.');
+    if(abertas.length) html += fzSecao('Aguardando decisão', abertas.length+'', 'relogio')+'<div class="fz-grade fz-grade-oc">'+abertas.map(function(o){ return fzOcCard(o, adm); }).join('')+'</div>';
+    if(feitas.length) html += fzSecao('Decididas', 'últimos 60 dias', 'check')+'<div class="fz-grade fz-grade-oc">'+feitas.map(function(o){ return fzOcCard(o, false); }).join('')+'</div>';
+    corpo.innerHTML = html;
+    corpo.querySelectorAll('[data-fzpaga]').forEach(function(c){ c.addEventListener('change', function(){
+      var p = c.getAttribute('data-fzpaga').split('|'), o = lista.find(function(x){ return x.id===p[0]; }); if(!o) return;
+      F.rat[o.id][+p[1]].paga = c.checked; fzRatear(F.rat[o.id], Number(o.valor_estimado)||0); renderFerramentas();
+    }); });
+    corpo.querySelectorAll('[data-fzocap]').forEach(function(b){ b.addEventListener('click', function(){
+      var o = lista.find(function(x){ return x.id===b.getAttribute('data-fzocap'); }); if(!o) return;
+      var r = (F.rat[o.id]||[]).filter(function(p){ return p.paga && p.valor>0; });
+      if(!r.length){ toast('Marque quem vai pagar.','error'); return; }
+      confirmModal({ title:'Aprovar desconto', msg:fmtMoeda(o.valor_estimado)+' dividido entre '+r.length+' pessoa(s): '+r.map(function(p){ return p.nome+' ('+fmtMoeda(p.valor)+')'; }).join(', ')+'. O valor entra no Excel do ponto e a ferramenta sai do cadastro da equipe.', okLabel:'Aprovar' }).then(function(ok){
+        if(!ok) return; fzOcDecidir(o, 'aprovar', F.rat[o.id], null);
+      });
+    }); });
+    corpo.querySelectorAll('[data-fzocrec]').forEach(function(b){ b.addEventListener('click', function(){
+      var o = lista.find(function(x){ return x.id===b.getAttribute('data-fzocrec'); }); if(!o) return;
+      confirmModal({ title:'A ferramenta apareceu?', msg:'A divergência é encerrada sem desconto.', okLabel:'Sim, apareceu' }).then(function(ok){ if(ok) fzOcDecidir(o, 'recuperada', null, null); });
+    }); });
+    corpo.querySelectorAll('[data-fzoccan]').forEach(function(b){ b.addEventListener('click', function(){
+      var o = lista.find(function(x){ return x.id===b.getAttribute('data-fzoccan'); }); if(!o) return;
+      fzPedirTexto('Cancelar divergência', 'A divergência é encerrada sem desconto. Informe o motivo (ex.: erro de contagem).', 'Motivo').then(function(m){ if(m) fzOcDecidir(o, 'cancelada', null, m); });
+    }); });
+    var imgs = corpo.querySelectorAll('[data-fzocimg]');
+    if(imgs.length) Promise.resolve(supabaseClient.storage.from(FZ_BUCKET).createSignedUrls(Array.prototype.map.call(imgs, function(i){ return i.getAttribute('data-fzocimg'); }), 3600)).then(function(r){ if(r.error) return; (r.data||[]).forEach(function(x, k){ if(x && x.signedUrl && imgs[k]){ imgs[k].src = x.signedUrl; imgs[k].parentNode.href = x.signedUrl; } }); });
+  }
+  function fzOcCard(o, adm){
+    var F = state.fz, aberta = fzOcAberta(o);
+    if(aberta && !F.rat[o.id]) F.rat[o.id] = fzRatear(JSON.parse(JSON.stringify(o.rateio||[])), Number(o.valor_estimado)||0);
+    var r = aberta ? F.rat[o.id] : (o.rateio||[]);
+    var cor = aberta ? 'vermelho' : (o.status==='desconto_aprovado' ? 'amarelo' : 'verde');
+    var h = '<article class="fz-team fz-oc fz-s-'+cor+'">'+
+      '<header class="fz-team-top"><span class="fz-oc-ic">'+fzI('alerta')+'</span><div class="fz-team-nome"><b>'+o.quantidade+'× '+esc(o.ferramenta_nome||'Ferramenta')+(o.codigo ? ' <code class="fz-oc-cod">'+esc(o.codigo)+'</code>' : '')+'</b>'+
+        '<span class="fz-meta"><span>'+fzI('pessoas')+esc(o.equipe_nome||'')+'</span><i></i><span>'+fzI('pino')+esc(o.obra_nome||'')+'</span></span></div>'+
+        '<div class="fz-oc-valor"><b>'+esc(fmtMoeda(o.valor_estimado))+'</b><small>'+o.quantidade+' × '+esc(fmtMoeda(o.valor_unit))+'</small></div></header>'+
+      '<div class="fz-oc-info"><span class="fz-status fz-'+(aberta ? 'vermelho' : (o.status==='desconto_aprovado' ? 'amarelo' : 'verde'))+'"><i></i>'+esc(FZ_OC_TXT[o.status]||o.status)+'</span>'+
+        '<span>'+fzI('hoje')+esc(fmtDate(o.data))+' · '+(o.origem==='abertura' ? 'abertura' : 'fim do dia')+'</span>'+(o.conferente_nome ? '<span>'+fzI('user')+'Contou: '+esc(o.conferente_nome)+'</span>' : '')+'</div>'+
+      (o.justificativa ? '<p class="fz-oc-obs">“'+esc(o.justificativa)+'”</p>' : '')+
+      ((o.fotos||[]).length ? '<div class="fz-oc-fotos">'+o.fotos.map(function(p){ return '<a target="_blank" rel="noopener"><img data-fzocimg="'+esc(p)+'" alt="Foto da conferência"></a>'; }).join('')+'</div>' : '');
+    if(r.length && (aberta || o.status==='desconto_aprovado')) h += '<div class="fz-rat"><div class="fz-ck-ferr-top"><span class="fz-rot">'+(aberta ? 'Quem paga' : 'Divisão')+'</span><span>'+(aberta ? 'dividido por igual' : '')+'</span></div>'+
+      r.map(function(p, k){
+        if(!aberta && !(Number(p.valor)>0) && o.status==='desconto_aprovado') return '';
+        return '<label class="fz-rat-l'+(p.paga ? ' on' : '')+'">'+(aberta && adm ? '<input type="checkbox" data-fzpaga="'+esc(o.id)+'|'+k+'"'+(p.paga?' checked':'')+'>' : '')+
+          '<span class="fz-rat-nome">'+esc(p.nome||'—')+'</span><span class="fz-rat-tag'+(p.presente ? ' pres' : '')+'">'+(p.presente ? 'com ponto' : 'sem ponto')+'</span>'+
+          '<b>'+(o.status==='desconto_aprovado' || aberta ? esc(fmtMoeda(p.valor||0)) : '')+'</b></label>';
+      }).join('')+'</div>';
+    if(aberta && adm) h += '<footer class="fz-team-acoes"><button type="button" class="btn ghost sm" data-fzocrec="'+esc(o.id)+'">'+fzI('check')+'Apareceu</button><button type="button" class="btn ghost sm" data-fzoccan="'+esc(o.id)+'">'+fzI('x')+'Cancelar</button><button type="button" class="btn primary sm fz-oc-ap" data-fzocap="'+esc(o.id)+'">'+fzI('dinheiro')+'Aprovar desconto</button></footer>';
+    if(!aberta) h += '<p class="fz-oc-dec">'+esc(o.decidido_por_nome||'')+(o.decidido_em ? ' · '+esc(fzHora(o.decidido_em)) : '')+(o.obs_decisao ? ' · '+esc(o.obs_decisao) : '')+'</p>';
+    return h+'</article>';
+  }
+  function fzOcDecidir(o, acao, rateio, obs){
+    var payload = rateio ? rateio.map(function(p){ return { colaborador_id:p.colaborador_id, nome:p.nome, presente:!!p.presente, paga:!!p.paga, valor:p.paga ? p.valor : 0 }; }) : null;
+    Promise.resolve(supabaseClient.rpc('vk_ferr_ocorrencia_decidir', { p_id:o.id, p_acao:acao, p_rateio:payload, p_obs:obs })).then(function(res){
+      if(res.error){ toast('Não foi possível registrar: '+fzErro(res), 'error'); return; }
+      toast(acao==='aprovar' ? 'Desconto aprovado: '+fmtMoeda(res.data && res.data.valor)+' entre '+(res.data && res.data.pessoas)+' pessoa(s).' : (acao==='recuperada' ? 'Registrado: a ferramenta apareceu.' : 'Divergência cancelada.'), 'ok');
+      delete state.fz.rat[o.id];
+      fzCarregar().then(renderFerramentas);
+    }, function(){ toast('Sem conexão. Tente de novo.', 'error'); });
   }
 
   // ---------- bloqueio: checklist obrigatório pendente ----------
@@ -17320,12 +17488,12 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     return wb;
   }
 
-  // v111: só ocorrências de ferramentas com desconto APROVADO (responsável apurado e valor definidos) entram no resumo do ponto
+  // v113: descontos de ferramentas aprovados pelos administradores (já divididos por pessoa) entram no resumo do ponto
   function pontoExcel(){
     var H = state.ponto.hist;
     if(!H.linhas || !H.per || !supabaseClient){ pontoExcelGerar({}); return; }
-    Promise.resolve(supabaseClient.from('ferr_ocorrencias').select('responsavel_apurado_id,valor_desconto').eq('status','desconto_aprovado').gte('data', H.per.de).lte('data', H.per.ate)).then(function(res){
-      var m = {}; if(res && !res.error) (res.data||[]).forEach(function(d){ if(d.responsavel_apurado_id && d.valor_desconto != null) m[d.responsavel_apurado_id] = Math.round(((m[d.responsavel_apurado_id]||0) + (Number(d.valor_desconto)||0))*100)/100; });
+    Promise.resolve(supabaseClient.from('ferr_descontos').select('colaborador_id,valor').gte('data', H.per.de).lte('data', H.per.ate)).then(function(res){
+      var m = {}; if(res && !res.error) (res.data||[]).forEach(function(d){ if(d.colaborador_id) m[d.colaborador_id] = Math.round(((m[d.colaborador_id]||0) + (Number(d.valor)||0))*100)/100; });
       pontoExcelGerar(m);
     }, function(){ pontoExcelGerar({}); });
   }
