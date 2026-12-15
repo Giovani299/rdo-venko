@@ -1218,6 +1218,11 @@
   .fz-rel h3{display:flex;align-items:center;gap:8px;}
   .fz-rel .fz-grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;}
   @media (max-width:560px){ .fz-rel .fz-grid3{grid-template-columns:1fr;} }
+  /* v127: exportar ferramentas */
+  .fz-cad-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;}
+  .fz-cad-acoes .btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .fz-cad-acoes .btn svg{width:16px;height:16px;}
+  @media (max-width:640px){ .fz-cad-acoes{width:100%;margin-left:0;} .fz-cad-acoes .btn{flex:1 1 auto;justify-content:center;} }
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -16461,14 +16466,14 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
 
   // ---------- v126: relatório de ferramentas em Excel (por obra e período; só administradores) ----------
   function fzMesLimites(ym){ var a = +ym.slice(0,4), m = +ym.slice(5,7); var ult = new Date(Date.UTC(a, m, 0)).getUTCDate(); return [ym+'-01', ym+'-'+String(ult).padStart(2,'0')]; }
-  function fzRelatorioAbrir(){
+  function fzRelatorioAbrir(obraIni){
     if(!ehAdmin()){ toast('Só os administradores podem gerar este relatório.','error'); return; }
     var obras = (state.obras||[]).filter(function(o){ return o.status!=='concluida'; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
-    var K = state.fz.chk || {}, hoje = fzHoje(), ym = hoje.slice(0,7), lim = fzMesLimites(ym);
+    var K = state.fz.chk || {}, obraSel = (typeof obraIni==='string' && obraIni) || K.obra, hoje = fzHoje(), ym = hoje.slice(0,7), lim = fzMesLimites(ym);
     var w = document.createElement('div'); w.className = 'overlay fz-top';
     w.innerHTML = '<div class="modal fz-rel" role="dialog" aria-modal="true" aria-labelledby="fzRelTit"><h3 id="fzRelTit">'+fzI('lista')+'Relatório de ferramentas</h3>'+
       '<p class="hint" style="margin:0 0 10px;">Excel com a quantidade de equipamentos da obra, quanto tinha no começo e no fim do período, o valor gasto em compras e o valor das perdas, além dos checklists e das divergências.</p>'+
-      '<div class="field"><label for="fzRelObra">Obra</label><select id="fzRelObra">'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===K.obra?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></div>'+
+      '<div class="field"><label for="fzRelObra">Obra</label><select id="fzRelObra">'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===obraSel?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></div>'+
       '<div class="fz-grid3"><div class="field"><label for="fzRelMes">Mês</label><input type="month" id="fzRelMes" value="'+esc(ym)+'"></div>'+
         '<div class="field"><label for="fzRelDe">De</label><input type="date" id="fzRelDe" value="'+esc(lim[0])+'"></div>'+
         '<div class="field"><label for="fzRelAte">Até</label><input type="date" id="fzRelAte" value="'+esc(lim[1])+'"></div></div>'+
@@ -16720,7 +16725,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     corpo.querySelectorAll('[data-fzchksub]').forEach(function(b){ b.addEventListener('click', function(){ K.sub = b.getAttribute('data-fzchksub'); renderFerramentas(); }); });
     var so = corpo.querySelector('#fzChkObra'); so.addEventListener('change', function(){ K.obra = so.value; K.equipe = ''; renderFerramentas(); });
     var se = corpo.querySelector('#fzChkEq'); se.addEventListener('change', function(){ K.equipe = se.value; renderFerramentas(); });
-    var brel = corpo.querySelector('#fzRelBtn'); if(brel) brel.addEventListener('click', fzRelatorioAbrir);
+    var brel = corpo.querySelector('#fzRelBtn'); if(brel) brel.addEventListener('click', function(){ fzRelatorioAbrir(K.obra); });
     var per = function(id, k){ var i = corpo.querySelector('#'+id); i.addEventListener('change', function(){ if(!i.value) return; K[k] = i.value; if(K.de > K.ate){ if(k==='de') K.ate = K.de; else K.de = K.ate; } K.confs = null; K.ocorr = null; renderFerramentas(); }); };
     per('fzChkDe','de'); per('fzChkAte','ate');
   }
@@ -16995,6 +17000,110 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     }, function(){ btn.disabled = false; btn.textContent = '5 · Salvar checklist'; toast('Sem conexão para salvar.','error'); });
   }
 
+  // ---------- v127: exportar a lista de ferramentas (com os filtros da tela) em Excel ----------
+  function fzCadLista(C){
+    return state.fz.ferramentas.filter(function(f){
+      if(C.obra && f.obra_id!==C.obra) return false; if(C.equipe && f.equipe_id!==C.equipe) return false; if(C.estado && f.estado!==C.estado) return false;
+      if(C.busca){ var t = plNorm((f.nome||'')+' '+(f.codigo||'')+' '+(f.categoria||'')); if(t.indexOf(plNorm(C.busca))===-1) return false; }
+      return true;
+    }).slice().sort(function(a,b){
+      var oa = (fzObra(a.obra_id)||{}).nome||'~', ob = (fzObra(b.obra_id)||{}).nome||'~';
+      return oa.localeCompare(ob, 'pt-BR') || String(a.nome||'').localeCompare(String(b.nome||''), 'pt-BR') || String(a.codigo||'').localeCompare(String(b.codigo||''), 'pt-BR');
+    });
+  }
+  function fzCadExportar(btn){
+    var C = state.fz.cad || {}, lista = fzCadLista(C), adm = ehAdmin();
+    if(!lista.length){ toast('Nenhuma ferramenta para exportar com esses filtros.','error'); return; }
+    var obraNome = C.obra ? ((fzObra(C.obra)||{}).nome||'Obra') : 'Todas as obras';
+    var filtros = [obraNome];
+    if(C.equipe) filtros.push((fzEquipe(C.equipe)||{}).nome||'Equipe');
+    if(C.estado) filtros.push(FZ_ESTADOS[C.estado]||C.estado);
+    if(C.busca) filtros.push('busca "'+C.busca+'"');
+    var linhas = lista.map(function(f){
+      var o = fzObra(f.obra_id), e = fzEquipe(f.equipe_id), g = fzColab(f.guarda_colaborador_id), v = Number(f.valor)||0;
+      var l = [f.nome||'', f.codigo||'', f.categoria||'', o ? o.nome : 'Sem obra', e ? e.nome : 'Sem equipe', FZ_ESTADOS[f.estado]||f.estado||'', f.quantidade||0];
+      if(adm) l.push(v, v*(f.quantidade||0));
+      l.push(g ? pontoNomeCompleto(g) : '', f.data_entrega ? fzRelSerial(f.data_entrega) : null);
+      return l;
+    });
+    var cab = ['Ferramenta','Código','Categoria','Obra','Equipe','Estado','Quantidade'].concat(adm ? ['Valor unitário','Valor total'] : [], ['Responsável pela guarda','Entregue em']);
+    var arquivo = 'Ferramentas - '+obraNome.replace(/[\\/:*?"<>|]+/g, '-').slice(0,60)+' - '+fmtDate(fzHoje()).replace(/\//g,'-')+'.xlsx';
+    var volta = function(){ if(btn){ btn.disabled = false; btn.innerHTML = fzI('lista')+'Exportar Excel'; } };
+    if(btn){ btn.disabled = true; btn.textContent = 'Gerando…'; }
+    var baixar = function(buf){
+      var blob = new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = arquivo;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+      toast('Excel gerado: '+arquivo, 'ok'); volta();
+    };
+    carregarLibs(['exceljs']).then(function(){ return typeof cdmPrepararLogo==='function' ? cdmPrepararLogo() : null; }).then(function(){
+      return fzCadXlsx(ExcelJS, { cab:cab, linhas:linhas, adm:adm, filtros:filtros.join('   ·   ') }).xlsx.writeBuffer();
+    }).then(baixar).catch(function(err){
+      try{ console.warn('Exportar ferramentas: usando o modelo simples.', err); }catch(e){}
+      carregarLibs(['xlsx']).then(function(){
+        var wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Ferramentas — '+filtros.join(' · ')], []].concat([cab], linhas)), 'Ferramentas');
+        XLSX.writeFile(wb, arquivo); toast('Excel gerado: '+arquivo, 'ok'); volta();
+      }, function(){ avisoLibFalhou(['xlsx']); volta(); });
+    });
+  }
+  function fzCadXlsx(ExcelJS, d){
+    var wb = new ExcelJS.Workbook();
+    wb.creator = 'RDO Venko'; wb.company = 'Construtora Venko'; wb.title = 'Ferramentas'; wb.created = new Date();
+    var logoId = null;
+    if(typeof CDM_LOGO!=='undefined' && CDM_LOGO){ try{ logoId = wb.addImage({ base64:CDM_LOGO, extension:'png' }); }catch(e){ logoId = null; } }
+    var MOEDA = '"R$" #,##0.00;-"R$" #,##0.00;"—"', INT = '#,##0;-#,##0;"—"';
+    var NC = d.cab.length, HC = 9, iQ = 7, iV = d.adm ? 8 : 0, iT = d.adm ? 9 : 0, iData = NC;
+    var gerado = new Date().toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo' })+' por '+((state.currentUser||{}).nome||'');
+    var ws = wb.addWorksheet('Ferramentas', { properties:{ tabColor:{ argb:PXV.amarelo } }, views:[{ state:'frozen', xSplit:1, ySplit:HC, showGridLines:false }] });
+    (d.adm ? [30,11,13,30,18,13,11,13,14,28,12] : [30,11,13,30,18,13,11,28,12]).forEach(function(w, i){ ws.getColumn(i+1).width = w; });
+    pxvCabecalho(wb, ws, NC, 'FERRAMENTAS', { ident:null, logoRatio:(typeof CDM_LOGO_RATIO!=='undefined' ? CDM_LOGO_RATIO : 4.8) },
+      'Filtros: '+d.filtros+'   ·   '+d.linhas.length+' ferramenta'+(d.linhas.length===1?'':'s')+'   ·   Gerado em '+gerado, logoId);
+    ws.getCell(1, NC-1).value = 'CONTROLE DE FERRAMENTAS';
+    pxvCabColunas(ws, HC, d.cab);
+    var r0 = HC+1, rN = HC+d.linhas.length, L = pxvLetra;
+    var obraAnt = null, grupo = -1, tot = { q:0, v:0 };
+    d.linhas.forEach(function(l, i){
+      var rn = r0+i, row = ws.getRow(rn); row.height = 17;
+      if(l[3]!==obraAnt){ obraAnt = l[3]; grupo++; }
+      l.forEach(function(v, c){
+        var cel = row.getCell(c+1); cel.value = (v===undefined || v==='') ? null : v;
+        var esq = c===0 || c===3 || c===4 || (c===NC-2);
+        cel.alignment = { vertical:'middle', horizontal:esq ? 'left' : 'center', indent:esq ? 1 : 0 };
+        cel.font = pxvFonte({ bold:c===0 || c===iQ-1 || (iT && c===iT-1) });
+        cel.border = { bottom:{ style:'thin', color:{ argb:PXV.linha } } };
+        if(grupo%2===1) cel.fill = pxvFill(PXV.grupo);
+      });
+      row.getCell(iQ).numFmt = INT;
+      if(d.adm){ row.getCell(iV).numFmt = MOEDA; row.getCell(iT).value = { formula:L(iQ)+rn+'*'+L(iV)+rn, result:l[iQ-1]*l[iV-1] }; row.getCell(iT).numFmt = MOEDA; tot.v += l[iQ-1]*l[iV-1]; }
+      row.getCell(iData).numFmt = 'dd/mm/yyyy';
+      var est = String(l[5]||''), ce = row.getCell(6);
+      if(/Danificada|Manuten/i.test(est)){ ce.font = pxvFonte({ bold:true, color:{ argb:PXV.extra } }); ce.fill = pxvFill('FFFFF3CC'); }
+      if(/Baixada/i.test(est)){ ce.font = pxvFonte({ color:{ argb:PXV.cinza } }); }
+      tot.q += l[iQ-1]||0;
+    });
+    var rt = rN+1, rowT = ws.getRow(rt); rowT.height = 20;
+    for(var c = 1; c<=NC; c++){ var cel = rowT.getCell(c); cel.fill = pxvFill(PXV.faixa); cel.font = pxvFonte({ bold:true, size:9.5 }); cel.border = { top:{ style:'medium', color:{ argb:PXV.preto } } }; cel.alignment = { vertical:'middle', horizontal:c===1 ? 'left' : 'center', indent:c===1 ? 1 : 0 }; }
+    rowT.getCell(1).value = 'TOTAL';
+    rowT.getCell(iQ).value = { formula:'SUM('+L(iQ)+r0+':'+L(iQ)+rN+')', result:tot.q }; rowT.getCell(iQ).numFmt = INT;
+    if(d.adm){ rowT.getCell(iT).value = { formula:'SUM('+L(iT)+r0+':'+L(iT)+rN+')', result:tot.v }; rowT.getCell(iT).numFmt = MOEDA; }
+    // indicadores
+    var obrasDist = {}; d.linhas.forEach(function(l){ obrasDist[l[3]] = 1; });
+    var kpis = [[1,1,'FERRAMENTAS (ITENS)', d.linhas.length, INT, PXV.preto], [2,4,'UNIDADES', { formula:L(iQ)+rt, result:tot.q }, INT, PXV.preto], [5,5,'OBRAS', Object.keys(obrasDist).length, INT, PXV.preto]];
+    if(d.adm) kpis.push([6,8,'VALOR EM PATRIMÔNIO', { formula:L(iT)+rt, result:tot.v }, MOEDA, 'FF2E8F4E']);
+    ws.getRow(6).height = 16; ws.getRow(7).height = 26; ws.getRow(8).height = 10;
+    kpis.forEach(function(k){
+      if(k[1]>k[0]){ ws.mergeCells(6,k[0],6,k[1]); ws.mergeCells(7,k[0],7,k[1]); }
+      var a = ws.getCell(6,k[0]), b = ws.getCell(7,k[0]);
+      a.value = k[2]; a.font = pxvFonte({ size:7.5, bold:true, color:{ argb:PXV.cinza } }); a.alignment = { vertical:'bottom', horizontal:'left', indent:1 };
+      b.value = k[3]; b.numFmt = k[4]; b.font = pxvFonte({ size:15, bold:true, color:{ argb:k[5] } }); b.alignment = { vertical:'middle', horizontal:'left', indent:1 };
+      for(var c = k[0]; c<=k[1]; c++){ ws.getCell(6,c).fill = pxvFill(PXV.faixa); ws.getCell(7,c).fill = pxvFill(PXV.faixa); }
+    });
+    ws.autoFilter = { from:{ row:HC, column:1 }, to:{ row:rN, column:NC } };
+    pxvPagina(ws, HC, 'Ferramentas');
+    return wb;
+  }
+
   // ---------- cadastro patrimonial (gerente) ----------
   function fzCadastroRender(corpo){
     var F = state.fz, C = F.cad || (F.cad = { obra:'', equipe:'', busca:'', estado:'' });
@@ -17008,11 +17117,13 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var nUn = lista.reduce(function(s,f){ return s+(f.quantidade||0); },0), vTot = lista.reduce(function(s,f){ return s+(f.quantidade||0)*(Number(f.valor)||0); },0);
     var nAtencao = lista.filter(function(f){ return f.estado==='danificada' || f.estado==='manutencao'; }).length;
     var html = '<section class="fz-toolbar">'+
-      '<label class="fz-busca">'+fzI('busca')+'<input type="search" id="fzCadBusca" placeholder="Buscar por nome, código ou categoria" value="'+esc(C.busca)+'" aria-label="Buscar ferramenta"></label>'+
       '<label class="fz-sel">'+fzI('pino')+'<select id="fzCadObra" aria-label="Obra"><option value="">Todas as obras</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===C.obra?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></label>'+
+      '<label class="fz-busca">'+fzI('busca')+'<input type="search" id="fzCadBusca" placeholder="Buscar por nome, código ou categoria" value="'+esc(C.busca)+'" aria-label="Buscar ferramenta"></label>'+
       '<label class="fz-sel">'+fzI('pessoas')+'<select id="fzCadEquipe" aria-label="Equipe"><option value="">Todas as equipes</option>'+(state.equipes||[]).filter(function(e){ return !C.obra || e.obraId===C.obra; }).map(function(e){ return '<option value="'+esc(e.id)+'"'+(e.id===C.equipe?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select></label>'+
       '<label class="fz-sel">'+fzI('filtro')+'<select id="fzCadEstado" aria-label="Estado"><option value="">Todos os estados</option>'+Object.keys(FZ_ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k===C.estado?' selected':'')+'>'+FZ_ESTADOS[k]+'</option>'; }).join('')+'</select></label>'+
-      '<button type="button" class="btn primary" id="fzCadNova">'+fzI('mais')+'Cadastrar ferramenta</button></section>'+
+      '<div class="fz-cad-acoes"><button type="button" class="btn ghost" id="fzCadExcel">'+fzI('lista')+'Exportar Excel</button>'+
+        (ehAdmin() ? '<button type="button" class="btn ghost" id="fzCadRel">'+fzI('hoje')+'Relatório do mês</button>' : '')+
+        '<button type="button" class="btn primary" id="fzCadNova">'+fzI('mais')+'Cadastrar ferramenta</button></div></section>'+
       '<section class="fz-kpis fz-kpis-cad">'+
         '<div class="fz-kpi"><span class="fz-kpi-ic azul">'+fzI('caixa')+'</span><b>'+lista.length+'</b><span class="fz-kpi-l">Itens cadastrados</span></div>'+
         '<div class="fz-kpi"><span class="fz-kpi-ic violeta">'+fzI('chave')+'</span><b>'+nUn+'</b><span class="fz-kpi-l">Unidades</span></div>'+
@@ -17032,6 +17143,8 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     corpo.innerHTML = html;
     var at = function(k, id, ev){ var el = corpo.querySelector('#'+id); if(el) el.addEventListener(ev||'change', function(){ C[k] = el.value; if(k==='obra') C.equipe = ''; if(k==='busca'){ clearTimeout(C._t); C._t = setTimeout(function(){ renderFerramentas(); var b = document.getElementById('fzCadBusca'); if(b){ b.focus(); b.setSelectionRange(b.value.length, b.value.length); } }, 250); } else renderFerramentas(); }); };
     at('busca','fzCadBusca','input'); at('obra','fzCadObra'); at('equipe','fzCadEquipe'); at('estado','fzCadEstado');
+    var bxl = corpo.querySelector('#fzCadExcel'); if(bxl) bxl.addEventListener('click', function(){ fzCadExportar(bxl); });
+    var brl = corpo.querySelector('#fzCadRel'); if(brl) brl.addEventListener('click', function(){ fzRelatorioAbrir(C.obra); });
     corpo.querySelector('#fzCadNova').addEventListener('click', function(){ F.ferrEdit = { nome:'', codigo:'', categoria:'', quantidade:1, valor:'', estado:'bom', obra_id:C.obra||'', equipe_id:C.equipe||'', guarda_colaborador_id:'', data_entrega:fzHoje(), ativo:true }; renderFerramentas(); });
     corpo.querySelectorAll('[data-fzfedit]').forEach(function(b){ b.addEventListener('click', function(){ var f = F.ferramentas.find(function(x){ return x.id===b.getAttribute('data-fzfedit'); }); F.ferrEdit = Object.assign({}, f, ehAdmin() ? { valor:Number(f.valor||0).toLocaleString('pt-BR',{minimumFractionDigits:2}) } : {}); renderFerramentas(); }); });
     corpo.querySelectorAll('[data-fzhist]').forEach(function(b){ b.addEventListener('click', function(){ fzHistorico(b.getAttribute('data-fzhist')); }); });
