@@ -1196,6 +1196,15 @@
   .fz-eqnova input{flex:1 1 220px;min-width:0;}
   /* v123: vários responsáveis pela conferência */
   .fz-resps{margin-top:4px;max-height:220px;overflow-y:auto;}
+  /* v124: equipe e colaboradores do dia (igual ao RDO) */
+  .fz-pessoas2{display:flex;flex-direction:column;gap:8px;}
+  .fz-pessoas2-tit{display:flex;flex-direction:column;gap:2px;}
+  .fz-pessoas2-tit b{font-size:14px;color:var(--ink);}
+  .fz-pessoas2-tit small{font-size:12px;color:var(--steel,var(--muted));}
+  .fz-pessoas2 .eqb{margin:0;}
+  .fz-pessoas2 .eqb-head{cursor:default;}
+  .fz-pessoas2 .colab-chip:disabled{opacity:.55;cursor:not-allowed;}
+  .fz-pessoas2 .colab-cont{margin:0;}
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -16205,41 +16214,43 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     if(p.equipe) return ['cad', p.equipe];
     return ['livre', 'Sem equipe'];
   }
-  function fzPessoasChips(C){
-    var por = {}; (C.info.colabs||[]).forEach(function(p){ por[String(p.id)] = p; });
-    return C.sel.length ? C.sel.map(function(id){ var p = por[id]; return '<span class="fz-pchip">'+esc(p ? p.nome : 'Colaborador')+'</span>'; }).join('') : '<span class="fz-pvazio">Ninguém marcado. Toque em Alterar e marque quem está trabalhando.</span>';
-  }
+  // v124: mesmo jeito do RDO — a equipe marcada e os colaboradores da obra em botões para marcar
+  function fzNorm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function fzSelCont(n){ return n ? n+' colaborador(es)' : 'marque os colaboradores'; }
   function fzPessoasHtml(C){
-    var ck = (state.fz.checklists||[]).find(function(c){ return c.id===C.checklist_id; }) || {}, eqId = ck.equipe_id;
-    var lista = (C.info.colabs||[]).slice(), q = String(C.selBusca||'').toLowerCase();
-    return '<section class="fz-pessoas"><div class="fz-pessoas-top"><div><b>Quem está na equipe hoje</b><small>Quem estiver marcado divide o desconto se faltar ferramenta.</small></div>'+
-      '<button type="button" class="btn ghost sm" id="fzSelAlt" aria-expanded="'+(C.selAberto?'true':'false')+'" aria-controls="fzSelLista">'+fzI('pessoas')+(C.selAberto ? 'Pronto' : 'Alterar')+'</button></div>'+
-      '<div class="fz-pchips" id="fzSelChips">'+fzPessoasChips(C)+'</div>'+
-      '<div class="fz-plista" id="fzSelLista"'+(C.selAberto ? '' : ' hidden')+'>'+
-        (lista.length > 8 ? '<input type="search" class="fz-pbusca" id="fzSelBusca" placeholder="Buscar pelo nome…" aria-label="Buscar colaborador" value="'+esc(C.selBusca||'')+'">' : '')+
-        (lista.length ? '<div class="fz-pops">'+lista.map(function(p){
-          var id = String(p.id), on = C.sel.indexOf(id)>-1, tg = fzPessoaTag(p, eqId), bloq = !!p.hoje && !on, nm = String(p.nome||'');
-          return '<label class="fz-pop'+(on?' on':'')+(bloq?' bloq':'')+'" data-fzpnome="'+esc(nm.toLowerCase())+'"'+(q && nm.toLowerCase().indexOf(q)===-1 ? ' hidden' : '')+'>'+
-            '<input type="checkbox" data-fzsel="'+esc(id)+'"'+(on?' checked':'')+(bloq?' disabled':'')+'>'+
-            '<span class="fz-pop-nome">'+esc(nm)+(p.funcao ? '<small>'+esc(p.funcao)+'</small>' : '')+'</span>'+
-            '<span class="fz-pop-tag fz-pt-'+tg[0]+'">'+esc(tg[1])+'</span></label>';
-        }).join('')+'</div>' : '<p class="hint" style="margin:0;">Nenhum colaborador ativo cadastrado nesta obra.</p>')+
-      '</div></section>';
+    var ck = (state.fz.checklists||[]).find(function(c){ return c.id===C.checklist_id; }) || {};
+    var eq = fzEquipe(ck.equipe_id) || { nome:C.info.equipe || 'Equipe' };
+    var lista = (C.info.colabs||[]).slice(), q = C.selBusca || '';
+    var ts = fzNorm(q).split(/\s+/).filter(Boolean);
+    return '<section class="fz-pessoas2"><div class="fz-pessoas2-tit"><b>Equipe e colaboradores do dia</b><small>Marque quem trabalhou hoje nesta equipe. Quem estiver marcado divide o desconto se faltar ferramenta.</small></div>'+
+      (lista.length > 12 ? '<input type="search" class="serv-busca" id="fzSelBusca" placeholder="Buscar colaborador ('+lista.length+')…" aria-label="Buscar colaborador" value="'+esc(q)+'">' : '')+
+      '<div class="eqb on"><div class="eqb-head"><span class="colab-check" aria-hidden="true">✓</span><span class="eqb-tit">'+esc(eq.nome)+'</span><span class="eqb-cont" id="fzSelCont">'+fzSelCont(C.sel.length)+'</span></div>'+
+      (lista.length ? '<div class="colab-grid">'+lista.map(function(p){
+          var id = String(p.id), sel = C.sel.indexOf(id)>-1, bloq = !!p.hoje && !sel, nm = String(p.nome||''), busca = fzNorm(nm+' '+(p.funcao||''));
+          var oculto = ts.length && !sel && !ts.every(function(x){ return busca.indexOf(x)!==-1; });
+          var sub = p.hoje ? 'hoje na '+p.hoje : (p.funcao || '');
+          return '<button type="button" class="colab-chip'+(sel?' on':'')+'" data-fzsel="'+esc(id)+'" aria-pressed="'+(sel?'true':'false')+'" data-busca="'+esc(busca)+'"'+(bloq?' disabled title="Já marcado no checklist da '+esc(p.hoje)+' hoje"':'')+(oculto?' style="display:none"':'')+'>'+
+            '<span class="colab-check" aria-hidden="true">✓</span><span class="colab-txt"><span class="colab-nome">'+esc(nm)+'</span>'+(sub ? '<span class="colab-fn">'+esc(sub)+'</span>' : '')+'</span></button>';
+        }).join('')+'</div>' : '<p class="serv-alerta">Não há colaboradores cadastrados para esta obra. Peça ao administrador para cadastrar em "Colaboradores".</p>')+
+      '</div><p class="colab-cont" id="fzSelRod">'+(C.sel.length ? '<b>'+C.sel.length+'</b> colaborador(es) no dia' : 'Nenhum colaborador marcado ainda.')+'</p></section>';
   }
   function fzPessoasEventos(w, C){
-    var bt = w.querySelector('#fzSelAlt'), ls = w.querySelector('#fzSelLista');
-    if(bt) bt.addEventListener('click', function(){ C.selAberto = !C.selAberto; ls.hidden = !C.selAberto; bt.innerHTML = fzI('pessoas')+(C.selAberto ? 'Pronto' : 'Alterar'); bt.setAttribute('aria-expanded', C.selAberto ? 'true' : 'false'); });
-    w.querySelectorAll('[data-fzsel]').forEach(function(cb){ cb.addEventListener('change', function(){
-      var id = cb.getAttribute('data-fzsel');
-      C.sel = C.sel.filter(function(x){ return x!==id; }); if(cb.checked) C.sel.push(id);
-      cb.closest('.fz-pop').classList.toggle('on', cb.checked);
-      var ch = w.querySelector('#fzSelChips'); if(ch) ch.innerHTML = fzPessoasChips(C);
-      var mt = w.querySelector('#fzSelMeta'); if(mt) mt.textContent = fzSelTxt(C.sel.length);
-      fzConfMudou(false);
+    var atual = function(){
+      var n = C.sel.length;
+      var c1 = w.querySelector('#fzSelCont'); if(c1) c1.textContent = fzSelCont(n);
+      var c2 = w.querySelector('#fzSelRod'); if(c2) c2.innerHTML = n ? '<b>'+n+'</b> colaborador(es) no dia' : 'Nenhum colaborador marcado ainda.';
+      var mt = w.querySelector('#fzSelMeta'); if(mt) mt.textContent = fzSelTxt(n);
+    };
+    w.querySelectorAll('.colab-chip[data-fzsel]').forEach(function(b){ b.addEventListener('click', function(){
+      if(b.disabled) return;
+      var id = b.getAttribute('data-fzsel'), on = C.sel.indexOf(id)>-1;
+      C.sel = C.sel.filter(function(x){ return x!==id; }); if(!on) C.sel.push(id);
+      b.classList.toggle('on', !on); b.setAttribute('aria-pressed', !on ? 'true' : 'false');
+      atual(); fzConfMudou(false);
     }); });
-    var bq = w.querySelector('#fzSelBusca'); if(bq) bq.addEventListener('input', function(){
-      C.selBusca = bq.value; var q = bq.value.trim().toLowerCase();
-      w.querySelectorAll('.fz-pop').forEach(function(r){ r.hidden = !!q && (r.getAttribute('data-fzpnome')||'').indexOf(q)===-1; });
+    var bs = w.querySelector('#fzSelBusca'); if(bs) bs.addEventListener('input', function(){
+      C.selBusca = bs.value; var ts = fzNorm(bs.value).split(/\s+/).filter(Boolean);
+      w.querySelectorAll('.colab-chip[data-fzsel]').forEach(function(b){ var t = b.getAttribute('data-busca')||''; b.style.display = (!ts.length || b.classList.contains('on') || ts.every(function(x){ return t.indexOf(x)!==-1; })) ? '' : 'none'; });
     });
   }
   function fzConfResumo(C){
