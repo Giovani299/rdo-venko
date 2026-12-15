@@ -1186,6 +1186,26 @@
   .eq-chip button:hover{background:var(--line);color:var(--ink);}
   .eq-acoes{justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:2px 0 0;}
   @media (max-width:640px){ .eq-lista{grid-template-columns:1fr;} .eq-campos{grid-template-columns:1fr;} }
+  /* v121: seleção de integrantes (todos os colaboradores da obra) */
+  .eq-sub-sel{display:flex;flex-direction:column;gap:2px;}
+  .eq-sub-obra{font-weight:600;text-transform:none;letter-spacing:0;font-size:12px;}
+  .eq-busca{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius,10px);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;}
+  .eq-busca:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  .eq-sel{display:flex;flex-direction:column;max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--radius,10px);background:var(--surface);}
+  .eq-op{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line-soft,var(--line));min-height:44px;}
+  .eq-op:last-child{border-bottom:0;}
+  .eq-op[hidden]{display:none;}
+  .eq-op:hover{background:var(--surface-2);}
+  .eq-op.on{background:var(--status-approved-bg);}
+  .eq-op input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--status-approved);}
+  .eq-op input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .eq-op-nome{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;font-size:13.5px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere;}
+  .eq-op-nome small{font-size:11.5px;color:var(--muted);}
+  .eq-op-tag{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;max-width:45%;text-align:right;line-height:1.25;background:var(--status-draft-bg);color:var(--status-draft);}
+  .eq-t-ok{background:var(--status-approved-bg);color:var(--status-approved);}
+  .eq-t-novo{background:var(--status-sent-bg);color:var(--status-sent);}
+  .eq-t-move,.eq-t-outra{background:var(--status-stopped-bg);color:var(--status-stopped);}
+  .eq-t-sai{background:var(--status-rejected-bg);color:var(--status-rejected);}
   .ponto-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
   .ponto-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
   .ponto-quem b{display:block;font-size:14.5px;}
@@ -11880,7 +11900,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var html = '<div class="card eq-barra"><div class="eq-linha">'+
       '<span class="field" style="margin:0;flex:1 1 260px;"><select id="eqFiltro" aria-label="Mostrar equipes da obra"><option value="">Todas as obras</option>'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===F?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'<option value="__sem"'+(F==='__sem'?' selected':'')+'>Sem obra definida</option></select></span>'+
       (pode ? '<button type="button" class="btn primary" id="eqNova">＋ Nova equipe</button>' : '')+
-      '</div><p class="hint" style="margin:0;">Cada equipe atua em uma obra. Ao colocar um colaborador numa equipe, ele passa para a obra da equipe. No RDO de cada obra aparecem só as equipes dela.</p></div>';
+      '</div><p class="hint" style="margin:0;">Cada equipe atua em uma obra e cada colaborador fica em uma única equipe. Marque na lista os colaboradores da obra que fazem parte da equipe; quem já está em outra equipe sai de lá ao salvar. No RDO de cada obra aparecem só as equipes dela.</p></div>';
     if(state.eqNova){
       var N = state.eqNova;
       html += '<div class="card eq-card eq-nova"><h3 style="margin:0 0 8px;">Nova equipe</h3><div class="eq-campos">'+
@@ -11901,16 +11921,25 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     list.innerHTML = html;
     eqLigar(list);
   }
+  function eqNorm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  // situação de cada colaborador em relação a esta equipe (considera o que já está gravado)
+  function eqTag(c, e, on){
+    var outra = c.equipeId && c.equipeId!==e.id ? (state.equipes||[]).find(function(x){ return x.id===c.equipeId; }) : null;
+    if(on) return c.equipeId===e.id ? ['ok','Nesta equipe'] : (outra ? ['move','Sai da '+outra.nome] : ['novo','Entra na equipe']);
+    if(c.equipeId===e.id) return ['sai','Sai desta equipe'];
+    return outra ? ['outra','Na '+outra.nome] : ['livre','Sem equipe'];
+  }
   function eqCardHtml(e, obraOpts, pode){
     var d = eqDraft(e);
-    var membros = d.membros.map(function(id){ return (state.colaboradores||[]).find(function(c){ return c.id===id; }); }).filter(Boolean)
-      .sort(function(a,b){ return eqNomeColab(a).localeCompare(eqNomeColab(b)); });
-    // quem pode entrar: qualquer colaborador ativo; primeiro os da obra da equipe, depois sem obra, depois de outras obras
-    var candidatos = (state.colaboradores||[]).filter(function(c){ return c.ativo!==false && d.membros.indexOf(c.id)===-1; })
-      .sort(function(a,b){ return eqNomeColab(a).localeCompare(eqNomeColab(b)); });
-    var grupoDe = function(c){ return (d.obraId && c.obraId===d.obraId) ? 0 : (!c.obraId ? 1 : 2); };
-    var rotGrupo = [d.obraId ? 'Desta obra' : 'Com obra', 'Sem obra definida', 'De outras obras (passam para esta)'];
-    var outraEq = function(c){ if(!c.equipeId || c.equipeId===e.id) return ''; var o = (state.equipes||[]).find(function(x){ return x.id===c.equipeId; }); return o ? ' — hoje na '+o.nome : ''; };
+    // v121: lista com TODOS os colaboradores ativos da obra da equipe; cada pessoa fica em uma única equipe
+    var ativos = (state.colaboradores||[]).filter(function(c){ return c.ativo!==false; });
+    var daBase = function(c){ return d.obraId ? c.obraId===d.obraId : !c.obraId; };
+    var lista = ativos.filter(function(c){ return daBase(c) || d.membros.indexOf(c.id)>-1; })
+      .sort(function(a,b){ return eqNomeColab(a).localeCompare(eqNomeColab(b), 'pt-BR'); });
+    var fora = ativos.filter(function(c){ return !daBase(c) && d.membros.indexOf(c.id)===-1; })
+      .sort(function(a,b){ return eqNomeColab(a).localeCompare(eqNomeColab(b), 'pt-BR'); });
+    var nMemb = d.membros.filter(function(id){ return ativos.some(function(c){ return c.id===id; }); }).length;
+    var busca = (state.eqBusca||{})[e.id] || '';
     var dis = pode ? '' : ' disabled';
     return '<div class="card eq-card'+(e.ativa===false?' eq-inativa':'')+'" data-eqcard="'+esc(e.id)+'">'+
       '<div class="eq-topo"><b>'+esc(e.nome)+'</b><span class="chip '+(e.ativa!==false?'approved':'draft')+'">'+(e.ativa!==false?'Ativa':'Inativa')+'</span></div>'+
@@ -11919,11 +11948,18 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         '<label class="field"><span class="eq-rot">Encarregado</span><input type="text" data-eqcampo="encarregado" maxlength="60" value="'+esc(d.encarregado)+'"'+dis+'></label>'+
         '<label class="field"><span class="eq-rot">Obra onde atua</span><select data-eqcampo="obraId"'+dis+'>'+obraOpts(d.obraId)+'</select></label>'+
       '</div>'+
-      '<div class="eq-sub">Integrantes ('+membros.length+')</div>'+
-      '<div class="eq-chips">'+(membros.length ? membros.map(function(c){ return '<span class="eq-chip">'+esc(eqNomeColab(c))+(c.funcao ? ' <small>'+esc(c.funcao)+'</small>' : '')+(pode ? '<button type="button" data-eqtirar="'+esc(c.id)+'" aria-label="Tirar '+esc(eqNomeColab(c))+' da equipe">×</button>' : '')+'</span>'; }).join('') : '<span class="hint">Ninguém nesta equipe ainda.</span>')+'</div>'+
-      (pode ? '<select data-eqadd aria-label="Adicionar integrante"><option value="">＋ Adicionar integrante…</option>'+[0,1,2].map(function(g){
-          var cs = candidatos.filter(function(c){ return (d.obraId ? grupoDe(c) : (c.obraId ? 0 : 1))===g; });
-          return cs.length ? '<optgroup label="'+esc(rotGrupo[g])+'">'+cs.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(eqNomeColab(c))+(c.obraId && c.obraId!==d.obraId ? ' ('+esc(eqObraNome(c.obraId))+')' : '')+esc(outraEq(c))+'</option>'; }).join('')+'</optgroup>' : '';
+      '<div class="eq-sub eq-sub-sel"><span>Integrantes (<b data-eqconta>'+nMemb+'</b>)</span><span class="eq-sub-obra">'+esc(d.obraId ? 'Colaboradores da obra '+eqObraNome(d.obraId) : 'Colaboradores sem obra definida')+' · '+lista.length+'</span></div>'+
+      (lista.length > 8 ? '<input type="search" class="eq-busca" data-eqbusca placeholder="Buscar colaborador pelo nome…" aria-label="Buscar colaborador" value="'+esc(busca)+'">' : '')+
+      (lista.length ? '<div class="eq-sel" role="group" aria-label="Integrantes da '+esc(e.nome)+'">'+lista.map(function(c){
+          var on = d.membros.indexOf(c.id)>-1, tg = eqTag(c, e, on), nm = eqNomeColab(c);
+          return '<label class="eq-op'+(on?' on':'')+'" data-eqnome="'+esc(eqNorm(nm))+'"'+(busca && eqNorm(nm).indexOf(eqNorm(busca))===-1 ? ' hidden' : '')+'>'+
+            '<input type="checkbox" data-eqmem="'+esc(c.id)+'"'+(on?' checked':'')+dis+'>'+
+            '<span class="eq-op-nome">'+esc(nm)+(c.funcao ? '<small>'+esc(c.funcao)+'</small>' : '')+'</span>'+
+            '<span class="eq-op-tag eq-t-'+tg[0]+'" data-eqtag>'+esc(tg[1])+'</span></label>';
+        }).join('')+'</div>' : '<p class="hint" style="margin:0;">'+(d.obraId ? 'Nenhum colaborador ativo cadastrado nesta obra. Cadastre em Colaboradores ou traga de outra obra abaixo.' : 'Escolha a obra onde a equipe atua para ver os colaboradores dela.')+'</p>')+
+      (pode && fora.length ? '<select data-eqadd aria-label="Trazer colaborador de fora da obra"><option value="">＋ Trazer colaborador de '+(d.obraId ? 'outra obra ou sem obra' : 'uma obra')+'…</option>'+[0,1].map(function(g){
+          var cs = fora.filter(function(c){ return (c.obraId ? 1 : 0)===g; });
+          return cs.length ? '<optgroup label="'+(g===0 ? 'Sem obra definida' : 'De outras obras (passam para esta)')+'">'+cs.map(function(c){ var o = c.equipeId ? (state.equipes||[]).find(function(x){ return x.id===c.equipeId; }) : null; return '<option value="'+esc(c.id)+'">'+esc(eqNomeColab(c))+(c.obraId ? ' ('+esc(eqObraNome(c.obraId))+')' : '')+(o ? ' — hoje na '+esc(o.nome) : '')+'</option>'; }).join('')+'</optgroup>' : '';
         }).join('')+'</select>' : '')+
       (pode ? '<div class="row eq-acoes">'+
         '<button type="button" class="btn ghost sm" data-eqativa="'+esc(e.id)+'">'+(e.ativa!==false?'Marcar inativa':'Reativar')+'</button>'+
@@ -11955,7 +11991,23 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         i.addEventListener('input', function(){ D()[i.getAttribute('data-eqcampo')] = i.value; mexeu(); });
         if(i.tagName==='SELECT') i.addEventListener('change', function(){ D().obraId = i.value; D().mexeu = true; renderEquipeList(); });
       });
-      card.querySelectorAll('[data-eqtirar]').forEach(function(b){ b.addEventListener('click', function(){ var cid = b.getAttribute('data-eqtirar'), d = D(); d.membros = d.membros.filter(function(x){ return x!==cid; }); d.mexeu = true; renderEquipeList(); }); });
+      card.querySelectorAll('[data-eqmem]').forEach(function(cb){ cb.addEventListener('change', function(){
+        var cid = cb.getAttribute('data-eqmem'), d = D(), c = (state.colaboradores||[]).find(function(x){ return x.id===cid; });
+        d.membros = d.membros.filter(function(x){ return x!==cid; }); if(cb.checked) d.membros.push(cid);
+        if(cb.checked) Object.keys(state.eqEdit).forEach(function(k){   // uma pessoa = uma equipe: sai do rascunho das outras equipes
+          if(k===id) return; var o = state.eqEdit[k]; if(o.membros.indexOf(cid)===-1) return;
+          o.membros = o.membros.filter(function(x){ return x!==cid; }); o.mexeu = true;
+          var oc = list.querySelector('[data-eqcard="'+k+'"] [data-eqmem="'+cid+'"]'); if(oc){ oc.checked = false; oc.closest('.eq-op').classList.remove('on'); }
+        });
+        var row = cb.closest('.eq-op'); row.classList.toggle('on', cb.checked);
+        if(c){ var tg = eqTag(c, e, cb.checked), sp = row.querySelector('[data-eqtag]'); sp.className = 'eq-op-tag eq-t-'+tg[0]; sp.textContent = tg[1]; }
+        var n = card.querySelector('[data-eqconta]'); if(n) n.textContent = d.membros.length;
+        mexeu();
+      }); });
+      var bq = card.querySelector('[data-eqbusca]'); if(bq) bq.addEventListener('input', function(){
+        state.eqBusca = state.eqBusca || {}; state.eqBusca[id] = bq.value; var q = eqNorm(bq.value.trim());
+        card.querySelectorAll('.eq-op').forEach(function(r){ r.hidden = !!q && (r.getAttribute('data-eqnome')||'').indexOf(q)===-1; });
+      });
       var add = card.querySelector('[data-eqadd]'); if(add) add.addEventListener('change', function(){ if(!add.value) return; var d = D(); d.membros.push(add.value); d.mexeu = true; renderEquipeList(); });
       var bd = card.querySelector('[data-eqdesfazer]'); if(bd) bd.addEventListener('click', function(){ delete state.eqEdit[id]; renderEquipeList(); });
       var ba = card.querySelector('[data-eqativa]'); if(ba) ba.addEventListener('click', function(){
