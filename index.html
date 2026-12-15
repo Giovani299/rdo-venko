@@ -1164,6 +1164,36 @@
   .fz-eq-vazio{margin:0;font-size:12.5px;color:var(--steel,var(--muted));}
   html[data-theme="dark"] .fz-eq-mais{background:rgba(120,150,255,.04);}
   @media (prefers-reduced-motion:reduce){.fz-eq-mais>summary em::after{transition:none;}}
+  /* v122: quem está na equipe hoje (no checklist) e criar equipe na configuração */
+  .fz-pessoas{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-soft,var(--line));}
+  html[data-theme="dark"] .fz-pessoas{background:rgba(120,150,255,.05);}
+  .fz-pessoas-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .fz-pessoas-top>div{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .fz-pessoas-top b{font-size:14px;color:var(--ink);}
+  .fz-pessoas-top small{font-size:12px;color:var(--steel,var(--muted));}
+  .fz-pessoas-top .btn{flex:none;display:inline-flex;align-items:center;gap:6px;}
+  .fz-pessoas-top .btn svg{width:15px;height:15px;}
+  .fz-pchips{display:flex;flex-wrap:wrap;gap:6px;}
+  .fz-pchip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);}
+  .fz-pvazio{font-size:12.5px;font-weight:600;color:var(--status-rejected,#C6433F);}
+  .fz-plista{display:flex;flex-direction:column;gap:8px;}
+  .fz-plista[hidden]{display:none;}
+  .fz-pbusca{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;}
+  .fz-pops{display:flex;flex-direction:column;max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+  .fz-pop{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line-soft,var(--line));}
+  .fz-pop:last-child{border-bottom:0;}
+  .fz-pop[hidden]{display:none;}
+  .fz-pop.on{background:var(--status-approved-bg,#E4F3E9);}
+  .fz-pop.bloq{cursor:not-allowed;opacity:.65;}
+  .fz-pop input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--status-approved,#2E8F4E);}
+  .fz-pop-nome{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;font-size:13.5px;line-height:1.25;color:var(--ink);overflow-wrap:anywhere;}
+  .fz-pop-nome small{font-size:11.5px;color:var(--steel,var(--muted));}
+  .fz-pop-tag{flex:none;max-width:45%;text-align:right;font-size:11px;font-weight:700;line-height:1.25;padding:3px 8px;border-radius:999px;background:var(--status-draft-bg,#EBEAE6);color:var(--status-draft,#7C7E86);}
+  .fz-pt-ok{background:var(--status-approved-bg,#E4F3E9);color:var(--status-approved,#2E8F4E);}
+  .fz-pt-cad{background:var(--status-sent-bg,#E4EEF9);color:var(--status-sent,#2B6CB0);}
+  .fz-pt-outra{background:var(--status-stopped-bg,#FBEEDD);color:var(--status-stopped,#C97317);}
+  .fz-eqnova{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .fz-eqnova input{flex:1 1 220px;min-width:0;}
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -15968,7 +15998,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       // a divisão sugerida é refeita com os integrantes atuais da equipe (cadastrados na obra)
       F.rat = F.rat || {};
       var abertas = F.ocorr.filter(function(o){ return fzOcAberta(o) && !F.rat[o.id] && o.equipe_id; });
-      if(abertas.length) Promise.all(abertas.map(function(o){ return Promise.resolve(supabaseClient.rpc('vk_ferr_rateio', { p_equipe:o.equipe_id, p_data:o.data, p_total:o.valor_estimado })).then(function(x){ if(x && !x.error && Array.isArray(x.data) && x.data.length){ o.rateio = x.data; delete F.rat[o.id]; } }, function(){}); })).then(function(){ if(state.view==='ferramentas' && F.aba==='checklist') renderFerramentas(); });
+      if(abertas.length) Promise.all(abertas.map(function(o){ return Promise.resolve(supabaseClient.rpc('vk_ferr_rateio', { p_equipe:o.equipe_id, p_data:o.data, p_total:o.valor_estimado, p_tipo:o.origem||null })).then(function(x){ if(x && !x.error && Array.isArray(x.data) && x.data.length){ o.rateio = x.data; delete F.rat[o.id]; } }, function(){}); })).then(function(){ if(state.view==='ferramentas' && F.aba==='checklist') renderFerramentas(); });
       ferrAtualizarAba();
     }, function(){ F.carregando = false; });
   }
@@ -16083,7 +16113,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
           '<ol class="fz-trilha">'+pAb+pEnc+'</ol>'+
           '<details class="fz-eq-mais"><summary>'+fzI('chave')+'<span>Ferramentas e integrantes</span><em>'+fsEq.length+(fsEq.length===1?' item':' itens')+' · '+integ.length+(integ.length===1?' pessoa':' pessoas')+'</em></summary>'+
             '<div class="fz-eq-bloco"><span class="fz-rot">Ferramentas da equipe</span>'+(fsEq.length ? '<ul class="fz-eq-chips">'+fsEq.map(function(f){ return '<li><b>'+(f.quantidade||0)+'×</b> '+esc(f.nome)+(f.codigo ? ' <code>'+esc(f.codigo)+'</code>' : '')+'</li>'; }).join('')+'</ul>' : '<p class="fz-eq-vazio">Nenhuma ferramenta vinculada a esta equipe.</p>')+'</div>'+
-            '<div class="fz-eq-bloco"><span class="fz-rot">Integrantes (dividem o desconto)</span>'+(integ.length ? '<ul class="fz-eq-chips fz-eq-pess">'+integ.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul>' : '<p class="fz-eq-vazio">Ninguém desta obra está nesta equipe. Selecione os integrantes em Equipes.</p>')+'</div>'+
+            '<div class="fz-eq-bloco"><span class="fz-rot">Integrantes do cadastro (já vêm marcados no checklist)</span>'+(integ.length ? '<ul class="fz-eq-chips fz-eq-pess">'+integ.map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul>' : '<p class="fz-eq-vazio">Ninguém desta obra está nesta equipe. Selecione os integrantes em Equipes.</p>')+'</div>'+
           '</details>';
         var acoes = '';
         if(meu && ativ){
@@ -16146,7 +16176,8 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         var prev = b.prevista||0;
         return { ferramenta_id:b.ferramenta_id, nome:b.nome, codigo:b.codigo, categoria:b.categoria, prevista:prev, contado: prev ? c : 0 };
       });
-      state.fz.conf = { checklist_id:ckId, data:data, tipo:tipo, info:info, itens:itens,
+      var sel = (usarLocal && Array.isArray(local.sel)) ? local.sel : (info.selecionados || []);
+      state.fz.conf = { checklist_id:ckId, data:data, tipo:tipo, info:info, itens:itens, sel:sel.map(String), selAberto:false, selBusca:'',
         justificativa: (usarLocal ? local.justificativa : srv.justificativa) || '',
         fotos: ((usarLocal ? local.fotos : srv.fotos) || []).slice(), salvando:false, sujo:false };
       fzConfRender();
@@ -16159,6 +16190,51 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       if(res.data && res.data.base==null){ toast('Conclua a abertura deste dia antes do fim do dia.', 'error'); return; }
       montar(res.data);
     }, function(){ if(local && local.info){ toast('Sem internet: abrindo o rascunho guardado neste aparelho.', 'info'); montar(local.info); } else toast('Sem conexão para abrir a conferência.', 'error'); });
+  }
+  // ---------- v122: quem está na equipe hoje (escolhido no checklist) ----------
+  function fzSelTxt(n){ return n ? n+(n===1 ? ' pessoa hoje' : ' pessoas hoje') : 'ninguém marcado'; }
+  function fzPessoaTag(p, eqId){
+    if(p.hoje) return ['outra', 'Hoje na '+p.hoje];
+    if(p.equipe_id && p.equipe_id===eqId) return ['ok', 'Desta equipe'];
+    if(p.equipe) return ['cad', p.equipe];
+    return ['livre', 'Sem equipe'];
+  }
+  function fzPessoasChips(C){
+    var por = {}; (C.info.colabs||[]).forEach(function(p){ por[String(p.id)] = p; });
+    return C.sel.length ? C.sel.map(function(id){ var p = por[id]; return '<span class="fz-pchip">'+esc(p ? p.nome : 'Colaborador')+'</span>'; }).join('') : '<span class="fz-pvazio">Ninguém marcado. Toque em Alterar e marque quem está trabalhando.</span>';
+  }
+  function fzPessoasHtml(C){
+    var ck = (state.fz.checklists||[]).find(function(c){ return c.id===C.checklist_id; }) || {}, eqId = ck.equipe_id;
+    var lista = (C.info.colabs||[]).slice(), q = String(C.selBusca||'').toLowerCase();
+    return '<section class="fz-pessoas"><div class="fz-pessoas-top"><div><b>Quem está na equipe hoje</b><small>Quem estiver marcado divide o desconto se faltar ferramenta.</small></div>'+
+      '<button type="button" class="btn ghost sm" id="fzSelAlt" aria-expanded="'+(C.selAberto?'true':'false')+'" aria-controls="fzSelLista">'+fzI('pessoas')+(C.selAberto ? 'Pronto' : 'Alterar')+'</button></div>'+
+      '<div class="fz-pchips" id="fzSelChips">'+fzPessoasChips(C)+'</div>'+
+      '<div class="fz-plista" id="fzSelLista"'+(C.selAberto ? '' : ' hidden')+'>'+
+        (lista.length > 8 ? '<input type="search" class="fz-pbusca" id="fzSelBusca" placeholder="Buscar pelo nome…" aria-label="Buscar colaborador" value="'+esc(C.selBusca||'')+'">' : '')+
+        (lista.length ? '<div class="fz-pops">'+lista.map(function(p){
+          var id = String(p.id), on = C.sel.indexOf(id)>-1, tg = fzPessoaTag(p, eqId), bloq = !!p.hoje && !on, nm = String(p.nome||'');
+          return '<label class="fz-pop'+(on?' on':'')+(bloq?' bloq':'')+'" data-fzpnome="'+esc(nm.toLowerCase())+'"'+(q && nm.toLowerCase().indexOf(q)===-1 ? ' hidden' : '')+'>'+
+            '<input type="checkbox" data-fzsel="'+esc(id)+'"'+(on?' checked':'')+(bloq?' disabled':'')+'>'+
+            '<span class="fz-pop-nome">'+esc(nm)+(p.funcao ? '<small>'+esc(p.funcao)+'</small>' : '')+'</span>'+
+            '<span class="fz-pop-tag fz-pt-'+tg[0]+'">'+esc(tg[1])+'</span></label>';
+        }).join('')+'</div>' : '<p class="hint" style="margin:0;">Nenhum colaborador ativo cadastrado nesta obra.</p>')+
+      '</div></section>';
+  }
+  function fzPessoasEventos(w, C){
+    var bt = w.querySelector('#fzSelAlt'), ls = w.querySelector('#fzSelLista');
+    if(bt) bt.addEventListener('click', function(){ C.selAberto = !C.selAberto; ls.hidden = !C.selAberto; bt.innerHTML = fzI('pessoas')+(C.selAberto ? 'Pronto' : 'Alterar'); bt.setAttribute('aria-expanded', C.selAberto ? 'true' : 'false'); });
+    w.querySelectorAll('[data-fzsel]').forEach(function(cb){ cb.addEventListener('change', function(){
+      var id = cb.getAttribute('data-fzsel');
+      C.sel = C.sel.filter(function(x){ return x!==id; }); if(cb.checked) C.sel.push(id);
+      cb.closest('.fz-pop').classList.toggle('on', cb.checked);
+      var ch = w.querySelector('#fzSelChips'); if(ch) ch.innerHTML = fzPessoasChips(C);
+      var mt = w.querySelector('#fzSelMeta'); if(mt) mt.textContent = fzSelTxt(C.sel.length);
+      fzConfMudou(false);
+    }); });
+    var bq = w.querySelector('#fzSelBusca'); if(bq) bq.addEventListener('input', function(){
+      C.selBusca = bq.value; var q = bq.value.trim().toLowerCase();
+      w.querySelectorAll('.fz-pop').forEach(function(r){ r.hidden = !!q && (r.getAttribute('data-fzpnome')||'').indexOf(q)===-1; });
+    });
   }
   function fzConfResumo(C){
     var falta = 0, valor = 0, feitos = 0, lista = [];
@@ -16174,12 +16250,12 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var I = C.info, enc = C.tipo==='encerramento';
     var w = document.getElementById('fzConfModal');
     if(!w){ w = document.createElement('div'); w.id = 'fzConfModal'; w.className = 'fz-tela'; document.body.appendChild(w); }
-    var membros = I.membros || [], pres = membros.filter(function(m){ return m.presente; }).length;
     var html = '<div class="fz-tela-in fz-conf" role="dialog" aria-modal="true" aria-labelledby="fzConfTit">'+
       '<div class="fz-tela-topo"><div><div class="fz-kicker">'+fzI(enc ? 'lua' : 'sol')+(enc ? 'Fim do dia' : 'Abertura do dia')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+'</h2>'+
-        '<div class="fz-conf-meta"><span>'+fzI('pino')+esc(I.obra)+'</span><span>'+fzI('hoje')+esc(fmtDate(C.data))+' · <b id="fzRelogio">'+esc(fzRelogioTxt())+'</b></span><span>'+fzI('pessoas')+membros.length+(membros.length===1 ? ' pessoa na equipe' : ' pessoas na equipe')+'</span></div></div>'+
+        '<div class="fz-conf-meta"><span>'+fzI('pino')+esc(I.obra)+'</span><span>'+fzI('hoje')+esc(fmtDate(C.data))+' · <b id="fzRelogio">'+esc(fzRelogioTxt())+'</b></span><span>'+fzI('pessoas')+'<b id="fzSelMeta">'+fzSelTxt(C.sel.length)+'</b></span></div></div>'+
         '<button type="button" class="btn ghost sm" id="fzConfFechar">'+fzI('x')+'Fechar</button></div>'+
       '<p class="fz-msg">'+(enc ? 'Digite quantas ferramentas da equipe estão na obra. Ferramenta quebrada ou deixada em outra frente de serviço conta como presente. Só entra como falta o que perdeu ou sumiu. Tem que bater com a contagem da manhã.' : 'Digite quantas ferramentas da equipe estão na obra. Ferramenta quebrada ou deixada em outra frente de serviço conta como presente. Só entra como falta o que perdeu ou sumiu.')+'</p>';
+    html += fzPessoasHtml(C);
     if(!C.itens.length) html += '<p class="hint">'+(enc ? 'Nenhuma ferramenta foi contada na abertura.' : 'Esta equipe ainda não tem ferramentas cadastradas. Peça ao gerente para cadastrar na aba Ferramentas.')+'</p>';
     html += '<div class="fz-cont-lista">'+C.itens.map(function(it, k){
       return '<div class="fz-cont" data-fzrow="'+k+'">'+
@@ -16215,6 +16291,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         : (st==='sobra' ? 'Tem '+(it.contado-it.prevista)+' a mais que o esperado' : (st==='ok' ? fzI('check')+'Confere' : ''));
     });
     var r = fzConfResumo(C), t = document.getElementById('fzResumoTxt'), b = document.getElementById('fzConcluir');
+    if(t && !C.sel.length){ t.className = 'fz-neg'; t.textContent = 'Marque quem está na equipe hoje.'; if(b) b.disabled = true; return; }
     if(t){ t.className = r.falta ? 'fz-neg' : (r.feitos===r.total ? 'fz-ok' : ''); t.textContent = r.feitos<r.total ? 'Faltam '+(r.total-r.feitos)+' de '+r.total+' para contar' : (r.falta ? 'Divergência: faltou '+r.lista.join(', ')+'. Os administradores serão avisados.' : 'Tudo confere.'); }
     if(b) b.disabled = r.feitos<r.total;
   }
@@ -16223,7 +16300,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzConfMudou(rerender){
     var C = state.fz.conf; if(!C) return;
     C.sujo = true;
-    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado }; }),
+    fzLS(fzConfChave(C), { itens:C.itens.map(function(i){ return { ferramenta_id:i.ferramenta_id, contado:i.contado }; }), sel:C.sel,
       justificativa:C.justificativa, fotos:(C.fotos||[]).map(function(f){ return f.path ? { path:f.path } : { dataUrl:f.dataUrl }; }), info:C.info, salvoEm:Date.now() });
     C.salvoTxt = 'Guardado neste aparelho às '+fzRelogioTxt()+'.';
     var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt;
@@ -16234,7 +16311,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzConfSalvarRascunho(){
     var C = state.fz.conf; if(!C || !C.sujo || C.salvando || !navigator.onLine) return;
     var fotos = (C.fotos||[]).filter(function(f){ return f.path; }).map(function(f){ return f.path; });
-    Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:false, p_confirmacao:null }))
+    Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:false, p_confirmacao:null, p_colaboradores:C.sel }))
       .then(function(res){ if(!res.error && state.fz.conf===C){ C.sujo = false; C.salvoTxt = 'Salvo no sistema às '+fzRelogioTxt()+'.'; var st = document.getElementById('fzSalvoTxt'); if(st) st.textContent = C.salvoTxt; } }, function(){});
   }
   function fzConfEventos(w){
@@ -16263,6 +16340,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       });
     });
     w.querySelector('#fzConcluir').addEventListener('click', fzConfConcluir);
+    fzPessoasEventos(w, C);
   }
   function fzReduzirFoto(file){
     return new Promise(function(ok){
@@ -16298,6 +16376,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzConfConcluir(){
     var C = state.fz.conf; if(!C) return;
     var r = fzConfResumo(C);
+    if(!C.sel.length){ toast('Marque quem está na equipe hoje.','error'); return; }
     if(r.feitos < r.total){ toast('Digite a quantidade de todas as ferramentas.','error'); var v = document.querySelector('[data-fzcont][value=""]'); if(v) v.focus(); return; }
     if(!navigator.onLine){ toast('Sem internet agora. A contagem está salva neste aparelho; conclua quando a conexão voltar.','error'); return; }
     var b = document.getElementById('fzConcluir'); var volta = function(){ if(b){ b.disabled = false; b.innerHTML = fzI('check')+'Concluir'; } };
@@ -16305,7 +16384,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     fzConfSubirFotos().then(function(ok){
       if(!ok){ volta(); toast('Uma foto não subiu. Verifique a conexão e tente de novo.','error'); return; }
       var fotos = (C.fotos||[]).map(function(f){ return f.path; }).filter(Boolean);
-      Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:true, p_confirmacao:null })).then(function(res){
+      Promise.resolve(supabaseClient.rpc('vk_ferr_conferencia_salvar', { p_checklist:C.checklist_id, p_data:C.data, p_tipo:C.tipo, p_itens:fzConfPayload(C), p_justificativa:C.justificativa||null, p_fotos:fotos, p_concluir:true, p_confirmacao:null, p_colaboradores:C.sel })).then(function(res){
         if(res.error){ volta(); toast('Não foi possível concluir: '+fzErro(res), 'error'); return; }
         fzLS(fzConfChave(C), null);
         var x = res.data || {};
@@ -16323,7 +16402,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   function fzRatRefresh(lista){
     var F = state.fz; F.rat = F.rat || {};
     var abertas = lista.filter(function(o){ return fzOcAberta(o) && !F.rat[o.id] && o.equipe_id; });
-    return Promise.all(abertas.map(function(o){ return Promise.resolve(supabaseClient.rpc('vk_ferr_rateio', { p_equipe:o.equipe_id, p_data:o.data, p_total:o.valor_estimado })).then(function(x){ if(x && !x.error && Array.isArray(x.data) && x.data.length){ o.rateio = x.data; delete F.rat[o.id]; } }, function(){}); }));
+    return Promise.all(abertas.map(function(o){ return Promise.resolve(supabaseClient.rpc('vk_ferr_rateio', { p_equipe:o.equipe_id, p_data:o.data, p_total:o.valor_estimado, p_tipo:o.origem||null })).then(function(x){ if(x && !x.error && Array.isArray(x.data) && x.data.length){ o.rateio = x.data; delete F.rat[o.id]; } }, function(){}); }));
   }
   function fzChkCarregar(){
     var F = state.fz, K = F.chk, chave = K.de+'|'+K.ate;
@@ -16571,7 +16650,9 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       html += '<div class="fz-passo"><span class="fz-num">2</span><div style="flex:1;"><b>Equipes desta obra</b>'+(eqs.length ? '<div class="fz-chips" style="margin-top:6px;">'+eqs.map(function(e){
           var tem = F.checklists.find(function(c){ return c.equipe_id===e.id; }), sel = E.equipes.indexOf(e.id)>-1;
           return '<label class="fz-chk'+(sel?' on':'')+'"><input type="checkbox" data-fzckeq="'+esc(e.id)+'"'+(sel?' checked':'')+((tem && E.novo)?' disabled':'')+'> '+esc(e.nome)+(tem && E.novo ? ' <small>(já tem checklist)</small>' : '')+'</label>';
-        }).join('')+'</div>' : '<p class="hint">Nenhuma equipe vinculada a esta obra. Defina a obra das equipes em Cadastros → Equipes.</p>')+'</div></div>';
+        }).join('')+'</div>' : '<p class="hint">Nenhuma equipe nesta obra ainda. Crie abaixo ou no menu Equipes.</p>')+
+        '<div class="fz-eqnova"><input type="text" id="fzCkEqNome" maxlength="60" placeholder="Nome da nova equipe (ex.: Equipe 03 - '+esc((fzObra(E.obraId)||{}).nome||'Obra')+')" aria-label="Nome da nova equipe"><button type="button" class="btn ghost sm" id="fzCkEqCriar">＋ Criar equipe nesta obra</button></div>'+
+        '</div></div>';
     }
     E.equipes.forEach(function(eqId){
       var eq = fzEquipe(eqId)||{ nome:'Equipe' }; if(!E.cfg[eqId]) E.cfg[eqId] = fzCfgDe(F.checklists.find(function(c){ return c.equipe_id===eqId; }) || { equipe_id:eqId, dias:[1,2,3,4,5] }); var g = E.cfg[eqId];
@@ -16593,6 +16674,23 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     corpo.innerHTML = html;
     corpo.querySelector('#fzCkCancelar').addEventListener('click', function(){ F.edit = null; renderFerramentas(); });
     var so = corpo.querySelector('#fzCkObra'); if(so) so.addEventListener('change', function(){ E.obraId = so.value; E.equipes = []; E.cfg = {}; renderFerramentas(); });
+    var bce = corpo.querySelector('#fzCkEqCriar'); if(bce) bce.addEventListener('click', function(){
+      var inp = corpo.querySelector('#fzCkEqNome'), nome = String(inp.value||'').trim();
+      if(nome.length<2){ toast('Digite o nome da nova equipe.','error'); inp.focus(); return; }
+      var igual = (state.equipes||[]).find(function(x){ return String(x.nome||'').trim().toLowerCase()===nome.toLowerCase(); });
+      if(igual){ toast('Já existe uma equipe chamada "'+igual.nome+'"'+(igual.obraId ? ' na obra '+((fzObra(igual.obraId)||{}).nome||'') : ' (sem obra definida)')+'. Use outro nome, por exemplo com o nome da obra.','error'); inp.focus(); return; }
+      bce.disabled = true; bce.textContent = 'Criando…';
+      Promise.resolve(supabaseClient.from('equipes').insert({ nome:nome, obra_id:E.obraId, ativa:true }).select('id').single()).then(function(res){
+        bce.disabled = false; bce.textContent = '＋ Criar equipe nesta obra';
+        if(res.error){ toast('Não foi possível criar a equipe: '+fzErro(res), 'error'); return; }
+        var novoId = res.data && res.data.id;
+        return Promise.resolve(typeof loadEquipes==='function' ? loadEquipes() : null).then(function(){
+          if(novoId && E.equipes.indexOf(novoId)===-1) E.equipes.push(novoId);
+          toast('"'+nome+'" criada. Os integrantes podem ser marcados no menu Equipes ou na hora do checklist.','ok');
+          renderFerramentas();
+        });
+      }, function(){ bce.disabled = false; bce.textContent = '＋ Criar equipe nesta obra'; toast('Sem conexão para criar a equipe.','error'); });
+    });
     corpo.querySelectorAll('[data-fzckeq]').forEach(function(i){ i.addEventListener('change', function(){ var id = i.getAttribute('data-fzckeq'); if(i.checked){ if(E.equipes.indexOf(id)===-1) E.equipes.push(id); } else E.equipes = E.equipes.filter(function(x){ return x!==id; }); renderFerramentas(); }); });
     corpo.querySelectorAll('[data-fzckf]').forEach(function(i){ i.addEventListener('change', function(){ var p = i.getAttribute('data-fzckf').split('|'); var g = E.cfg[p[0]]; if(i.checked) g.ferr[p[1]] = true; else delete g.ferr[p[1]]; i.closest('.fz-chk').classList.toggle('on', i.checked); }); });
     corpo.querySelectorAll('[data-fznovaadd]').forEach(function(b){ b.addEventListener('click', function(){ E.cfg[b.getAttribute('data-fznovaadd')].novas.push({ nome:'', codigo:'', quantidade:1, valor:'' }); renderFerramentas(); }); });
