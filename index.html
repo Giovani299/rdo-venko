@@ -16064,7 +16064,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       '<div class="fz-tela-topo"><div><div class="fz-kicker">'+fzI(enc ? 'lua' : 'sol')+(enc ? 'Fim do dia' : 'Abertura do dia')+'</div><h2 id="fzConfTit">'+esc(I.equipe)+'</h2>'+
         '<div class="fz-conf-meta"><span>'+fzI('pino')+esc(I.obra)+'</span><span>'+fzI('hoje')+esc(fmtDate(C.data))+' · <b id="fzRelogio">'+esc(fzRelogioTxt())+'</b></span><span>'+fzI('pessoas')+pres+' de '+membros.length+' com ponto hoje</span></div></div>'+
         '<button type="button" class="btn ghost sm" id="fzConfFechar">'+fzI('x')+'Fechar</button></div>'+
-      '<p class="fz-msg">'+(enc ? 'Digite quantas ferramentas estão com a equipe e funcionando. Tem que bater com a contagem da manhã. Se faltar, diga quantas quebraram.' : 'Digite quantas ferramentas estão com a equipe e funcionando.')+'</p>';
+      '<p class="fz-msg">'+(enc ? 'Digite quantas ferramentas da equipe estão na obra e funcionando. Ferramenta deixada em outra frente de serviço conta como presente. Só entra como falta o que perdeu, sumiu ou quebrou. Tem que bater com a contagem da manhã.' : 'Digite quantas ferramentas da equipe estão na obra e funcionando. Ferramenta deixada em outra frente de serviço conta como presente. Só entra como falta o que perdeu, sumiu ou quebrou.')+'</p>';
     if(!C.itens.length) html += '<p class="hint">'+(enc ? 'Nenhuma ferramenta foi contada na abertura.' : 'Esta equipe ainda não tem ferramentas cadastradas. Peça ao gerente para cadastrar na aba Ferramentas.')+'</p>';
     html += '<div class="fz-cont-lista">'+C.itens.map(function(it, k){
       return '<div class="fz-cont" data-fzrow="'+k+'">'+
@@ -16076,7 +16076,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         '<div class="fz-cont-aviso" data-fzaviso="'+k+'"></div></div>';
     }).join('')+'</div>';
     html += '<div class="fz-just"><label for="fzJust"><b>Observação</b> <span class="hint" style="margin:0;">(opcional)</span></label>'+
-      '<textarea id="fzJust" rows="2" maxlength="1000" placeholder="Ex.: o carrinho ficou na outra frente de serviço.">'+esc(C.justificativa||'')+'</textarea>'+
+      '<textarea id="fzJust" rows="2" maxlength="1000" placeholder="Ex.: a marreta quebrou no corte da laje / a pá sumiu da vala.">'+esc(C.justificativa||'')+'</textarea>'+
       '<div class="fz-fotos">'+(C.fotos||[]).map(function(f, k){ return '<div class="fz-foto"><img alt="Foto '+(k+1)+'" data-fzfoto="'+k+'" src="'+esc(f.url||f.dataUrl||'')+'"><button type="button" data-fzfotodel="'+k+'" aria-label="Remover foto">×</button></div>'; }).join('')+
         '<label class="fz-foto-add"><input type="file" accept="image/*" capture="environment" multiple id="fzFotoInp">'+fzI('camera')+'<span>Foto</span></label></div></div>'+
       '<div class="fz-rodape"><div class="fz-rod-info"><b id="fzResumoTxt"></b><span class="hint" id="fzSalvoTxt" style="margin:0;">'+esc(C.salvoTxt||'Salvo automaticamente.')+'</span></div>'+
