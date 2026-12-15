@@ -1194,6 +1194,8 @@
   .fz-pt-outra{background:var(--status-stopped-bg,#FBEEDD);color:var(--status-stopped,#C97317);}
   .fz-eqnova{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
   .fz-eqnova input{flex:1 1 220px;min-width:0;}
+  /* v123: vários responsáveis pela conferência */
+  .fz-resps{margin-top:4px;max-height:220px;overflow-y:auto;}
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -15958,7 +15960,11 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   state.fz = { aba:'hoje', ferramentas:[], checklists:[], confs:[], especiais:[], pend:null, carregou:false, carregando:false, filtroObra:'', busca:'',
     edit:null, conf:null, ultimaVerif:0 };
   function fzGerente(){ var u = state.currentUser; return !!(u && (u.is_admin || u.acesso_obras_gestao !== false)); }
-  function fzPodeVer(){ var u = state.currentUser; if(!u) return false; return fzGerente() || (state.fz.checklists||[]).some(function(c){ return c.responsavel_id===u.id && c.ativo; }) || notifEhResponsavelRdo(u); }
+  // v123: um checklist pode ter vários responsáveis (qualquer um deles faz a conferência)
+  function fzResps(c){ var l = (c && c.responsaveis && c.responsaveis.length) ? c.responsaveis.slice() : []; if(c && c.responsavel_id && l.indexOf(c.responsavel_id)===-1) l.unshift(c.responsavel_id); return l; }
+  function fzEhResp(c, u){ return !!(u && c && fzResps(c).indexOf(u.id)>-1); }
+  function fzRespNomes(c){ var n = fzResps(c).map(function(id){ var p = fzPerfil(id); return p ? p.nome : null; }).filter(Boolean); return n.length ? n.join(', ') : ''; }
+  function fzPodeVer(){ var u = state.currentUser; if(!u) return false; return fzGerente() || (state.fz.checklists||[]).some(function(c){ return fzEhResp(c, u) && c.ativo; }) || notifEhResponsavelRdo(u); }
   function ferrPodeVer(){ return fzPodeVer(); }
   function ferrAtualizarAba(){ var b = document.getElementById('tabFerramentas'); if(b) b.style.display = fzPodeVer() ? '' : 'none'; }
   function fzHoje(){ return (state.fz.pend && state.fz.pend.hoje) || (function(){ try{ return new Date().toLocaleDateString('en-CA', { timeZone:'America/Sao_Paulo' }); }catch(e){ return todayISO(); } })(); }
@@ -16030,7 +16036,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var root = document.getElementById('view-ferramentas'); if(!root) return;
     var F = state.fz, ger = fzGerente(), u = state.currentUser || {}, hoje = fzHoje();
     if(!ger && F.aba!=='hoje') F.aba = 'hoje';
-    var nPend = F.carregou ? F.checklists.filter(function(c){ return (ger || c.responsavel_id===u.id) && fzSituacaoDia(c, hoje).cor==='amarelo'; }).length : 0;
+    var nPend = F.carregou ? F.checklists.filter(function(c){ return (ger || fzEhResp(c, u)) && fzSituacaoDia(c, hoje).cor==='amarelo'; }).length : 0;
     var nDivAb = (F.ocorr||[]).filter(fzOcAberta).length;
     if(F.aba==='checklist' && !ehAdmin()) F.aba = 'hoje';
     var abas = [['hoje','Hoje','hoje', nPend]].concat(ehAdmin() ? [['checklist','Checklist','check', nDivAb]] : []).concat(ger ? [['checklists','Configurar checklists','lista', F.checklists.length],['cadastro','Ferramentas','chave', F.ferramentas.length]] : []);
@@ -16057,7 +16063,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   // ----- Hoje -----
   function fzHojeRender(corpo){
     var F = state.fz, u = state.currentUser || {}, ger = fzGerente(), hoje = fzHoje();
-    var cks = F.checklists.filter(function(c){ return ger || c.responsavel_id===u.id; });
+    var cks = F.checklists.filter(function(c){ return ger || fzEhResp(c, u); });
     var obrasIds = []; cks.forEach(function(c){ if(obrasIds.indexOf(c.obra_id)===-1) obrasIds.push(c.obra_id); });
     var pend = ((F.pendTodos||{}).itens||[]);
     var vis = cks.filter(function(c){ return !F.filtroObra || c.obra_id===F.filtroObra; });
@@ -16080,7 +16086,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       '</div></section>';
     var ocAb = ehAdmin() ? (F.ocorr||[]).filter(fzOcAberta) : [];
     if(ocAb.length) html += '<button type="button" class="fz-div-banner" data-fzir="checklist"><span class="fz-aviso-ic">'+fzI('alerta')+'</span><span><b>'+ocAb.length+' divergência'+(ocAb.length>1?'s':'')+' aguardando decisão</b><small>'+esc(fmtMoeda(ocAb.reduce(function(s,o){ return s+(Number(o.valor_estimado)||0); },0)))+' em ferramentas que faltaram</small></span>'+fzI('seta')+'</button>';
-    var atrasos = pend.filter(function(p){ return p.data!==hoje && (p.situacao==='atrasado' || p.situacao==='nao_realizado') && (ger || p.responsavel_id===u.id) && (!F.filtroObra || cks.some(function(c){ return c.id===p.checklist_id && c.obra_id===F.filtroObra; })); });
+    var atrasos = pend.filter(function(p){ return p.data!==hoje && (p.situacao==='atrasado' || p.situacao==='nao_realizado') && (ger || p.responsavel_id===u.id || cks.some(function(c){ return c.id===p.checklist_id; })) && (!F.filtroObra || cks.some(function(c){ return c.id===p.checklist_id && c.obra_id===F.filtroObra; })); });
     if(atrasos.length) html += '<section class="fz-aviso"><div class="fz-aviso-top"><span class="fz-aviso-ic">'+fzI('alerta')+'</span><div><b>'+atrasos.length+' pendência'+(atrasos.length>1?'s':'')+' de dias anteriores</b><span>Conferências que não foram feitas no dia certo.</span></div></div><ul class="fz-aviso-lista">'+atrasos.map(function(p){
       return '<li><span class="fz-data">'+esc(fmtDate(p.data).slice(0,5))+'</span><div class="fz-aviso-txt"><b>'+esc(p.equipe)+'</b><span>'+esc(p.obra)+' · '+esc(p.responsavel||'—')+'</span></div><span class="fz-tag fz-vermelho">'+(p.tipo==='abertura' ? 'Abertura não realizada' : 'Encerramento não realizado')+'</span>'+
         (p.tipo==='encerramento' ? '<button type="button" class="btn primary sm" data-fzconf="'+esc(p.checklist_id)+'|'+esc(p.data)+'|encerramento">'+fzI('lua')+'Fazer encerramento</button>' : '')+'</li>'; }).join('')+'</ul></section>';
@@ -16096,7 +16102,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       lista.sort(function(a,b){ return String((fzEquipe(a.equipe_id)||{}).nome||'').localeCompare(String((fzEquipe(b.equipe_id)||{}).nome||''), 'pt-BR', {numeric:true}); }).forEach(function(ck){
         var eq = fzEquipe(ck.equipe_id) || { nome:'Equipe' }, p = fzPerfil(ck.responsavel_id), s = fzSituacaoDia(ck, hoje);
         var ab = fzConf(ck.id, hoje, 'abertura'), en = fzConf(ck.id, hoje, 'encerramento');
-        var meu = ck.responsavel_id===u.id || ger, ativ = fzDiaAtividade(ck, hoje);
+        var meu = fzEhResp(ck, u) || ger, ativ = fzDiaAtividade(ck, hoje);
         var pEn = pend.find(function(x){ return x.checklist_id===ck.id && x.data===hoje && x.tipo==='encerramento'; });
         var fsEq = F.ferramentas.filter(function(f){ return f.equipe_id===ck.equipe_id && f.ativo!==false && f.estado!=='baixada'; }).sort(function(a,b){ return String(a.nome).localeCompare(String(b.nome), 'pt-BR'); });
         var nFerr = fsEq.reduce(function(t, f){ return t + (f.quantidade||0); }, 0);
@@ -16108,7 +16114,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         var pEnc = !ativ ? passo('Encerramento','pausa','off','—','') : enOk ? passo('Encerramento', fzIrregular(en)?'alerta':'check', fzIrregular(en)?'div':'ok', esc(fzHora(en.concluido_em)), fzIrregular(en)?'com divergência':'sem irregularidades')
           : !abOk ? passo('Encerramento','cadeado','bloq','Depois da abertura','') : (pEn && pEn.situacao==='aguardando_horario') ? passo('Encerramento','cadeado','bloq','Libera às '+esc(pEn.libera_em),'horário do fim do serviço') : passo('Encerramento','relogio','pend', en ? 'Rascunho salvo' : 'Pendente','no fim do serviço');
         html += '<article class="fz-team fz-s-'+s.cor+'">'+
-          '<header class="fz-team-top"><span class="fz-mono"><small>EQ</small>'+esc(fzMono(eq.nome))+'</span><div class="fz-team-nome"><b>'+esc(eq.nome)+'</b><span class="fz-meta"><span>'+fzI('user')+esc(p ? p.nome : 'Sem responsável')+'</span><i></i><span>'+fzI('chave')+nFerr+' ferramenta'+(nFerr===1?'':'s')+'</span></span></div></header>'+
+          '<header class="fz-team-top"><span class="fz-mono"><small>EQ</small>'+esc(fzMono(eq.nome))+'</span><div class="fz-team-nome"><b>'+esc(eq.nome)+'</b><span class="fz-meta"><span>'+fzI('user')+esc(fzRespNomes(ck) || 'Sem responsável')+'</span><i></i><span>'+fzI('chave')+nFerr+' ferramenta'+(nFerr===1?'':'s')+'</span></span></div></header>'+
           '<span class="fz-status fz-'+s.cor+'"><i></i>'+esc(s.txt)+'</span>'+
           '<ol class="fz-trilha">'+pAb+pEnc+'</ol>'+
           '<details class="fz-eq-mais"><summary>'+fzI('chave')+'<span>Ferramentas e integrantes</span><em>'+fsEq.length+(fsEq.length===1?' item':' itens')+' · '+integ.length+(integ.length===1?' pessoa':' pessoas')+'</em></summary>'+
@@ -16558,6 +16564,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
 
   // ---------- bloqueio: checklist obrigatório pendente ----------
   var fzTimer = null;
+  var FZ_BLOQUEIO_ATIVO = false;
   function fzVerificar(forcar){
     if(!state.currentUser || !supabaseClient){ fzBloqueioMostrar([]); return; }
     var app = document.getElementById('app'); if(app && app.style.display==='none') return;
@@ -16566,7 +16573,8 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     Promise.resolve(supabaseClient.rpc('vk_ferr_pendencias', { p_todos:false })).then(function(res){
       if(res.error) return;
       F.pend = res.data || { itens:[] };
-      var bloq = (F.pend.itens||[]).filter(function(p){ return p.bloqueia; });
+      // v123: aviso obrigatório (tela que trava o app) desligado durante a fase de teste
+      var bloq = FZ_BLOQUEIO_ATIVO ? (F.pend.itens||[]).filter(function(p){ return p.bloqueia; }) : [];
       fzBloqueioMostrar(bloq);
       if((F.pend.itens||[]).length && !F.carregou) fzCarregar().then(ferrAtualizarAba);
     }, function(){});
@@ -16613,7 +16621,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
         var fs = F.ferramentas.filter(function(f){ return f.equipe_id===c.equipe_id && f.ativo!==false && f.estado!=='baixada'; });
         var tot = fs.reduce(function(t,f){ return t + (f.quantidade||0)*(Number(f.valor)||0); }, 0);
         return '<article class="fz-team fz-ck">'+
-          '<header class="fz-team-top"><span class="fz-mono"><small>EQ</small>'+esc(fzMono(eq.nome))+'</span><div class="fz-team-nome"><b>'+esc(eq.nome)+'</b><span class="fz-meta">'+fzI('user')+'Conferência: '+esc(p?p.nome:'—')+'</span></div></header>'+
+          '<header class="fz-team-top"><span class="fz-mono"><small>EQ</small>'+esc(fzMono(eq.nome))+'</span><div class="fz-team-nome"><b>'+esc(eq.nome)+'</b><span class="fz-meta">'+fzI('user')+'Conferência: '+esc(fzRespNomes(c) || '—')+'</span></div></header>'+
           '<div class="fz-dias" aria-label="Dias de trabalho">'+FZ_DIAS.map(function(d){ var on = (c.dias||[]).indexOf(d[0])>-1; return '<span class="'+(on?'on':'')+'" title="'+(on?'Trabalha':'Não trabalha')+'">'+d[1]+'</span>'; }).join('')+'</div>'+
           '<div class="fz-ck-info"><span>'+fzI('relogio')+'Encerramento a partir das <b>'+esc(String(c.encerramento_a_partir||'20:00').slice(0,5))+'</b></span><span>'+fzI('hoje')+(c.trabalha_feriado ? 'Trabalha em feriado' : 'Folga em feriado')+'</span></div>'+
           '<div class="fz-ck-ferr"><div class="fz-ck-ferr-top"><span class="fz-rot">Ferramentas da equipe</span><span>'+fs.length+(fs.length===1?' item':' itens')+(ehAdmin() ? ' · '+esc(fmtMoeda(tot)) : '')+'</span></div>'+
@@ -16638,7 +16646,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   }
   function fzCfgDe(c){
     var ferr = {}; state.fz.ferramentas.forEach(function(f){ if(f.equipe_id===(c ? c.equipe_id : null) && f.ativo!==false && f.estado!=='baixada') ferr[f.id] = true; });
-    return { id:c ? c.id : null, responsavel:c ? c.responsavel_id : '', dias:c ? (c.dias||[]).slice() : [1,2,3,4,5], feriado:c ? !!c.trabalha_feriado : false, hora:c ? String(c.encerramento_a_partir||'20:00').slice(0,5) : '20:00', ferr:ferr, novas:[] };
+    return { id:c ? c.id : null, resps:c ? fzResps(c) : [], dias:c ? (c.dias||[]).slice() : [1,2,3,4,5], feriado:c ? !!c.trabalha_feriado : false, hora:c ? String(c.encerramento_a_partir||'20:00').slice(0,5) : '20:00', ferr:ferr, novas:[] };
   }
   function fzChecklistForm(corpo){
     var F = state.fz, E = F.edit;
@@ -16656,14 +16664,14 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     }
     E.equipes.forEach(function(eqId){
       var eq = fzEquipe(eqId)||{ nome:'Equipe' }; if(!E.cfg[eqId]) E.cfg[eqId] = fzCfgDe(F.checklists.find(function(c){ return c.equipe_id===eqId; }) || { equipe_id:eqId, dias:[1,2,3,4,5] }); var g = E.cfg[eqId];
-      if(!g.responsavel){ var o = fzObra(E.obraId); g.responsavel = (o && o.responsavelRdo) || ''; }
+      if(!g.resps.length && !g.mexeuResp){ var o = fzObra(E.obraId); if(o && o.responsavelRdo) g.resps = [o.responsavelRdo]; }
       var disp = F.ferramentas.filter(function(f){ return f.ativo!==false && f.estado!=='baixada' && (f.equipe_id===eqId || (!f.equipe_id && (!f.obra_id || f.obra_id===E.obraId))); });
       html += '<div class="fz-eqbox"><h4>'+esc(eq.nome)+'</h4>'+
         '<div class="fz-passo"><span class="fz-num">3</span><div style="flex:1;"><b>Ferramentas da equipe</b><p class="hint" style="margin:2px 0 6px;">Marque as ferramentas que ficam com esta equipe (só aparecem as sem equipe desta obra ou já da equipe).</p>'+
           (disp.length ? '<div class="fz-ferr-sel">'+disp.map(function(f){ return '<label class="fz-chk'+(g.ferr[f.id]?' on':'')+'"><input type="checkbox" data-fzckf="'+esc(eqId)+'|'+esc(f.id)+'"'+(g.ferr[f.id]?' checked':'')+'> '+esc(f.nome)+(f.codigo?' <small>'+esc(f.codigo)+'</small>':'')+' <small>×'+f.quantidade+'</small></label>'; }).join('')+'</div>' : '<p class="hint">Nenhuma ferramenta disponível. Cadastre abaixo.</p>')+
           g.novas.map(function(n, k){ return '<div class="fz-nova"><input type="text" placeholder="Nome" value="'+esc(n.nome)+'" data-fznova="'+esc(eqId)+'|'+k+'|nome"><input type="text" placeholder="Código" value="'+esc(n.codigo)+'" data-fznova="'+esc(eqId)+'|'+k+'|codigo"><input type="text" inputmode="numeric" data-fzint maxlength="5" placeholder="Qtd." value="'+esc(n.quantidade)+'" data-fznova="'+esc(eqId)+'|'+k+'|quantidade">'+(ehAdmin() ? '<input type="text" inputmode="numeric" data-fzmoeda placeholder="Valor R$ 0,00" value="'+esc(n.valor)+'" data-fznova="'+esc(eqId)+'|'+k+'|valor">' : '')+'<button type="button" class="btn ghost sm" data-fznovadel="'+esc(eqId)+'|'+k+'">×</button></div>'; }).join('')+
           '<button type="button" class="btn ghost sm" data-fznovaadd="'+esc(eqId)+'">＋ Cadastrar ferramenta nova para esta equipe</button></div></div>'+
-        '<div class="fz-passo"><span class="fz-num">4</span><div class="fz-grid2" style="flex:1;"><div class="field" style="margin:0;"><label>Responsável pela conferência</label><select data-fzckresp="'+esc(eqId)+'"><option value="">Selecione…</option>'+(state.profiles||[]).map(function(p){ return '<option value="'+esc(p.id)+'"'+(p.id===g.responsavel?' selected':'')+'>'+esc(p.nome)+(p.cargo?' — '+esc(p.cargo):'')+'</option>'; }).join('')+'</select></div>'+
+        '<div class="fz-passo"><span class="fz-num">4</span><div class="fz-grid2" style="flex:1;"><div class="field" style="margin:0;grid-column:1/-1;"><label>Responsáveis pela conferência <span class="hint" style="margin:0;">(marque um ou mais)</span></label><div class="fz-chips fz-resps">'+(state.profiles||[]).filter(function(p){ return !p.painel_tv; }).map(function(p){ var on = g.resps.indexOf(p.id)>-1; return '<label class="fz-chk'+(on?' on':'')+'"><input type="checkbox" data-fzckresp="'+esc(eqId)+'|'+esc(p.id)+'"'+(on?' checked':'')+'> '+esc(p.nome)+'</label>'; }).join('')+'</div></div>'+
           '<div class="field" style="margin:0;"><label>Encerramento liberado a partir de</label><input type="time" data-fzckhora="'+esc(eqId)+'" value="'+esc(g.hora)+'"></div>'+
           '<div class="field" style="margin:0;grid-column:1/-1;"><label>Dias de trabalho</label><div class="fz-chips">'+FZ_DIAS.map(function(d){ var on = g.dias.indexOf(d[0])>-1; return '<label class="fz-chk'+(on?' on':'')+'"><input type="checkbox" data-fzckdia="'+esc(eqId)+'|'+d[0]+'"'+(on?' checked':'')+'> '+d[1]+'</label>'; }).join('')+
             '<label class="fz-chk'+(g.feriado?' on':'')+'"><input type="checkbox" data-fzckfer="'+esc(eqId)+'"'+(g.feriado?' checked':'')+'> Trabalha em feriado</label></div></div></div></div>'+
@@ -16696,7 +16704,11 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     corpo.querySelectorAll('[data-fznovaadd]').forEach(function(b){ b.addEventListener('click', function(){ E.cfg[b.getAttribute('data-fznovaadd')].novas.push({ nome:'', codigo:'', quantidade:1, valor:'' }); renderFerramentas(); }); });
     corpo.querySelectorAll('[data-fznovadel]').forEach(function(b){ b.addEventListener('click', function(){ var p = b.getAttribute('data-fznovadel').split('|'); E.cfg[p[0]].novas.splice(+p[1], 1); renderFerramentas(); }); });
     corpo.querySelectorAll('[data-fznova]').forEach(function(i){ i.addEventListener('input', function(){ var p = i.getAttribute('data-fznova').split('|'); E.cfg[p[0]].novas[+p[1]][p[2]] = i.value; }); });
-    corpo.querySelectorAll('[data-fzckresp]').forEach(function(s){ s.addEventListener('change', function(){ E.cfg[s.getAttribute('data-fzckresp')].responsavel = s.value; }); });
+    corpo.querySelectorAll('[data-fzckresp]').forEach(function(cb){ cb.addEventListener('change', function(){
+      var pr = cb.getAttribute('data-fzckresp').split('|'), g = E.cfg[pr[0]]; g.mexeuResp = true;
+      g.resps = g.resps.filter(function(x){ return x!==pr[1]; }); if(cb.checked) g.resps.push(pr[1]);
+      cb.closest('.fz-chk').classList.toggle('on', cb.checked);
+    }); });
     corpo.querySelectorAll('[data-fzckhora]').forEach(function(s){ s.addEventListener('change', function(){ E.cfg[s.getAttribute('data-fzckhora')].hora = s.value || '20:00'; }); });
     corpo.querySelectorAll('[data-fzckdia]').forEach(function(i){ i.addEventListener('change', function(){ var p = i.getAttribute('data-fzckdia').split('|'), g = E.cfg[p[0]], d = +p[1]; g.dias = g.dias.filter(function(x){ return x!==d; }); if(i.checked) g.dias.push(d); g.dias.sort(); i.closest('.fz-chk').classList.toggle('on', i.checked); }); });
     corpo.querySelectorAll('[data-fzckfer]').forEach(function(i){ i.addEventListener('change', function(){ E.cfg[i.getAttribute('data-fzckfer')].feriado = i.checked; i.closest('.fz-chk').classList.toggle('on', i.checked); }); });
@@ -16706,7 +16718,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var F = state.fz, E = F.edit, u = state.currentUser || {};
     for(var i=0;i<E.equipes.length;i++){
       var g = E.cfg[E.equipes[i]], nomeEq = (fzEquipe(E.equipes[i])||{}).nome;
-      if(!g.responsavel){ toast('Escolha o responsável pela conferência da '+nomeEq+'.','error'); return; }
+      if(!g.resps.length){ toast('Marque pelo menos um responsável pela conferência da '+nomeEq+'.','error'); return; }
       if(!g.dias.length){ toast('Marque pelo menos um dia de trabalho da '+nomeEq+'.','error'); return; }
       for(var k=0;k<g.novas.length;k++){ var n = g.novas[k]; if(String(n.nome||'').trim().length<2 || !(+n.quantidade>0) || (ehAdmin() && plNumero(n.valor)==null)){ toast('Complete '+(ehAdmin() ? 'nome, quantidade e valor' : 'nome e quantidade')+' da ferramenta nova da '+nomeEq+'.','error'); return; } }
     }
@@ -16714,7 +16726,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     var agora = new Date().toISOString(), hoje = fzHoje();
     var passos = E.equipes.map(function(eqId){
       var g = E.cfg[eqId];
-      var dados = { obra_id:E.obraId, equipe_id:eqId, responsavel_id:g.responsavel, dias:g.dias, trabalha_feriado:g.feriado, encerramento_a_partir:g.hora, ativo:true, atualizado_em:agora };
+      var dados = { obra_id:E.obraId, equipe_id:eqId, responsavel_id:g.resps[0], responsaveis:g.resps, dias:g.dias, trabalha_feriado:g.feriado, encerramento_a_partir:g.hora, ativo:true, atualizado_em:agora };
       var pCk = g.id ? Promise.resolve(supabaseClient.from('ferr_checklists').update(dados).eq('id', g.id)) : Promise.resolve(supabaseClient.from('ferr_checklists').insert(Object.assign({ criado_por:u.id }, dados)));
       var marcadas = Object.keys(g.ferr), atuais = F.ferramentas.filter(function(f){ return f.equipe_id===eqId; }).map(function(f){ return f.id; });
       var entram = marcadas.filter(function(id){ return atuais.indexOf(id)===-1; }), saem = atuais.filter(function(id){ return marcadas.indexOf(id)===-1; });
