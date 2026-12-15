@@ -1211,6 +1211,13 @@
   .fz-eq-nome{display:block;font-size:13px;color:var(--ink);margin-top:4px;}
   .fz-pessoas2 .eqb{margin:0 0 8px;}
   .fz-pessoas2 .eqb-head{cursor:pointer;}
+  /* v126: relatório de ferramentas */
+  .fz-rel-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .fz-rel-btn svg,.fz-rel h3 svg{width:16px;height:16px;}
+  .fz-rel{max-width:560px;}
+  .fz-rel h3{display:flex;align-items:center;gap:8px;}
+  .fz-rel .fz-grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;}
+  @media (max-width:560px){ .fz-rel .fz-grid3{grid-template-columns:1fr;} }
   /* v110: Equipes (nome, obra e integrantes) */
   .eq-barra{display:flex;flex-direction:column;gap:8px;}
   .eq-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -16452,6 +16459,186 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     });
   }
 
+  // ---------- v126: relatório de ferramentas em Excel (por obra e período; só administradores) ----------
+  function fzMesLimites(ym){ var a = +ym.slice(0,4), m = +ym.slice(5,7); var ult = new Date(Date.UTC(a, m, 0)).getUTCDate(); return [ym+'-01', ym+'-'+String(ult).padStart(2,'0')]; }
+  function fzRelatorioAbrir(){
+    if(!ehAdmin()){ toast('Só os administradores podem gerar este relatório.','error'); return; }
+    var obras = (state.obras||[]).filter(function(o){ return o.status!=='concluida'; }).sort(function(a,b){ return (a.nome||'').localeCompare(b.nome||''); });
+    var K = state.fz.chk || {}, hoje = fzHoje(), ym = hoje.slice(0,7), lim = fzMesLimites(ym);
+    var w = document.createElement('div'); w.className = 'overlay fz-top';
+    w.innerHTML = '<div class="modal fz-rel" role="dialog" aria-modal="true" aria-labelledby="fzRelTit"><h3 id="fzRelTit">'+fzI('lista')+'Relatório de ferramentas</h3>'+
+      '<p class="hint" style="margin:0 0 10px;">Excel com a quantidade de equipamentos da obra, quanto tinha no começo e no fim do período, o valor gasto em compras e o valor das perdas, além dos checklists e das divergências.</p>'+
+      '<div class="field"><label for="fzRelObra">Obra</label><select id="fzRelObra">'+obras.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===K.obra?' selected':'')+'>'+esc(o.nome)+'</option>'; }).join('')+'</select></div>'+
+      '<div class="fz-grid3"><div class="field"><label for="fzRelMes">Mês</label><input type="month" id="fzRelMes" value="'+esc(ym)+'"></div>'+
+        '<div class="field"><label for="fzRelDe">De</label><input type="date" id="fzRelDe" value="'+esc(lim[0])+'"></div>'+
+        '<div class="field"><label for="fzRelAte">Até</label><input type="date" id="fzRelAte" value="'+esc(lim[1])+'"></div></div>'+
+      '<p class="hint" style="margin:0;">Escolha o mês para preencher as datas, ou ajuste o dia de início e de fim.</p>'+
+      '<div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px;"><button type="button" class="btn ghost" data-a="c">Cancelar</button><button type="button" class="btn primary" data-a="o">'+fzI('lista')+'Gerar Excel</button></div></div>';
+    document.getElementById('modal-root').appendChild(w);
+    var mes = w.querySelector('#fzRelMes'), de = w.querySelector('#fzRelDe'), ate = w.querySelector('#fzRelAte');
+    mes.addEventListener('change', function(){ if(!/^\d{4}-\d{2}$/.test(mes.value)) return; var l = fzMesLimites(mes.value); de.value = l[0]; ate.value = l[1]; });
+    w.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('[data-a]'); a = a && a.getAttribute('data-a');
+      if(e.target===w || a==='c'){ w.remove(); return; }
+      if(a!=='o') return;
+      var ob = w.querySelector('#fzRelObra').value;
+      if(!ob){ toast('Escolha a obra.','error'); return; }
+      if(!de.value || !ate.value || ate.value < de.value){ toast('Confira as datas: a data final não pode ser antes da inicial.','error'); return; }
+      var bt = w.querySelector('[data-a="o"]'); bt.disabled = true; bt.textContent = 'Gerando…';
+      fzRelatorioGerar(ob, de.value, ate.value).then(function(){ w.remove(); }, function(){ bt.disabled = false; bt.innerHTML = fzI('lista')+'Gerar Excel'; });
+    });
+  }
+  function fzRelatorioGerar(obraId, de, ate){
+    return Promise.resolve(supabaseClient.rpc('vk_ferr_relatorio', { p_obra:obraId, p_de:de, p_ate:ate })).then(function(res){
+      if(res.error){ toast('Não foi possível gerar o relatório: '+fzErro(res), 'error'); throw res.error; }
+      var d = res.data || {};
+      var nomeObra = String(d.obra||'Obra').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60);
+      var arquivo = 'Ferramentas - '+nomeObra+' - '+fmtDate(de).replace(/\//g,'-')+' a '+fmtDate(ate).replace(/\//g,'-')+'.xlsx';
+      var baixar = function(buf){
+        var blob = new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = arquivo;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+        toast('Relatório gerado: '+arquivo, 'ok');
+      };
+      return carregarLibs(['exceljs']).then(function(){ return typeof cdmPrepararLogo==='function' ? cdmPrepararLogo() : null; }).then(function(){
+        return fzRelatorioXlsx(ExcelJS, d).xlsx.writeBuffer();
+      }).then(baixar).catch(function(err){
+        try{ console.warn('Relatório de ferramentas: usando o modelo simples.', err); }catch(e){}
+        return carregarLibs(['xlsx']).then(function(){ XLSX.writeFile(fzRelatorioSimples(d), arquivo); toast('Relatório gerado: '+arquivo, 'ok'); }, function(e){ avisoLibFalhou(['xlsx']); throw e; });
+      });
+    });
+  }
+  var FZ_OC_SIT = { aguardando_analise:'Aguardando decisão', em_investigacao:'Em investigação', aguardando_justificativa:'Aguardando justificativa', responsabilidade_confirmada:'Responsabilidade confirmada', desconto_aprovado:'Perda aprovada', recuperada:'Ferramenta apareceu', cancelada:'Cancelada', resolvida:'Resolvida' };
+  function fzRelSerial(iso){ if(!iso) return null; iso = String(iso).slice(0,10); return (Date.UTC(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)) - Date.UTC(1899,11,30))/86400000; }
+  function fzRelLinhasFerr(d){
+    return (d.ferramentas||[]).map(function(f){
+      return [f.nome||'', f.codigo||'', f.categoria||'', f.equipe||'Sem equipe', Number(f.valor)||0, f.q_inicio||0, f.compra_q||0, f.perda_q||0, null, f.q_fim||0, f.q_atual||0, Number(f.compra_v)||0, Number(f.perda_v)||0, null];
+    });
+  }
+  function fzRelatorioSimples(d){
+    var cab = ['Ferramenta','Código','Categoria','Equipe','Valor unitário (R$)','Qtd. no início','Compras (qtd.)','Perdas (qtd.)','Outras movimentações','Qtd. no fim','Qtd. hoje','Gasto em compras (R$)','Valor das perdas (R$)','Valor em estoque no fim (R$)'];
+    var aoa = [cab].concat(fzRelLinhasFerr(d).map(function(l){ l[8] = l[9]-l[5]-l[6]+l[7]; l[13] = l[9]*l[4]; return l; }));
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Relatório de ferramentas — '+(d.obra||'')], ['Período', fmtDate(d.de)+' a '+fmtDate(d.ate)], []].concat(aoa)), 'Ferramentas');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Data','Tipo','Equipes','Feito por','Ferramentas','Contado','Faltou','Pessoas']].concat((d.conferencias||[]).map(function(c){ return [fmtDate(c.data), c.tipo==='abertura'?'Abertura':'Fim do dia', c.equipes||'', c.feito_por||'', c.itens, c.contado, c.faltou, c.pessoas]; }))), 'Checklists');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Data','Equipe','Ferramenta','Código','Qtd.','Valor (R$)','Situação','Descontado (R$)','Quem pagou']].concat((d.ocorrencias||[]).map(function(o){ return [fmtDate(o.data), o.equipe||'', o.ferramenta||'', o.codigo||'', o.quantidade, Number(o.valor)||0, FZ_OC_SIT[o.status]||o.status, Number(o.descontado)||0, o.pessoas||'']; }))), 'Perdas e divergências');
+    return wb;
+  }
+  function fzRelatorioXlsx(ExcelJS, d){
+    var wb = new ExcelJS.Workbook();
+    wb.creator = 'RDO Venko'; wb.company = 'Construtora Venko'; wb.title = 'Relatório de ferramentas — '+(d.obra||''); wb.created = new Date();
+    var logoId = null;
+    if(typeof CDM_LOGO!=='undefined' && CDM_LOGO){ try{ logoId = wb.addImage({ base64:CDM_LOGO, extension:'png' }); }catch(e){ logoId = null; } }
+    var periodo = fmtDate(d.de)+' a '+fmtDate(d.ate);
+    var gerado = new Date().toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo' })+' por '+((state.currentUser||{}).nome||'');
+    var cabD = { ident:null, logoRatio:(typeof CDM_LOGO_RATIO!=='undefined' ? CDM_LOGO_RATIO : 4.8) };
+    var MOEDA = '"R$" #,##0.00;-"R$" #,##0.00;"—"', INT = '#,##0;-#,##0;"—"';
+    var dir = function(ws, n){ var c = ws.getCell(1, n-1); c.value = 'CONTROLE DE FERRAMENTAS'; };
+    var linhaInfo = function(extra){ return 'Obra: '+(d.obra||'')+'   ·   Período: '+periodo+(extra ? '   ·   '+extra : '')+'   ·   Gerado em '+gerado; };
+    var celula = function(cel, v, o){ o = o || {}; cel.value = (v===undefined || v==='') ? null : v; if(o.fmt) cel.numFmt = o.fmt;
+      cel.font = pxvFonte({ bold:!!o.b, color:{ argb:o.cor || PXV.preto } }); cel.alignment = { vertical:'middle', horizontal:o.al || 'center', indent:(o.al==='left' ? 1 : 0), wrapText:!!o.wrap };
+      cel.border = { bottom:{ style:'thin', color:{ argb:PXV.linha } } }; if(o.fill) cel.fill = pxvFill(o.fill); };
+
+    // ---------- Aba Resumo / Ferramentas ----------
+    var linhas = fzRelLinhasFerr(d);
+    var NC = 14, HC = 9;
+    var ws = wb.addWorksheet('Ferramentas', { properties:{ tabColor:{ argb:PXV.amarelo } }, views:[{ state:'frozen', xSplit:1, ySplit:HC, showGridLines:false }] });
+    [30,11,13,18,13,10,10,10,12,10,10,15,15,16].forEach(function(wd, i){ ws.getColumn(i+1).width = wd; });
+    pxvCabecalho(wb, ws, NC, 'RELATÓRIO DE FERRAMENTAS', cabD, linhaInfo(linhas.length+' ferramenta'+(linhas.length===1?'':'s')), logoId); dir(ws, NC);
+    var cab = ['Ferramenta','Código','Categoria','Equipe','Valor unitário','Qtd. no início','Compras (qtd.)','Perdas (qtd.)','Outras movimen-tações','Qtd. no fim','Qtd. hoje','Gasto em compras','Valor das perdas','Valor em estoque no fim'];
+    pxvCabColunas(ws, HC, cab);
+    var r0 = HC+1, rN = HC+Math.max(linhas.length, 1);
+    if(!linhas.length) pxvLinhaVazia(ws, r0, NC, 'Nenhuma ferramenta nesta obra no período.');
+    var tot = { q0:0, q1:0, qa:0, cq:0, pq:0, cv:0, pv:0, est:0 };
+    linhas.forEach(function(l, i){
+      var rn = r0+i, row = ws.getRow(rn); row.height = 17;
+      var outras = l[9]-l[5]-l[6]+l[7];
+      celula(row.getCell(1), l[0], { al:'left', b:true });
+      celula(row.getCell(2), l[1]); celula(row.getCell(3), l[2]); celula(row.getCell(4), l[3], { al:'left' });
+      celula(row.getCell(5), l[4], { fmt:MOEDA });
+      celula(row.getCell(6), l[5], { fmt:INT }); celula(row.getCell(7), l[6], { fmt:INT, cor:'FF2E8F4E', b:l[6]>0 }); celula(row.getCell(8), l[7], { fmt:INT, cor:PXV.vermelho, b:l[7]>0 });
+      celula(row.getCell(9), { formula:'J'+rn+'-F'+rn+'-G'+rn+'+H'+rn, result:outras }, { fmt:INT, cor:PXV.cinza });
+      celula(row.getCell(10), l[9], { fmt:INT, b:true }); celula(row.getCell(11), l[10], { fmt:INT, cor:PXV.cinza });
+      celula(row.getCell(12), l[11], { fmt:MOEDA, cor:'FF2E8F4E' }); celula(row.getCell(13), l[12], { fmt:MOEDA, cor:PXV.vermelho, b:l[12]>0 });
+      celula(row.getCell(14), { formula:'J'+rn+'*E'+rn, result:l[9]*l[4] }, { fmt:MOEDA, b:true });
+      if(i%2===1) for(var c = 1; c<=NC; c++) row.getCell(c).fill = pxvFill(PXV.grupo);
+      tot.q0 += l[5]; tot.cq += l[6]; tot.pq += l[7]; tot.q1 += l[9]; tot.qa += l[10]; tot.cv += l[11]; tot.pv += l[12]; tot.est += l[9]*l[4];
+    });
+    // linha de totais
+    var rt = rN+1, rowT = ws.getRow(rt); rowT.height = 20;
+    var soma = function(col, res){ return linhas.length ? { formula:'SUM('+col+r0+':'+col+rN+')', result:res } : 0; };
+    var tv = [['TOTAL', null], [null], [null], [null], [null], [soma('F', tot.q0), INT], [soma('G', tot.cq), INT], [soma('H', tot.pq), INT], [soma('I', tot.q1-tot.q0-tot.cq+tot.pq), INT],
+      [soma('J', tot.q1), INT], [soma('K', tot.qa), INT], [soma('L', tot.cv), MOEDA], [soma('M', tot.pv), MOEDA], [soma('N', tot.est), MOEDA]];
+    tv.forEach(function(x, i){ var cel = rowT.getCell(i+1); cel.value = x[0]; if(x[1]) cel.numFmt = x[1];
+      cel.font = pxvFonte({ bold:true, size:9.5 }); cel.fill = pxvFill(PXV.faixa); cel.alignment = { vertical:'middle', horizontal:i===0 ? 'left' : 'center', indent:i===0 ? 1 : 0 };
+      cel.border = { top:{ style:'medium', color:{ argb:PXV.preto } } }; });
+    // indicadores no topo
+    var kpis = [
+      [1,1,'EQUIPAMENTOS NA OBRA (HOJE)', { formula:'K'+rt, result:tot.qa }, INT, PXV.preto],
+      [2,4,'QTD. NO COMEÇO DO PERÍODO', { formula:'F'+rt, result:tot.q0 }, INT, PXV.preto],
+      [5,7,'QTD. NO FIM DO PERÍODO', { formula:'J'+rt, result:tot.q1 }, INT, PXV.preto],
+      [8,10,'GASTO EM COMPRAS', { formula:'L'+rt, result:tot.cv }, MOEDA, 'FF2E8F4E'],
+      [11,12,'PERDAS DE MATERIAL', { formula:'M'+rt, result:tot.pv }, MOEDA, PXV.vermelho],
+      [13,14,'CHECKLISTS CONCLUÍDOS', (d.conferencias||[]).length, INT, PXV.preto]
+    ];
+    ws.getRow(6).height = 16; ws.getRow(7).height = 26; ws.getRow(8).height = 10;
+    kpis.forEach(function(k){
+      if(k[1]>k[0]){ ws.mergeCells(6,k[0],6,k[1]); ws.mergeCells(7,k[0],7,k[1]); }
+      var a = ws.getCell(6,k[0]), b = ws.getCell(7,k[0]);
+      a.value = k[2]; a.font = pxvFonte({ size:7.5, bold:true, color:{ argb:PXV.cinza } }); a.alignment = { vertical:'bottom', horizontal:'left', indent:1 };
+      b.value = k[3]; b.numFmt = k[4]; b.font = pxvFonte({ size:15, bold:true, color:{ argb:k[5] } }); b.alignment = { vertical:'middle', horizontal:'left', indent:1 };
+      for(var c = k[0]; c<=k[1]; c++){ ws.getCell(6,c).fill = pxvFill(PXV.faixa); ws.getCell(7,c).fill = pxvFill(PXV.faixa);
+        ws.getCell(7,c).border = { bottom:{ style:'thin', color:{ argb:PXV.linhaGrupo } } }; }
+    });
+    var rn2 = rt+2;
+    ws.mergeCells(rn2,1,rn2,NC);
+    var nota = ws.getCell(rn2,1);
+    nota.value = 'Qtd. no início = o que estava na obra no começo do primeiro dia. Qtd. no fim = o que estava no fim do último dia. Compras = ferramentas cadastradas ou acrescentadas na obra no período. Perdas = faltas com perda aprovada pelos administradores. Outras movimentações = transferências entre obras e ajustes.';
+    nota.font = pxvFonte({ size:8, italic:true, color:{ argb:PXV.cinza } }); nota.alignment = { wrapText:true, vertical:'top' }; ws.getRow(rn2).height = 34;
+    pxvPagina(ws, HC, 'Relatório de ferramentas');
+
+    // ---------- Aba Checklists ----------
+    var cs = d.conferencias || [], NC2 = 9;
+    var ws2 = wb.addWorksheet('Checklists', { views:[{ state:'frozen', ySplit:6, showGridLines:false }] });
+    [12,12,36,22,10,12,10,10,10].forEach(function(wd, i){ ws2.getColumn(i+1).width = wd; });
+    pxvCabecalho(wb, ws2, NC2, 'CHECKLISTS DO PERÍODO', cabD, linhaInfo(cs.length+' checklist'+(cs.length===1?'':'s')+' concluído'+(cs.length===1?'':'s')), logoId); dir(ws2, NC2);
+    pxvCabColunas(ws2, 6, ['Data','Tipo','Equipes','Feito por','Concluído às','Ferramentas contadas','Unidades contadas','Faltou (un.)','Pessoas']);
+    if(!cs.length) pxvLinhaVazia(ws2, 7, NC2, 'Nenhum checklist concluído nesta obra no período.');
+    cs.forEach(function(c, i){
+      var row = ws2.getRow(7+i); row.height = 16;
+      celula(row.getCell(1), fzRelSerial(c.data), { fmt:'dd/mm/yyyy' });
+      celula(row.getCell(2), c.tipo==='abertura' ? 'Abertura' : 'Fim do dia');
+      celula(row.getCell(3), c.equipes||'', { al:'left' }); celula(row.getCell(4), c.feito_por||'', { al:'left' });
+      celula(row.getCell(5), c.concluido_em ? fzHoraSo(c.concluido_em) : '');
+      celula(row.getCell(6), c.itens, { fmt:INT }); celula(row.getCell(7), c.contado, { fmt:INT });
+      celula(row.getCell(8), c.faltou, { fmt:INT, cor:c.faltou ? PXV.vermelho : PXV.preto, b:!!c.faltou }); celula(row.getCell(9), c.pessoas, { fmt:INT });
+      if(i%2===1) for(var k = 1; k<=NC2; k++) row.getCell(k).fill = pxvFill(PXV.grupo);
+    });
+    pxvPagina(ws2, 6, 'Checklists de ferramentas');
+
+    // ---------- Aba Perdas e divergências ----------
+    var oc = d.ocorrencias || [], NC3 = 11;
+    var ws3 = wb.addWorksheet('Perdas e divergências', { views:[{ state:'frozen', ySplit:6, showGridLines:false }] });
+    [12,20,26,11,8,13,13,22,13,34,34].forEach(function(wd, i){ ws3.getColumn(i+1).width = wd; });
+    pxvCabecalho(wb, ws3, NC3, 'PERDAS E DIVERGÊNCIAS', cabD, linhaInfo(oc.length+' registro'+(oc.length===1?'':'s')), logoId); dir(ws3, NC3);
+    pxvCabColunas(ws3, 6, ['Data','Equipe','Ferramenta','Código','Qtd.','Valor unitário','Valor','Situação','Descontado','Quem pagou','Observação']);
+    if(!oc.length) pxvLinhaVazia(ws3, 7, NC3, 'Nenhuma divergência nesta obra no período.');
+    oc.forEach(function(o, i){
+      var row = ws3.getRow(7+i);
+      row.height = Math.max(16, 12*Math.max(Math.ceil(String(o.pessoas||'').length/38), Math.ceil(String(o.justificativa||'').length/38), 1)+4);
+      var perda = o.status==='desconto_aprovado', aberta = ['aguardando_analise','em_investigacao','aguardando_justificativa','responsabilidade_confirmada'].indexOf(o.status)>-1;
+      celula(row.getCell(1), fzRelSerial(o.data), { fmt:'dd/mm/yyyy' });
+      celula(row.getCell(2), o.equipe||'', { al:'left' }); celula(row.getCell(3), o.ferramenta||'', { al:'left', b:true }); celula(row.getCell(4), o.codigo||'');
+      celula(row.getCell(5), o.quantidade, { fmt:INT }); celula(row.getCell(6), Number(o.valor_unit)||0, { fmt:MOEDA });
+      celula(row.getCell(7), Number(o.valor)||0, { fmt:MOEDA, b:true, cor:perda ? PXV.vermelho : PXV.preto });
+      celula(row.getCell(8), FZ_OC_SIT[o.status]||o.status, { cor:perda ? PXV.vermelho : (aberta ? PXV.extra : PXV.cinza), b:perda || aberta, fill:perda ? 'FFFBE7E6' : (aberta ? 'FFFFF3CC' : null) });
+      celula(row.getCell(9), Number(o.descontado)||0, { fmt:MOEDA });
+      celula(row.getCell(10), o.pessoas||'', { al:'left', wrap:true }); celula(row.getCell(11), o.justificativa||'', { al:'left', wrap:true });
+    });
+    pxvPagina(ws3, 6, 'Perdas e divergências');
+    return wb;
+  }
+
   // ---------- aba Checklist (só administradores): Completos e Divergências ----------
   function fzIsoDias(n){ var d = new Date(fzHoje()+'T12:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
   function fzHoraSo(ts){ try{ return new Date(ts).toLocaleTimeString('pt-BR', { timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit' }); }catch(e){ return ''; } }
@@ -16498,6 +16685,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       '<label class="fz-sel">'+fzI('pino')+'<select id="fzChkObra" aria-label="Obra"><option value="">Todas as obras</option>'+obrasIds.map(function(id){ var o = fzObra(id); return '<option value="'+esc(id)+'"'+(K.obra===id?' selected':'')+'>'+esc(o?o.nome:'Obra')+'</option>'; }).join('')+'</select></label>'+
       '<label class="fz-sel">'+fzI('pessoas')+'<select id="fzChkEq" aria-label="Equipe"><option value="">Todas as equipes</option>'+eqs.map(function(e){ return '<option value="'+esc(e.id)+'"'+(K.equipe===e.id?' selected':'')+'>'+esc(e.nome)+'</option>'; }).join('')+'</select></label>'+
       '<div class="fz-periodo"><label><span>De</span><input type="date" id="fzChkDe" value="'+esc(K.de)+'" max="'+esc(fzHoje())+'"></label><label><span>Até</span><input type="date" id="fzChkAte" value="'+esc(K.ate)+'" max="'+esc(fzHoje())+'"></label></div>'+
+      '<button type="button" class="btn primary fz-rel-btn" id="fzRelBtn">'+fzI('lista')+'Relatório em Excel</button>'+
     '</section><div id="fzChkCorpo"></div>';
     corpo.innerHTML = html;
     var cc = corpo.querySelector('#fzChkCorpo');
@@ -16532,6 +16720,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
     corpo.querySelectorAll('[data-fzchksub]').forEach(function(b){ b.addEventListener('click', function(){ K.sub = b.getAttribute('data-fzchksub'); renderFerramentas(); }); });
     var so = corpo.querySelector('#fzChkObra'); so.addEventListener('change', function(){ K.obra = so.value; K.equipe = ''; renderFerramentas(); });
     var se = corpo.querySelector('#fzChkEq'); se.addEventListener('change', function(){ K.equipe = se.value; renderFerramentas(); });
+    var brel = corpo.querySelector('#fzRelBtn'); if(brel) brel.addEventListener('click', fzRelatorioAbrir);
     var per = function(id, k){ var i = corpo.querySelector('#'+id); i.addEventListener('change', function(){ if(!i.value) return; K[k] = i.value; if(K.de > K.ate){ if(k==='de') K.ate = K.de; else K.de = K.ate; } K.confs = null; K.ocorr = null; renderFerramentas(); }); };
     per('fzChkDe','de'); per('fzChkAte','ate');
   }
