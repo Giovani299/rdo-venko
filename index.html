@@ -2917,7 +2917,7 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
       </div>
       <div id="dbBanner"></div>
       <div id="adminAvisosBox"></div>
-      <div class="kpi-row" id="kpiRow"></div>
+      <div class="kpi-row" id="kpiRow" style="display:none"></div>
       <div class="filters" id="filterBar"></div>
       <div style="display:flex;justify-content:flex-end;margin:-6px 0 12px;">
         <button class="btn ghost sm" id="btnExportCdm" type="button" style="display:none">⬇ Medição (Excel / CDM)</button>
@@ -7473,8 +7473,13 @@ html.ds #app .admin-aviso .btn.ghost:hover, html.ds #app .notif-sugestao .btn.gh
   }
   // v98: valores como na TV (reais inteiros, sem centavos)
   function dsReais(v){ return 'R$ ' + Math.round(Number(v)||0).toLocaleString('pt-BR'); }
+  /* v129: o dashboard do Painel aparece só para Giovani, Emerson e Clayton */
+  var DS_PAINEL_IDS = ['89527478-2c19-464b-b5ec-6a652b3ee0ea','7109ec30-0d83-411c-a9a7-20027e02543d','b8729d25-43a0-4a09-b2d9-08c22d7e5a60'];
+  function dsPainelPode(){ var u = state.currentUser; return !!(u && DS_PAINEL_IDS.indexOf(u.id) >= 0); }
   function dsPainelRender(){
     var box = document.getElementById('kpiRow'); if(!box) return;
+    if(!dsPainelPode()){ if(box.innerHTML) box.innerHTML = ''; box.style.display = 'none'; return; }
+    box.style.display = '';
     box.classList.add('ds-bento', 'ds-tvp');
     if(!loadRdos.feito && !(state.rdos||[]).length){
       box.innerHTML = '<div class="ds-bx c-hero"><div class="ds-lbl">Carregando a operação…</div><span class="ds-sk-bar" style="width:40%;height:38px;margin-top:18px"></span><span class="ds-sk-bar" style="width:100%;height:110px;margin-top:auto"></span></div>'+
